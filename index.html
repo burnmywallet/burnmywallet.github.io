@@ -1,37 +1,230 @@
 <!doctype html>
-<html lang="ar" dir="rtl" data-theme="dark">
+<html lang="ar" dir="rtl" data-theme="midnight">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
+<script>(function(){var d=document.documentElement;d.classList.add('js');try{var s=localStorage.getItem('burnmywallet-theme');if(!s){s=window.matchMedia('(prefers-color-scheme: light)').matches?'light':'midnight';}d.setAttribute('data-theme',s);}catch(e){}})();</script>
 <title>BURNMYWALLET · مهندس برمجيات مستقل</title>
 <meta name="description" content="مهندس برمجيات مستقل. بنيت دفتر كلاود، منصة محاسبة وERP سحابية متعددة الشركات، وأنظمة مخازن ومبيعات وتقارير مالية، من قاعدة البيانات إلى الواجهة." />
 <meta name="author" content="Abdelrahman Khamis (BURNMYWALLET)" />
 <link rel="canonical" href="https://burnmywallet.github.io/" />
-<meta name="theme-color" content="#06080B" />
+<link rel="alternate" hreflang="ar" href="https://burnmywallet.github.io/" />
+<link rel="alternate" hreflang="en" href="https://burnmywallet.github.io/en/" />
+<link rel="alternate" hreflang="x-default" href="https://burnmywallet.github.io/" />
+<meta name="theme-color" content="#08090c" />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="BURNMYWALLET" />
 <meta property="og:title" content="BURNMYWALLET · مهندس برمجيات مستقل" />
 <meta property="og:description" content="مهندس برمجيات مستقل. بنيت دفتر كلاود، منصة محاسبة وERP سحابية متعددة الشركات، وأنظمة مخازن ومبيعات وتقارير مالية، من قاعدة البيانات إلى الواجهة." />
 <meta property="og:url" content="https://burnmywallet.github.io/" />
+<meta property="og:locale" content="ar_EG" />
 <meta property="og:image" content="https://burnmywallet.github.io/assets/share.jpg" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
-<meta property="og:image:alt" content="Abdelrahman Khamis, software engineer" />
+<meta property="og:image:alt" content="Abdelrahman Khamis — BURNMYWALLET" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="BURNMYWALLET · مهندس برمجيات مستقل" />
 <meta name="twitter:description" content="مهندس برمجيات مستقل. بنيت دفتر كلاود، منصة محاسبة وERP سحابية متعددة الشركات، وأنظمة مخازن ومبيعات وتقارير مالية، من قاعدة البيانات إلى الواجهة." />
 <meta name="twitter:image" content="https://burnmywallet.github.io/assets/share.jpg" />
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+<link rel="preload" href="/assets/fonts/ibm-plex-sans-arabic-400-arabic.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="/assets/fonts/ibm-plex-sans-arabic-700-arabic.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/assets/fonts/fonts.css" />
+<link rel="stylesheet" href="/assets/style.css" />
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Person","name":"BURNMYWALLET","alternateName":"Abdelrahman Khamis","jobTitle":"Independent Software Engineer","url":"https://burnmywallet.github.io/","sameAs":["https://github.com/burnmywallet"],"knowsAbout":["Software engineering","Web applications","Accounting and ERP systems","Multi-tenant SaaS","Inventory and sales systems","Financial reporting","REST APIs"]}
+{"@context":"https://schema.org","@type":"Person","name":"Abdelrahman Khamis","alternateName":"BURNMYWALLET","jobTitle":"مهندس برمجيات مستقل","url":"https://burnmywallet.github.io/","image":"https://burnmywallet.github.io/assets/portrait.jpg","email":"mailto:ujarangel@gmail.com","sameAs":["https://github.com/burnmywallet"],"knowsAbout":["Python · FastAPI","SQLAlchemy 2 · PostgreSQL","PHP","JavaScript · TypeScript","React","HTML · CSS","SQL · MySQL","REST APIs","تعدد الشركات وعزل البيانات","صلاحيات المستخدمين","سجل تغييرات ونسخ احتياطي","تقارير PDF وExcel"]}
 </script>
-  <script type="module" crossorigin src="/assets/index-05afd8b4.js"></script>
-  <link rel="stylesheet" crossorigin href="/assets/style-4faa7faf.css">
 </head>
 <body>
-<div id="root"></div>
+    <a class="skip" href="#main">تخطَّ إلى المحتوى</a>
+    <header class="site-head">
+      <div class="wrap head-row">
+        <a class="brand" href="/" aria-label="BURNMYWALLET">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <span class="brand-name">BURNMYWALLET</span>
+        </a>
+        <nav class="nav" aria-label="أقسام الموقع">
+          <a class="nav-link" href="/" aria-current="page">الرئيسية</a>
+          <a class="nav-link" href="/work/">المشاريع</a>
+          <a class="nav-link" href="/stack/">التقنيات</a>
+          <a class="nav-link" href="/about/">نبذة</a>
+          <a class="nav-link" href="/contact/">تواصل</a>
+        </nav>
+        <div class="head-tools">
+          <a class="lang" href="/en/" hreflang="en" lang="en" title="اقرأ الصفحة بالإنجليزية">English</a>
+          <div class="themes" role="group" aria-label="الثيم"><button class="theme-dot" type="button" data-theme-set="midnight" aria-pressed="false" aria-label="داكن أزرق" title="داكن أزرق"></button><button class="theme-dot" type="button" data-theme-set="obsidian" aria-pressed="false" aria-label="أسود زمردي" title="أسود زمردي"></button><button class="theme-dot" type="button" data-theme-set="light" aria-pressed="false" aria-label="فاتح" title="فاتح"></button><button class="theme-dot" type="button" data-theme-set="warm" aria-pressed="false" aria-label="دافئ" title="دافئ"></button></div>
+        </div>
+      </div>
+    </header>
+    <main id="main" class="page">
+<section class="hero">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="idx">01</span>مهندس برمجيات مستقل</p>
+          <h1 class="display">أبني برمجيات تُشغّل الشركات.</h1>
+          <p class="lede">مواقع ومنصات ويب، وبرامج ويندوز لإدارة المخازن والحسابات، وتطبيقات أندرويد، من قاعدة البيانات للواجهة.</p>
+          <div class="actions">
+            <a class="btn btn--primary" href="/work/">استعرض أعمالي<span class="arrow" aria-hidden="true">→</span></a>
+            <a class="btn" href="/contact/">ابدأ مشروع</a>
+          </div>
+          <p class="hero-note">دفتر كلاود، منصة محاسبة وERP سحابية متعددة الشركات، متوقف ومؤرشف.</p>
+          <dl class="stats"><div class="stat"><dt>نقطة API</dt><dd>194</dd></div><div class="stat"><dt>صفحة إدارة</dt><dd>34</dd></div><div class="stat"><dt>تقرير PDF وExcel</dt><dd>25</dd></div></dl>
+          <p class="stats-note">من كود Logistox و Dar Analytics.</p>
+        </div>
+        <aside class="hero-aside">
+          <figure class="portrait">
+            <img src="/assets/portrait.jpg" alt="Abdelrahman Khamis" width="800" height="1000" loading="eager" decoding="async" />
+            <figcaption><span>Abdelrahman Khamis</span><span>BURNMYWALLET</span></figcaption>
+          </figure>
+          <div class="panel">
+            <p class="panel-title">الستاك الذي أعمل به</p>
+            <ul class="chips"><li class="chip">Python</li><li class="chip">FastAPI</li><li class="chip">PostgreSQL</li><li class="chip">React · TypeScript</li><li class="chip">MySQL</li><li class="chip">PHP</li><li class="chip">JavaScript</li><li class="chip">REST APIs</li></ul>
+            <p class="panel-line">كل نظام من أوله إلى آخره: قاعدة البيانات، والـAPI، والواجهة، والتقارير.</p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section section--rule" id="systems">
+      <div class="wrap">
+        <header class="section-head">
+          <p class="eyebrow"><span class="idx">02</span>المشاريع</p>
+          <h2 class="h2">الأنظمة</h2>
+          <p class="section-sub">أربعة أنظمة بنيتها بنفسي: ثلاثة مُسلَّمة، ومنصة متوقفة ومؤرشفة.</p>
+          <a class="link-more" href="/work/">كل المشاريع<span class="arrow" aria-hidden="true">→</span></a>
+        </header>
+        <ol class="ledger">
+          <li class="ledger-row">
+            <a class="ledger-link" href="/work/daftar-cloud/">
+              <span class="ledger-idx">01</span>
+              <span class="ledger-main">
+                <span class="ledger-name">Daftar Cloud</span>
+                <span class="ledger-sub">منصة محاسبة وERP سحابية متعددة الشركات، متوقفة ومؤرشفة</span>
+              </span>
+              <span class="ledger-meta">
+                <span class="ledger-stack">Python · FastAPI · SQLAlchemy 2</span>
+                <span class="status status--archived">متوقف ومؤرشف</span>
+              </span>
+              <span class="ledger-arrow" aria-hidden="true">↗</span>
+            </a>
+          </li>
+          <li class="ledger-row">
+            <a class="ledger-link" href="/work/logistox/">
+              <span class="ledger-idx">02</span>
+              <span class="ledger-main">
+                <span class="ledger-name">Logistox</span>
+                <span class="ledger-sub">نظام مخازن ومبيعات</span>
+              </span>
+              <span class="ledger-meta">
+                <span class="ledger-stack">Python · FastAPI · MySQL</span>
+                <span class="status status--delivered">مُسلَّم</span>
+              </span>
+              <span class="ledger-arrow" aria-hidden="true">↗</span>
+            </a>
+          </li>
+          <li class="ledger-row">
+            <a class="ledger-link" href="/work/stock-movement/">
+              <span class="ledger-idx">03</span>
+              <span class="ledger-main">
+                <span class="ledger-name">Stock-Movement</span>
+                <span class="ledger-sub">نظام إدارة مخازن ومستودعات</span>
+              </span>
+              <span class="ledger-meta">
+                <span class="ledger-stack">PHP · MySQL · JavaScript</span>
+                <span class="status status--delivered">مُسلَّم</span>
+              </span>
+              <span class="ledger-arrow" aria-hidden="true">↗</span>
+            </a>
+          </li>
+          <li class="ledger-row">
+            <a class="ledger-link" href="/work/dar-analytics/">
+              <span class="ledger-idx">04</span>
+              <span class="ledger-main">
+                <span class="ledger-name">Dar Analytics</span>
+                <span class="ledger-sub">نظام إدارة معمل تحاليل</span>
+              </span>
+              <span class="ledger-meta">
+                <span class="ledger-stack">PHP · MySQL · PDO</span>
+                <span class="status status--delivered">مُسلَّم</span>
+              </span>
+              <span class="ledger-arrow" aria-hidden="true">↗</span>
+            </a>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section section--rule" id="specialties">
+      <div class="wrap">
+        <header class="section-head">
+          <p class="eyebrow"><span class="idx">03</span>التخصصات</p>
+          <h2 class="h2">ويب وديسكتوب وأندرويد</h2>
+          <p class="section-sub">المعروض أدناه على الويب، أما الديسكتوب والأندرويد فخدمات أقدمها أيضًا.</p>
+        </header>
+        <div class="cards">
+            <article class="card reveal">
+              <div class="card-head">
+                <span class="card-kicker">WEB</span>
+                <span class="chip">أعمال منشورة</span>
+              </div>
+              <h3 class="card-title">مواقع ومنصات ويب</h3>
+              <p class="card-text">مواقع شركات، منصات أعمال، لوحات إدارة، ومتاجر، بواجهة سريعة وREST API وقاعدة بيانات.</p>
+              <ul class="card-list"><li>مواقع شركات ومنصات أعمال</li><li>لوحات إدارة ومتاجر</li><li>REST API وقواعد بيانات</li><li>تطبيقات SaaS</li></ul>
+            </article>
+            <article class="card reveal">
+              <div class="card-head">
+                <span class="card-kicker">DESKTOP</span>
+                <span class="chip">خدمة متاحة</span>
+              </div>
+              <h3 class="card-title">برمجيات لعمليات الشركة</h3>
+              <p class="card-text">برامج مخازن ومستودعات، وبرامج محاسبية ومالية، وأنظمة ERP، وتطبيقات ويندوز تعمل offline-first.</p>
+              <ul class="card-list"><li>مخازن وإدارة مستودعات</li><li>برامج محاسبية ومالية وERP</li><li>تطبيقات ويندوز</li><li>offline-first ومزامنة</li></ul>
+            </article>
+            <article class="card reveal">
+              <div class="card-head">
+                <span class="card-kicker">ANDROID</span>
+                <span class="chip">خدمة متاحة</span>
+              </div>
+              <h3 class="card-title">تطبيقات أندرويد</h3>
+              <p class="card-text">تطبيقات إدارة أعمال ومخازن وأدوات إنتاجية، متصلة بـAPI، بواجهات أندرويد واضحة.</p>
+              <ul class="card-list"><li>إدارة أعمال ومخازن</li><li>أدوات إنتاجية</li><li>تطبيقات متصلة بـAPI</li><li>واجهات أندرويد</li></ul>
+            </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--rule">
+      <div class="wrap">
+        <div class="cta reveal">
+          <div>
+            <h2 class="h2">هل لديك نظام يحتاج إلى بناء؟</h2>
+            <p>اكتب نوع النظام والبيانات التي يعمل عليها، وأرد عليك بالستاك والخطوات.</p>
+          </div>
+          <a class="btn btn--primary" href="/contact/">ابدأ مشروع<span class="arrow" aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </section>
+    </main>
+    <footer class="site-foot">
+      <div class="wrap foot-grid">
+        <div class="foot-brand">
+          <span class="brand-name">BURNMYWALLET</span>
+          <p class="foot-line">مهندس برمجيات مستقل</p>
+          <p class="foot-line">آخر تحديث: ديسمبر 2026</p>
+        </div>
+        <nav class="foot-nav" aria-label="أقسام الموقع">
+          <a href="/">الرئيسية</a>
+          <a href="/work/">المشاريع</a>
+          <a href="/stack/">التقنيات</a>
+          <a href="/about/">نبذة</a>
+          <a href="/contact/">تواصل</a>
+        </nav>
+        <div class="foot-meta">
+          <p class="copyright" dir="ltr">© 2026 Abdelrahman Khamis — BURNMYWALLET. All rights reserved.</p>
+          <p>HTML · CSS · JavaScript · GitHub Pages</p>
+        </div>
+      </div>
+    </footer>
+    <script src="/assets/app.js" defer></script>
 </body>
 </html>

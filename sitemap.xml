@@ -1,12 +1,111 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://burnmywallet.github.io/</loc></url>
-  <url><loc>https://burnmywallet.github.io/work/</loc></url>
-  <url><loc>https://burnmywallet.github.io/work/daftar-cloud/</loc></url>
-  <url><loc>https://burnmywallet.github.io/work/logistox/</loc></url>
-  <url><loc>https://burnmywallet.github.io/work/stock-movement/</loc></url>
-  <url><loc>https://burnmywallet.github.io/work/dar-analytics/</loc></url>
-  <url><loc>https://burnmywallet.github.io/stack/</loc></url>
-  <url><loc>https://burnmywallet.github.io/about/</loc></url>
-  <url><loc>https://burnmywallet.github.io/contact/</loc></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://burnmywallet.github.io/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://burnmywallet.github.io/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://burnmywallet.github.io/en/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://burnmywallet.github.io/" />
+  </url>
+  <url>
+    <loc>https://burnmywallet.github.io/work/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://burnmywallet.github.io/work/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://burnmywallet.github.io/en/work/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://burnmywallet.github.io/work/" />
+  </url>
+  <url>
+    <loc>https://burnmywallet.github.io/work/daftar-cloud/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://burnmywallet.github.io/work/daftar-cloud/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://burnmywallet.github.io/en/work/daftar-cloud/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://burnmywallet.github.io/work/daftar-cloud/" />
+  </url>
+  <url>
+    <loc>https://burnmywallet.github.io/work/logistox/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://burnmywallet.github.io/work/logistox/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://burnmywallet.github.io/en/work/logistox/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://burnmywallet.github.io/work/logistox/" />
+  </url>
+  <url>
+    <loc>https://burnmywallet.github.io/work/stock-movement/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://burnmywallet.github.io/work/stock-movement/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://burnmywallet.github.io/en/work/stock-movement/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://burnmywallet.github.io/work/stock-movement/" />
+  </url>
+  <url>
+    <loc>https://burnmywallet.github.io/work/dar-analytics/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://burnmywallet.github.io/work/dar-analytics/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://burnmywallet.github.io/en/work/dar-analytics/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://burnmywallet.github.io/work/dar-analytics/" />
+  </url>
+  <url>
+    <loc>https://burnmywallet.github.io/stack/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://burnmywallet.github.io/stack/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://burnmywallet.github.io/en/stack/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://burnmywallet.github.io/stack/" />
+  </url>
+  <url>
+    <loc>https://burnmywallet.github.io/about/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://burnmywallet.github.io/about/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://burnmywallet.github.io/en/about/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://burnmywallet.github.io/about/" />
+  </url>
+  <url>
+    <loc>https://burnmywallet.github.io/contact/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://burnmywallet.github.io/contact/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://burnmywallet.github.io/en/contact/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://burnmywallet.github.io/contact/" />
+  </url>
+  <url>
+    <loc>https://burnmywallet.github.io/en/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://burnmywallet.github.io/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://burnmywallet.github.io/en/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://burnmywallet.github.io/" />
+  </url>
+  <url>
+    <loc>https://burnmywallet.github.io/en/work/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://burnmywallet.github.io/work/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://burnmywallet.github.io/en/work/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://burnmywallet.github.io/work/" />
+  </url>
+  <url>
+    <loc>https://burnmywallet.github.io/en/work/daftar-cloud/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://burnmywallet.github.io/work/daftar-cloud/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://burnmywallet.github.io/en/work/daftar-cloud/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://burnmywallet.github.io/work/daftar-cloud/" />
+  </url>
+  <url>
+    <loc>https://burnmywallet.github.io/en/work/logistox/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://burnmywallet.github.io/work/logistox/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://burnmywallet.github.io/en/work/logistox/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://burnmywallet.github.io/work/logistox/" />
+  </url>
+  <url>
+    <loc>https://burnmywallet.github.io/en/work/stock-movement/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://burnmywallet.github.io/work/stock-movement/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://burnmywallet.github.io/en/work/stock-movement/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://burnmywallet.github.io/work/stock-movement/" />
+  </url>
+  <url>
+    <loc>https://burnmywallet.github.io/en/work/dar-analytics/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://burnmywallet.github.io/work/dar-analytics/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://burnmywallet.github.io/en/work/dar-analytics/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://burnmywallet.github.io/work/dar-analytics/" />
+  </url>
+  <url>
+    <loc>https://burnmywallet.github.io/en/stack/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://burnmywallet.github.io/stack/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://burnmywallet.github.io/en/stack/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://burnmywallet.github.io/stack/" />
+  </url>
+  <url>
+    <loc>https://burnmywallet.github.io/en/about/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://burnmywallet.github.io/about/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://burnmywallet.github.io/en/about/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://burnmywallet.github.io/about/" />
+  </url>
+  <url>
+    <loc>https://burnmywallet.github.io/en/contact/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://burnmywallet.github.io/contact/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://burnmywallet.github.io/en/contact/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://burnmywallet.github.io/contact/" />
+  </url>
 </urlset>

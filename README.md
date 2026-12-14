@@ -1,130 +1,177 @@
 <div align="center">
 
-# Abdelrahman Khamis
+<img src="docs/banner.png" alt="BURNMYWALLET: Abdelrahman Khamis, independent software engineer" width="100%" />
 
-**Software engineer** · accounting and ERP platforms, inventory and sales systems, and financial reporting
+# Abdelrahman Khamis · BURNMYWALLET
 
-[Live site](https://burnmywallet.github.io/) · [GitHub](https://github.com/burnmywallet) · [Email](mailto:ujarangel@gmail.com) · [WhatsApp](https://wa.me/201286187173)
+مهندس برمجيات مستقل. أبني أنظمة الشركات: المحاسبة وERP، والمخازن والمبيعات، والتقارير المالية.
 
-![React](https://img.shields.io/badge/React-18-149ECA?style=flat-square&logo=react&logoColor=white)
-![Vite](https://img.shields.io/badge/Vite-5-646CFF?style=flat-square&logo=vite&logoColor=white)
-![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-3-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white)
-![Framer Motion](https://img.shields.io/badge/Framer_Motion-11-0055FF?style=flat-square&logo=framer&logoColor=white)
-![GitHub Pages](https://img.shields.io/badge/Deploy-GitHub_Pages-24292F?style=flat-square&logo=github&logoColor=white)
+[الموقع](https://burnmywallet.github.io/) · [الأعمال](https://burnmywallet.github.io/work/) · [GitHub](https://github.com/burnmywallet) · [البريد](mailto:ujarangel@gmail.com) · [واتساب](https://wa.me/201286187173)
 
-<img src="docs/preview.jpg" alt="Portfolio site preview" width="100%" />
+![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=flat-square&logo=html5&logoColor=white)
+![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=flat-square&logo=css3&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black)
+![Node.js](https://img.shields.io/badge/Node.js-5FA04E?style=flat-square&logo=nodedotjs&logoColor=white)
+![GitHub Pages](https://img.shields.io/badge/GitHub_Pages-24292F?style=flat-square&logo=github&logoColor=white)
+![Licence](https://img.shields.io/badge/licence-All_rights_reserved-9D3D24?style=flat-square)
+![Languages](https://img.shields.io/badge/languages-AR_·_EN-6D6154?style=flat-square)
+![Themes](https://img.shields.io/badge/themes-4-8B94A2?style=flat-square)
 
 </div>
 
 ---
 
-## نبذة
+<table>
+  <tr>
+    <td width="50%"><a href="https://burnmywallet.github.io/"><img src="docs/screens/home-ar.png" alt="الصفحة الرئيسية بالعربية" /></a></td>
+    <td width="50%"><a href="https://burnmywallet.github.io/en/"><img src="docs/screens/home-en.png" alt="The home page in English" /></a></td>
+  </tr>
+  <tr>
+    <td><a href="https://burnmywallet.github.io/work/"><img src="docs/screens/work-ar.png" alt="صفحة الأعمال" /></a></td>
+    <td><a href="https://burnmywallet.github.io/work/daftar-cloud/"><img src="docs/screens/daftar-cloud-ar.png" alt="صفحة دفتر كلاود" /></a></td>
+  </tr>
+</table>
 
-موقع شخصي ثابت (static) لعبد الرحمن خميس. عربي وإنجليزي بواجهة واحدة، أربعة ثيمات، واتجاه RTL/LTR كامل. مبني بـ React وVite وTailwind، والحركة بـ Framer Motion، ومنشور على GitHub Pages.
+<table>
+  <tr>
+    <td width="30%"><img src="docs/screens/home-ar-mobile.png" alt="الرئيسية على الموبايل" /></td>
+    <td width="70%"><a href="https://burnmywallet.github.io/contact/"><img src="docs/screens/contact-ar.png" alt="صفحة التواصل" /></a></td>
+  </tr>
+</table>
+
+---
+
+## لمحة
+
+الموقع الشخصي لعبد الرحمن خميس، منشور على GitHub Pages. مكتوب بيد: HTML وCSS وJavaScript بلا مكتبات واجهة ولا خطوة بناء للواجهة، وصفحات ثابتة تُولَّد من ملفَّي محتوى. العربية على `/` والإنجليزية على `/en/`، وكل مسار ملف `index.html` مستقل، فالدخول المباشر والريفريش يعملان بلا سيرفر.
 
 ## الصفحات
 
-- `/` **الرئيسية** — الهيرو، والمنصة الحالية، وقائمة الأنظمة بروابط صفحاتها.
-- `/work/` **المشاريع** — فلتر حسب المنصة، وبطاقة لكل نظام فيها هدفه وأرقامه.
-- `/work/daftar-cloud/` **دفتر كلاود** — منصة محاسبة وERP سحابية متعددة الشركات، متوقفة ومؤرشفة: الهدف، والإسهام، والمميزات، وأرقام من الكود.
-- `/work/logistox/` · `/work/stock-movement/` · `/work/dar-analytics/` — صفحة لكل نظام مُسلَّم.
-- `/stack/` **التقنيات والأرقام** — المهارات، وأرقام مقاسة على الكود.
-- `/about/` **نبذة** — طريقة العمل، والتخصصات، والأنظمة بترتيب بنائها.
-- `/contact/` **تواصل** — واتساب، وبريد إلكتروني، ونموذج يفتح برنامج البريد.
+| المسار | الصفحة |
+| --- | --- |
+| `/` · `/en/` | الرئيسية: التعريف، والأرقام، والأنظمة الأربعة، والتخصصات، ودعوة للتواصل |
+| `/work/` | الأعمال: فلتر حسب المنصة، وبطاقة لكل نظام |
+| `/work/daftar-cloud/` | دفتر كلاود: منصة محاسبة وERP سحابية متعددة الشركات، متوقفة ومؤرشفة، بكل قدراتها |
+| `/work/logistox/` | Logistox: نظام مخازن ومبيعات |
+| `/work/stock-movement/` | Stock-Movement: نظام مخازن ومستودعات |
+| `/work/dar-analytics/` | Dar Analytics: نظام إدارة معمل تحاليل |
+| `/stack/` | التقنيات والأرقام المقيسة على الكود |
+| `/about/` | طريقة العمل، والأنظمة بترتيب بنائها |
+| `/contact/` | واتساب، وبريد، ونموذج يفتح برنامج البريد |
+| `/404.html` | صفحة غير موجودة ترجع الزائر للموقع |
 
-كل مسار يُكتب كملف `index.html` مستقل، فالدخول المباشر للرابط والريفريش يعملان على GitHub Pages بلا سيرفر. و`404.html` يرجع الزائر لصفحة داخل الموقع، و`sitemap.xml` فيه كل اللينكات.
+## التصميم
 
-## البناء والنشر
+- أربعة ثيمات: Midnight وObsidian وDaylight وWarm. الاختيار يُخزَّن في المتصفح، وأول زيارة تتبع إعداد النظام.
+- عربي من اليمين إلى اليسار وإنجليزي من اليسار إلى اليمين من نفس المكوّنات، بخصائص CSS منطقية بدل قواعد منفصلة لكل اتجاه.
+- خط IBM Plex Sans Arabic مستضاف داخل الريبو. الصفحة لا تطلب شيئًا من خارج الموقع: لا خطوط من CDN، ولا تحليلات، ولا كوكيز.
+- حركة محسوبة: ظهور تدريجي عند التمرير، وانتقال بين الصفحات، وتُلغى كلها عند `prefers-reduced-motion`.
+- ريسبونسف من 360px، وكل مسار يُفحص بلا تمرير أفقي.
 
-- كل نصوص الموقع في `site/content.ar.json` و`site/content.en.json`، وكل جملة عربية جانبها نسخة إنجليزية بنفس المعنى.
-- `node site/build.mjs` يحقن النصوص في حزمة التطبيق، ويكتب حزمة جديدة باسم مشتق من محتواها، ويعيد توليد صفحة كل مسار و`404.html` و`sitemap.xml` من نفس البيانات.
-- صفحة المشروع تقرأ قدرات المنصة من `groups` (المبني) و`nextGroups` (قيد التنفيذ والتوجه) في عنصر المشروع، وتُعرض بطاقاتٍ مجمّعة بدل قائمة واحدة.
-- التطبيق نفسه يُنشر كحزمة مبنية في `assets/`؛ ما يُحرَّر في هذا الريبو هو النصوص وتوليد الصفحات.
-- النشر من الفرع `main` على GitHub Pages مباشرة، بلا سيرفر ولا قاعدة بيانات.
+## البناء
 
 ```bash
-node site/build.mjs   # ثم commit وpush، وGitHub Pages ينشر من main
+node site/build.mjs
 ```
 
-## هيكل المشروع
+يقرأ `site/content.ar.json` و`site/content.en.json` ويكتب صفحة `index.html` لكل مسار في اللغتين، ثم `404.html` و`sitemap.xml` و`robots.txt`. لا حزم ولا خطوة بناء للواجهة: ما في الريبو هو ما يُنشر.
+
+النشر من الفرع `main` على GitHub Pages.
+
+## هيكل الملفات
 
 ```text
 .
 ├── site
 │   ├── content.ar.json    # كل نصوص الموقع بالعربي
 │   ├── content.en.json    # نفس النصوص بالإنجليزي
-│   └── build.mjs          # الحقن وتوليد الصفحات والخريطة
-├── assets                 # حزمة التطبيق، الأنماط، الصور، وأيقونة الموقع
+│   ├── build.mjs          # مولّد الصفحات والخريطة وrobots
+│   └── og.html            # مصدر بطاقة المشاركة (1200×630)
+├── assets
+│   ├── style.css          # كل الأنماط، مكتوبة يدويًا
+│   ├── app.js             # الثيم، والفلتر، والظهور، ونموذج التواصل
+│   ├── fonts              # IBM Plex Sans Arabic (woff2، مستضاف محليًا)
+│   ├── portrait.jpg
+│   ├── share.jpg          # صورة المشاركة على الشبكات
+│   └── favicon.svg
+├── docs                   # صور الريدمي ولقطات الشاشة
 ├── index.html             # صفحة الجذر
-├── work/ stack/ about/ contact/
+├── en/ work/ stack/ about/ contact/
+├── grand-livre/           # صفحة تعريفية مستقلة بدفتر كلاود، خارج تنقّل الموقع
 ├── 404.html
 ├── sitemap.xml
-└── docs/preview.jpg       # صورة المعاينة اللي فوق
+├── robots.txt
+└── LICENSE
 ```
 
 ## المحتوى والأرقام
 
-- لا أرقام ولا إنجازات غير موثقة. كل رقم مأخوذ من الكود: 194 نقطة API و31 جدولًا و25 تقريرًا في Logistox، و34 صفحة إدارة و8 نقاط API و9 جداول في Dar Analytics، و67 جدولًا و23 وحدة API و129 اختبار باك-إند في دفتر كلاود (ديسمبر 2026).
-- دفتر كلاود متوقف ومؤرشف، والصفحة تقول ذلك صراحةً ولا تدّعي أنه منشور.
-- الثيمات: `midnight` و`obsidian` و`light` و`warm`. الاختيار يتخزن في المتصفح، وأول زيارة تتبع إعداد النظام.
+- لا رقم ولا مهارة غير موثّقة. كل رقم مقيس على الكود: 194 نقطة API و31 جدولًا و25 تقريرًا في Logistox، و34 صفحة إدارة و8 نقاط API و9 جداول في Dar Analytics، و67 جدولًا و23 وحدة API و129 اختبار باك-إند في دفتر كلاود (ديسمبر 2026).
+- دفتر كلاود متوقف ومؤرشف، وصفحته تقول ذلك صراحةً ولا تدّعي أنه منشور.
+- المستودعات الخاصة تُوصف بلا روابط.
+
+## الحقوق
+
+© 2026 Abdelrahman Khamis — BURNMYWALLET. All rights reserved.
+
+الكود والتصميم والنصوص والصور ملكي. هذا الريبو ليس مفتوح المصدر، ولا يُمنح أي ترخيص لنسخه أو تعديله أو إعادة نشره أو استخدامه في عمل آخر، كليًا أو جزئيًا، دون إذن كتابي مسبق. التفاصيل في [LICENSE](LICENSE).
 
 ## التواصل
 
 - واتساب: [+20 128 618 7173](https://wa.me/201286187173)
-- إيميل: [ujarangel@gmail.com](mailto:ujarangel@gmail.com)
+- البريد: [ujarangel@gmail.com](mailto:ujarangel@gmail.com)
 - جيت هب: [github.com/burnmywallet](https://github.com/burnmywallet)
 
 ---
 
-## About
+## Overview
 
-A static personal site for Abdelrahman Khamis. One interface in Arabic and English, four themes, full RTL/LTR support. Built with React, Vite and Tailwind, animated with Framer Motion, deployed on GitHub Pages.
+The personal site of Abdelrahman Khamis, published on GitHub Pages. Hand-written HTML, CSS and JavaScript with no UI framework and no front-end build step; the pages are generated from two content files. Arabic lives at `/`, English at `/en/`. Every route is its own `index.html`, so a direct visit or a refresh works with no server.
 
 ## Pages
 
-- `/` **Home** — hero, the current flagship, and the systems as links to their pages.
-- `/work/` **Work** — a platform filter and one card per system with its objective and figures.
-- `/work/daftar-cloud/` **Daftar Cloud** — a multi-tenant cloud accounting and ERP platform, stopped and archived: objective, contribution, features and figures from the code.
-- `/work/logistox/` · `/work/stock-movement/` · `/work/dar-analytics/` — one page per delivered system.
-- `/stack/` **Stack and numbers** — skills and the figures measured on the code.
-- `/about/` **About** — how I work, the specialties, and the systems in the order I built them.
-- `/contact/` **Contact** — WhatsApp, email, and a form that opens your mail app.
+| Path | Page |
+| --- | --- |
+| `/` · `/en/` | Home: the introduction, the figures, the four systems, the specialties, and a call to get in touch |
+| `/work/` | Work: a platform filter and one card per system |
+| `/work/daftar-cloud/` | Daftar Cloud: a multi-tenant cloud accounting and ERP platform, stopped and archived, with every capability |
+| `/work/logistox/` | Logistox: inventory and sales system |
+| `/work/stock-movement/` | Stock-Movement: warehouse and inventory management |
+| `/work/dar-analytics/` | Dar Analytics: lab management system |
+| `/stack/` | Stack and the figures measured on the code |
+| `/about/` | How I work, and the systems in the order I built them |
+| `/contact/` | WhatsApp, email, and a form that opens your mail app |
+| `/404.html` | Page not found, with a way back into the site |
 
-Every route is written as its own `index.html`, so a direct visit or a refresh works on GitHub Pages with no server. `404.html` sends visitors back into the site, and `sitemap.xml` lists every URL.
+## Design
 
-## Build and deploy
+- Four themes: Midnight, Obsidian, Daylight and Warm. The choice is stored in the browser, and a first visit follows the system setting.
+- Arabic RTL and English LTR from the same components, using CSS logical properties instead of a separate rule set per direction.
+- IBM Plex Sans Arabic is self-hosted in the repository. The page requests nothing from outside the site: no CDN fonts, no analytics, no cookies.
+- Restrained motion: a reveal on scroll and a page transition, both cancelled under `prefers-reduced-motion`.
+- Responsive from 360px, and every route is checked for horizontal overflow.
 
-- All copy lives in `site/content.ar.json` and `site/content.en.json`; every Arabic line has an English twin with the same meaning.
-- `node site/build.mjs` injects the copy into the app bundle, writes a new content-hashed bundle, and regenerates every page shell, `404.html` and `sitemap.xml` from the same data.
-- A project page reads its capability groups from `groups` (built) and `nextGroups` (in progress and planned) on the project item, and renders them as grouped cards instead of one long list.
-- The app itself ships as a built bundle in `assets/`; what this repository edits is the copy and the page generation.
-- Deployment is from `main` on GitHub Pages: no server, no database.
+## Build
 
 ```bash
-node site/build.mjs   # then commit and push; GitHub Pages publishes from main
+node site/build.mjs
 ```
 
-## Project structure
+Reads `site/content.ar.json` and `site/content.en.json`, writes one `index.html` per route in both languages, then `404.html`, `sitemap.xml` and `robots.txt`. No bundle and no front-end build: what is in the repository is what ships.
 
-```text
-.
-├── site
-│   ├── content.ar.json    # every string, Arabic
-│   ├── content.en.json    # the same strings, English
-│   └── build.mjs          # copy injection and page generation
-├── assets                 # app bundle, styles, images, favicon
-├── index.html             # root page
-├── work/ stack/ about/ contact/
-├── 404.html
-├── sitemap.xml
-└── docs/preview.jpg       # the preview image above
-```
+Deployment is from `main` on GitHub Pages.
 
-## Content and numbers
+## Content and figures
 
-- No undocumented figures. Every number is measured on the code: 194 API endpoints, 31 tables and 25 reports in Logistox; 34 admin pages, 8 API endpoints and 9 tables in Dar Analytics; 67 tables, 23 API modules and 129 backend tests in Daftar Cloud (December 2026).
-- Daftar Cloud is stopped and archived, and its page says so instead of implying it ships today.
-- Themes: `midnight`, `obsidian`, `light` and `warm`. The choice is stored in the browser, and a first visit follows the system setting.
+- No undocumented figure and no invented skill. Every number is measured on the code: 194 API endpoints, 31 tables and 25 reports in Logistox; 34 admin pages, 8 API endpoints and 9 tables in Dar Analytics; 67 tables, 23 API modules and 129 backend tests in Daftar Cloud (December 2026).
+- Daftar Cloud is stopped and archived, and its page says so instead of implying that it ships today.
+- Private repositories are described without links.
+
+## Licence
+
+© 2026 Abdelrahman Khamis — BURNMYWALLET. All rights reserved.
+
+The code, the design, the copy and the images are mine. This repository is not open source, and no licence is granted to copy, modify, redistribute or reuse any part of it, in whole or in part, without prior written permission. See [LICENSE](LICENSE).
 
 ## Contact
 

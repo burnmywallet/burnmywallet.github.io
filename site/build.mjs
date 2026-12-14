@@ -1,176 +1,744 @@
-// Build the published site from site/content.ar.json + site/content.en.json.
-//
-// The site is a small React app that reads all of its copy from one data object.
-// The compiled app bundle in assets/index-*.js carries that object inline, so this
-// script swaps the copy into the bundle, writes a content-hashed bundle, and
-// regenerates every page shell, the 404 page and the sitemap from the same data.
+// Static site builder — BURNMYWALLET portfolio.
 //
 //   node site/build.mjs
 //
-// Output: assets/index-<hash>.js, <route>/index.html, 404.html, sitemap.xml
+// Reads site/content.ar.json and site/content.en.json, writes one real HTML file
+// per route in both languages (Arabic at the root, English under /en/), plus
+// 404.html, sitemap.xml and robots.txt. No client framework, no hydration: every
+// page is complete HTML with its own title, description and canonical URL.
 
-import { readFileSync, writeFileSync, readdirSync, rmSync, mkdirSync } from 'node:fs';
-import { createHash } from 'node:crypto';
+import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 
 const ROOT = join(dirname(new URL(import.meta.url).pathname), '..');
 const ORIGIN = 'https://burnmywallet.github.io';
-const CSS = '/assets/style-4faa7faf.css';
+const LANGS = ['ar', 'en'];
 
-const contentAr = JSON.parse(readFileSync(join(ROOT, 'site/content.ar.json'), 'utf8'));
-const contentEn = JSON.parse(readFileSync(join(ROOT, 'site/content.en.json'), 'utf8'));
-
-// ---- 1. take the engine bundle and replace its two content literals ----
-
-const bundleName = readdirSync(join(ROOT, 'assets')).filter((f) => /^index-.*\.js$/.test(f)).sort()[0];
-if (!bundleName) throw new Error('no assets/index-*.js engine bundle found');
-let engine = readFileSync(join(ROOT, 'assets', bundleName), 'utf8');
-
-function ascii(s) {
-  return s.replace(/[^\x00-\x7f]/g, (c) => '\\u' + c.charCodeAt(0).toString(16).padStart(4, '0'));
-}
-
-function replaceLiteral(source, varName, data, expectDir) {
-  const marker = `${varName}={`;
-  const start = source.indexOf(marker);
-  if (start === -1) throw new Error(`content literal ${varName}={ not found in the bundle`);
-  let i = start + varName.length + 1;
-  let depth = 0;
-  let inStr = null;
-  let esc = false;
-  let end = -1;
-  for (let j = i; j < source.length; j += 1) {
-    const c = source[j];
-    if (inStr) {
-      if (esc) esc = false;
-      else if (c === '\\') esc = true;
-      else if (c === inStr) inStr = null;
-    } else if (c === '"' || c === "'" || c === '`') inStr = c;
-    else if (c === '{') depth += 1;
-    else if (c === '}') {
-      depth -= 1;
-      if (depth === 0) {
-        end = j + 1;
-        break;
-      }
-    }
-  }
-  if (end === -1) throw new Error(`content literal ${varName} is not balanced`);
-  const literal = source.slice(i, end);
-  const isCopy = new RegExp(`^\\{\\s*"?dir"?\\s*:\\s*"${expectDir}"`).test(literal);
-  if (!isCopy) throw new Error(`content literal ${varName} is not the ${expectDir} copy`);
-  return source.slice(0, i) + ascii(JSON.stringify(data)) + source.slice(end);
-}
-
-engine = replaceLiteral(engine, 'Dw', contentAr, 'rtl');
-engine = replaceLiteral(engine, 'Rw', contentEn, 'ltr');
-
-const hash = createHash('sha256').update(engine).digest('hex').slice(0, 8);
-const outName = `index-${hash}.js`;
-for (const f of readdirSync(join(ROOT, 'assets'))) {
-  if (/^index-.*\.js$/.test(f)) rmSync(join(ROOT, 'assets', f));
-}
-writeFileSync(join(ROOT, 'assets', outName), engine);
-
-// ---- 2. page shells, 404 and sitemap from the same content ----
-
-const brand = contentAr.brand;
-const jsonLd = {
-  '@context': 'https://schema.org',
-  '@type': 'Person',
-  name: brand,
-  alternateName: 'Abdelrahman Khamis',
-  jobTitle: 'Independent Software Engineer',
-  url: `${ORIGIN}/`,
-  sameAs: ['https://github.com/burnmywallet'],
-  knowsAbout: [
-    'Software engineering',
-    'Web applications',
-    'Accounting and ERP systems',
-    'Multi-tenant SaaS',
-    'Inventory and sales systems',
-    'Financial reporting',
-    'REST APIs',
-  ],
+const CONTENT = {
+  ar: JSON.parse(readFileSync(join(ROOT, 'site/content.ar.json'), 'utf8')),
+  en: JSON.parse(readFileSync(join(ROOT, 'site/content.en.json'), 'utf8')),
 };
 
-function shell({ title, description, path }) {
-  const url = `${ORIGIN}${path}`;
-  const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const esc = (s = '') =>
+  String(s)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+
+const clip = (s = '', n = 158) => (s.length > n ? s.slice(0, n - 1).trimEnd() + '…' : s);
+const pad = (n) => String(n).padStart(2, '0');
+const prefixFor = (lang) => (lang === 'en' ? '/en' : '');
+
+// ---------------------------------------------------------------- shared chrome
+
+const THEME_ORDER = ['midnight', 'obsidian', 'light', 'warm'];
+
+function themeDots(t) {
+  return THEME_ORDER.map(
+    (key) =>
+      `<button class="theme-dot" type="button" data-theme-set="${key}" aria-pressed="false" aria-label="${esc(
+        t.themes[key]
+      )}" title="${esc(t.themes[key])}"></button>`
+  ).join('');
+}
+
+function navBar(t, prefix, current) {
+  return t.nav
+    .map((item) => {
+      const current_ = item.path === current ? ' aria-current="page"' : '';
+      return `<a class="nav-link" href="${prefix}${item.path}"${current_}>${esc(item.label)}</a>`;
+    })
+    .join('\n          ');
+}
+
+function header(lang, t, prefix, current, altHref) {
+  const otherLang = lang === 'ar' ? 'en' : 'ar';
+  return `<header class="site-head">
+      <div class="wrap head-row">
+        <a class="brand" href="${prefix}/" aria-label="${esc(t.brand)}">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <span class="brand-name">${esc(t.brand)}</span>
+        </a>
+        <nav class="nav" aria-label="${esc(t.ui.navLabel)}">
+          ${navBar(t, prefix, current)}
+        </nav>
+        <div class="head-tools">
+          <a class="lang" href="${altHref}" hreflang="${otherLang}" lang="${otherLang}" title="${esc(
+    t.ui.langSwitchLabel
+  )}">${esc(t.ui.langSwitch)}</a>
+          <div class="themes" role="group" aria-label="${esc(t.themeLabel)}">${themeDots(t)}</div>
+        </div>
+      </div>
+    </header>`;
+}
+
+function footer(t, prefix) {
+  const links = t.nav
+    .map((item) => `<a href="${prefix}${item.path}">${esc(item.label)}</a>`)
+    .join('\n          ');
+  return `<footer class="site-foot">
+      <div class="wrap foot-grid">
+        <div class="foot-brand">
+          <span class="brand-name">${esc(t.brand)}</span>
+          <p class="foot-line">${esc(t.hero.role)}</p>
+          <p class="foot-line">${esc(t.ui.updatedLabel)}: ${esc(t.ui.updatedValue)}</p>
+        </div>
+        <nav class="foot-nav" aria-label="${esc(t.ui.navLabel)}">
+          ${links}
+        </nav>
+        <div class="foot-meta">
+          <p class="copyright" dir="ltr">${esc(t.ui.copyright)}</p>
+          <p>${esc(t.ui.builtWith)}</p>
+        </div>
+      </div>
+    </footer>`;
+}
+
+function altPathFor(lang, path) {
+  if (lang === 'ar') return '/en' + (path === '/' ? '/' : path);
+  const stripped = path.replace(/^\/en/, '');
+  return stripped === '' ? '/' : stripped;
+}
+
+function shell({ lang, t, path, title, description, main, jsonLd }) {
+  const dir = t.dir;
+  const is404 = path === '/404.html';
+  const altHref = is404 ? '/en/' : altPathFor(lang, path);
+  const arHref = lang === 'ar' ? path : altHref;
+  const enHref = lang === 'en' ? path : altHref;
+  const url = ORIGIN + path;
+  const prefix = prefixFor(lang);
+
   return `<!doctype html>
-<html lang="ar" dir="rtl" data-theme="dark">
+<html lang="${lang}" dir="${dir}" data-theme="midnight">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
+<script>(function(){var d=document.documentElement;d.classList.add('js');try{var s=localStorage.getItem('burnmywallet-theme');if(!s){s=window.matchMedia('(prefers-color-scheme: light)').matches?'light':'midnight';}d.setAttribute('data-theme',s);}catch(e){}})();</script>
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}" />
 <meta name="author" content="Abdelrahman Khamis (BURNMYWALLET)" />
 <link rel="canonical" href="${url}" />
-<meta name="theme-color" content="#06080B" />
+${is404 ? '' : `<link rel="alternate" hreflang="ar" href="${ORIGIN}${arHref}" />
+<link rel="alternate" hreflang="en" href="${ORIGIN}${enHref}" />
+<link rel="alternate" hreflang="x-default" href="${ORIGIN}${arHref}" />`}
+<meta name="theme-color" content="#08090c" />
 <meta property="og:type" content="website" />
-<meta property="og:site_name" content="BURNMYWALLET" />
+<meta property="og:site_name" content="${esc(t.brand)}" />
 <meta property="og:title" content="${esc(title)}" />
 <meta property="og:description" content="${esc(description)}" />
 <meta property="og:url" content="${url}" />
+<meta property="og:locale" content="${lang === 'ar' ? 'ar_EG' : 'en_US'}" />
 <meta property="og:image" content="${ORIGIN}/assets/share.jpg" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
-<meta property="og:image:alt" content="Abdelrahman Khamis, software engineer" />
+<meta property="og:image:alt" content="Abdelrahman Khamis — BURNMYWALLET" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="${esc(title)}" />
 <meta name="twitter:description" content="${esc(description)}" />
 <meta name="twitter:image" content="${ORIGIN}/assets/share.jpg" />
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+<link rel="preload" href="/assets/fonts/ibm-plex-sans-arabic-400-arabic.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="/assets/fonts/ibm-plex-sans-arabic-700-arabic.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/assets/fonts/fonts.css" />
+<link rel="stylesheet" href="/assets/style.css" />
 <script type="application/ld+json">
 ${JSON.stringify(jsonLd)}
 </script>
-  <script type="module" crossorigin src="/assets/${outName}"></script>
-  <link rel="stylesheet" crossorigin href="${CSS}">
 </head>
 <body>
-<div id="root"></div>
+    <a class="skip" href="#main">${esc(t.ui.skip)}</a>
+    ${header(lang, t, prefix, path.replace(/^\/en/, ''), altHref)}
+    <main id="main" class="page">
+${main}
+    </main>
+    ${footer(t, prefix)}
+    <script src="/assets/app.js" defer></script>
 </body>
 </html>
 `;
 }
 
-const pages = [
-  { path: '/', title: `${brand} · ${contentAr.meta.home.title}`, description: contentAr.meta.home.description },
-  { path: '/work/', title: `${contentAr.meta.work.title} · ${brand}`, description: contentAr.meta.work.description },
-  ...contentAr.work.items.map((item) => ({
-    path: `/work/${item.slug}/`,
-    title: `${item.name} · ${item.sub} · ${brand}`,
-    description: item.objective,
-  })),
-  { path: '/stack/', title: `${contentAr.meta.stack.title} · ${brand}`, description: contentAr.meta.stack.description },
-  { path: '/about/', title: `${contentAr.meta.about.title} · ${brand}`, description: contentAr.meta.about.description },
-  { path: '/contact/', title: `${contentAr.meta.contact.title} · ${brand}`, description: contentAr.meta.contact.description },
-];
-
-for (const page of pages) {
-  const dir = page.path === '/' ? ROOT : join(ROOT, page.path);
-  mkdirSync(dir, { recursive: true });
-  writeFileSync(join(dir, 'index.html'), shell(page));
+function personLd(lang, t) {
+  const knows = t.skills.groups.flatMap((g) => g.items).slice(0, 12);
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Person',
+    name: 'Abdelrahman Khamis',
+    alternateName: t.brand,
+    jobTitle: t.hero.role,
+    url: `${ORIGIN}/`,
+    image: `${ORIGIN}/assets/portrait.jpg`,
+    email: 'mailto:ujarangel@gmail.com',
+    sameAs: ['https://github.com/burnmywallet'],
+    knowsAbout: knows,
+  };
 }
 
-writeFileSync(
-  join(ROOT, '404.html'),
-  shell({
-    path: '/404.html',
-    title: `${contentAr.meta.notFound.title} · ${brand}`,
-    description: contentAr.meta.notFound.description,
-  }),
-);
+function breadcrumbLd(lang, t, crumbs) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: crumbs.map((c, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      name: c.name,
+      ...(c.item ? { item: c.item } : {}),
+    })),
+  };
+}
 
-const urls = pages.map((p) => `  <url><loc>${ORIGIN}${p.path}</loc></url>`).join('\n');
-writeFileSync(
-  join(ROOT, 'sitemap.xml'),
-  `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`,
-);
+// ---------------------------------------------------------------- blocks
 
-console.log(`bundle   assets/${outName}`);
-console.log(`pages    ${pages.map((p) => p.path).join(' ')}`);
-console.log(`+ 404.html, sitemap.xml`);
+function ledgerRows(t, prefix) {
+  return t.work.items
+    .map(
+      (item, i) => `<li class="ledger-row">
+            <a class="ledger-link" href="${prefix}/work/${item.slug}/">
+              <span class="ledger-idx">${pad(i + 1)}</span>
+              <span class="ledger-main">
+                <span class="ledger-name">${esc(item.name)}</span>
+                <span class="ledger-sub">${esc(item.sub)}</span>
+              </span>
+              <span class="ledger-meta">
+                <span class="ledger-stack">${esc(item.stack.slice(0, 3).join(' · '))}</span>
+                <span class="status status--${item.status.state}">${esc(item.status.label)}</span>
+              </span>
+              <span class="ledger-arrow" aria-hidden="true">↗</span>
+            </a>
+          </li>`
+    )
+    .join('\n          ');
+}
+
+function specialtyCards(t) {
+  return t.specialties.cards
+    .map(
+      (c) => `<article class="card reveal">
+              <div class="card-head">
+                <span class="card-kicker">${esc(c.key)}</span>
+                <span class="chip">${esc(c.note)}</span>
+              </div>
+              <h3 class="card-title">${esc(c.title)}</h3>
+              <p class="card-text">${esc(c.desc)}</p>
+              <ul class="card-list">${c.points.map((p) => `<li>${esc(p)}</li>`).join('')}</ul>
+            </article>`
+    )
+    .join('\n            ');
+}
+
+function projectCards(t, prefix) {
+  return t.work.items
+    .map(
+      (item) => `<a class="card proj-card reveal" href="${prefix}/work/${item.slug}/" data-platform="${item.platform}">
+              <div class="card-head">
+                <span class="card-kicker">${esc(t.work.platformLabels[item.platform] || item.platform)}</span>
+                <span class="status status--${item.status.state}">${esc(item.status.label)}</span>
+              </div>
+              <h2 class="proj-name">${esc(item.name)}</h2>
+              <p class="proj-sub">${esc(item.sub)}</p>
+              <p class="proj-objective">${esc(item.objective)}</p>
+              <div class="card-foot">
+                <span>${esc(item.stack.slice(0, 2).join(' · '))}</span>
+                <span class="link-more">${esc(t.work.readMore)}<span class="arrow" aria-hidden="true">→</span></span>
+              </div>
+            </a>`
+    )
+    .join('\n            ');
+}
+
+function factRow(items) {
+  return items
+    .map((f) => `<div class="fact"><dd>${esc(f.v)}</dd><dt>${esc(f.k)}</dt></div>`)
+    .join('');
+}
+
+// ---------------------------------------------------------------- pages
+
+function homePage(lang, t, prefix) {
+  const h = t.hero;
+  const stats = h.stats
+    .map((s) => `<div class="stat"><dt>${esc(s.k)}</dt><dd>${esc(s.v)}</dd></div>`)
+    .join('');
+  return `<section class="hero">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="idx">01</span>${esc(h.role)}</p>
+          <h1 class="display">${esc(h.headline)}</h1>
+          <p class="lede">${esc(h.lead)}</p>
+          <div class="actions">
+            <a class="btn btn--primary" href="${prefix}/work/">${esc(h.ctaPrimary)}<span class="arrow" aria-hidden="true">→</span></a>
+            <a class="btn" href="${prefix}/contact/">${esc(h.ctaSecondary)}</a>
+          </div>
+          <p class="hero-note">${esc(h.tagline)}</p>
+          <dl class="stats">${stats}</dl>
+          <p class="stats-note">${esc(h.statsNote)}</p>
+        </div>
+        <aside class="hero-aside">
+          <figure class="portrait">
+            <img src="/assets/portrait.jpg" alt="Abdelrahman Khamis" width="800" height="1000" loading="eager" decoding="async" />
+            <figcaption><span>Abdelrahman Khamis</span><span>${esc(t.brand)}</span></figcaption>
+          </figure>
+          <div class="panel">
+            <p class="panel-title">${esc(h.panelTitle)}</p>
+            <ul class="chips">${h.panelStack.map((s) => `<li class="chip">${esc(s)}</li>`).join('')}</ul>
+            <p class="panel-line">${esc(h.panelLine)}</p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section section--rule" id="systems">
+      <div class="wrap">
+        <header class="section-head">
+          <p class="eyebrow"><span class="idx">02</span>${esc(t.work.eyebrow)}</p>
+          <h2 class="h2">${esc(t.ui.systemsTitle)}</h2>
+          <p class="section-sub">${esc(t.ui.systemsSub)}</p>
+          <a class="link-more" href="${prefix}/work/">${esc(t.ui.systemsAll)}<span class="arrow" aria-hidden="true">→</span></a>
+        </header>
+        <ol class="ledger">
+          ${ledgerRows(t, prefix)}
+        </ol>
+      </div>
+    </section>
+
+    <section class="section section--rule" id="specialties">
+      <div class="wrap">
+        <header class="section-head">
+          <p class="eyebrow"><span class="idx">03</span>${esc(t.specialties.eyebrow)}</p>
+          <h2 class="h2">${esc(t.specialties.title)}</h2>
+          <p class="section-sub">${esc(t.specialties.sub)}</p>
+        </header>
+        <div class="cards">
+            ${specialtyCards(t)}
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--rule">
+      <div class="wrap">
+        <div class="cta reveal">
+          <div>
+            <h2 class="h2">${esc(t.home.ctaTitle)}</h2>
+            <p>${esc(t.home.ctaText)}</p>
+          </div>
+          <a class="btn btn--primary" href="${prefix}/contact/">${esc(t.home.ctaBtn)}<span class="arrow" aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </section>`;
+}
+
+function workPage(lang, t, prefix) {
+  const filters = t.work.filters
+    .map(
+      (f, i) =>
+        `<button class="filter" type="button" data-filter="${f.id}" aria-pressed="${i === 0}">${esc(f.label)}</button>`
+    )
+    .join('');
+  return `<section class="section">
+      <div class="wrap">
+        <header class="section-head">
+          <p class="eyebrow"><span class="idx">02</span>${esc(t.work.eyebrow)}</p>
+          <h1 class="display display--sm">${esc(t.work.title)}</h1>
+          <p class="section-sub">${esc(t.work.sub)}</p>
+        </header>
+        <div class="filters" role="group" aria-label="${esc(t.work.eyebrow)}">${filters}</div>
+        <div class="cards" id="work-grid">
+            ${projectCards(t, prefix)}
+        </div>
+        <div class="empty-state" id="work-empty" hidden>
+          <strong>${esc(t.work.emptyTitle)}</strong>
+          <p>${esc(t.work.emptyText)}</p>
+        </div>
+      </div>
+    </section>`;
+}
+
+function projectPage(lang, t, prefix, item) {
+  const L = t.projectLabels;
+  const index = t.work.items.findIndex((x) => x.id === item.id);
+  const prev = t.work.items[index - 1];
+  const next = t.work.items[index + 1];
+  const sections = [];
+
+  const block = (id, idx, title, inner) => {
+    sections.push({ id, title });
+    return `<section class="proj-sec reveal" id="${id}">
+            <div class="proj-sec-head">
+              <p class="eyebrow"><span class="idx">${idx}</span>${esc(title)}</p>
+            </div>
+            ${inner}
+          </section>`;
+  };
+
+  const parts = [];
+
+  parts.push(
+    block(
+      'objective',
+      '01',
+      L.objective,
+      `<p class="body-text">${esc(item.objective)}</p>
+            ${item.note ? `<p class="callout">${esc(item.note)}</p>` : ''}`
+    )
+  );
+
+  parts.push(block('role', '02', L.role, `<blockquote class="role-quote">${esc(item.role)}</blockquote>`));
+
+  if (item.built && item.built.length) {
+    parts.push(
+      block(
+        'features',
+        '03',
+        L.features,
+        `<ul class="built-list">${item.built.map((b) => `<li>${esc(b)}</li>`).join('')}</ul>`
+      )
+    );
+  }
+
+  if (item.groups && item.groups.length) {
+    parts.push(
+      block(
+        'capabilities',
+        '04',
+        L.capabilities,
+        `<div class="group-grid">${item.groups
+          .map(
+            (g, i) => `<article class="group">
+                <h3><span class="num">${pad(i + 1)}</span>${esc(g.t)}</h3>
+                <ul>${g.items.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
+              </article>`
+          )
+          .join('')}</div>`
+      )
+    );
+  }
+
+  if (item.nextGroups && item.nextGroups.length) {
+    parts.push(
+      block(
+        'direction',
+        '05',
+        L.direction,
+        `<div class="group-grid">${item.nextGroups
+          .map(
+            (g) => `<article class="group">
+                <h3>${esc(g.t)}</h3>
+                <ul>${g.items.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
+              </article>`
+          )
+          .join('')}</div>`
+      )
+    );
+  }
+
+  const toc = sections
+    .map((s) => `<a href="#${s.id}">${esc(s.title)}</a>`)
+    .join('');
+
+  const pagerLink = (target, dir) =>
+    target
+      ? `<a href="${prefix}/work/${target.slug}/"><span class="dir">${esc(dir)}</span><span class="name">${esc(
+          target.name
+        )}</span></a>`
+      : '<span class="spacer"></span>';
+
+  return `<article>
+      <header class="proj-head wrap">
+        <nav class="crumbs" aria-label="${esc(t.ui.navLabel)}">
+          <a href="${prefix}/">${esc(t.ui.home)}</a><span class="sep">/</span>
+          <a href="${prefix}/work/">${esc(t.meta.work.title)}</a><span class="sep">/</span>
+          <span aria-current="page">${esc(item.name)}</span>
+        </nav>
+        <p class="status status--${item.status.state}">${esc(item.status.label)}</p>
+        <h1 class="display display--sm">${esc(item.name)}</h1>
+        <p class="lede">${esc(item.sub)}</p>
+        <ul class="chips">${item.stack.map((s) => `<li class="chip">${esc(s)}</li>`).join('')}</ul>
+        <dl class="facts">${factRow(item.facts)}</dl>
+      </header>
+
+      <div class="wrap proj-body">
+        <nav class="toc" aria-label="${esc(t.ui.onThisPage)}">
+          <p class="toc-title">${esc(t.ui.onThisPage)}</p>
+          ${toc}
+        </nav>
+        <div class="proj-main">
+          ${parts.join('\n          ')}
+        </div>
+      </div>
+
+      <div class="wrap">
+        <nav class="pager" aria-label="${esc(t.work.back)}">
+          ${pagerLink(prev, t.ui.prev)}
+          ${pagerLink(next, t.ui.next)}
+        </nav>
+      </div>
+    </article>`;
+}
+
+function stackPage(lang, t) {
+  return `<section class="section">
+      <div class="wrap">
+        <header class="section-head">
+          <p class="eyebrow"><span class="idx">03</span>${esc(t.skills.eyebrow)}</p>
+          <h1 class="display display--sm">${esc(t.skills.title)}</h1>
+          <p class="section-sub">${esc(t.metrics.sub)}</p>
+        </header>
+        <dl class="facts">${factRow(t.metrics.items)}</dl>
+        <p class="stats-note">${esc(t.metrics.caption)}</p>
+      </div>
+
+      <div class="wrap section">
+        <div class="split">
+          ${t.skills.groups
+            .map(
+              (g) => `<div class="skill-group reveal">
+            <h3>${esc(g.t)}</h3>
+            <ul>${g.items.map((i) => `<li class="chip">${esc(i)}</li>`).join('')}</ul>
+          </div>`
+            )
+            .join('\n          ')}
+        </div>
+      </div>
+    </section>`;
+}
+
+function aboutPage(lang, t) {
+  return `<section class="section">
+      <div class="wrap">
+        <header class="section-head">
+          <p class="eyebrow"><span class="idx">04</span>${esc(t.about.eyebrow)}</p>
+          <h1 class="display display--sm">${esc(t.about.title)}</h1>
+        </header>
+        <div>
+          ${t.about.p.map((p) => `<p class="body-text">${esc(p)}</p>`).join('\n          ')}
+        </div>
+      </div>
+
+      <div class="wrap section">
+        <div class="cards">
+          ${t.about.points
+            .map(
+              (p) => `<article class="card reveal">
+            <h2 class="card-title">${esc(p.t)}</h2>
+            <p class="card-text">${esc(p.d)}</p>
+          </article>`
+            )
+            .join('\n          ')}
+        </div>
+      </div>
+
+      <div class="wrap section">
+        <header class="section-head">
+          <p class="eyebrow"><span class="idx">05</span>${esc(t.path.eyebrow)}</p>
+          <h2 class="h2">${esc(t.path.title)}</h2>
+          <p class="section-sub">${esc(t.path.sub)}</p>
+        </header>
+        <div class="timeline">
+          ${t.path.items
+            .map(
+              (p) => `<div class="tl-row reveal">
+            <span class="tl-when">${esc(p.when)}</span>
+            <span class="tl-title">${esc(p.t)}</span>
+            <span class="tl-meta">${esc(p.tag)}</span>
+          </div>`
+            )
+            .join('\n          ')}
+        </div>
+      </div>
+    </section>`;
+}
+
+function contactPage(lang, t) {
+  const email = (t.contact.cards.find((c) => c.href.startsWith('mailto:')) || {}).value || '';
+  return `<section class="section">
+      <div class="wrap">
+        <header class="section-head">
+          <p class="eyebrow"><span class="idx">05</span>${esc(t.contact.eyebrow)}</p>
+          <h1 class="display display--sm">${esc(t.contact.title)}</h1>
+          <p class="section-sub">${esc(t.contact.sub)}</p>
+        </header>
+
+        <div class="contact-grid">
+          <div class="contact-cards">
+            ${t.contact.cards
+              .map(
+                (c) => `<a class="contact-card" href="${esc(c.href)}"${
+                  c.href.startsWith('http') ? ' target="_blank" rel="noopener"' : ''
+                }>
+              <span class="label">${esc(c.label)}</span>
+              <span class="value" dir="ltr">${esc(c.value)}<span class="arrow" aria-hidden="true"> →</span></span>
+            </a>`
+              )
+              .join('\n            ')}
+          </div>
+
+          <form class="form" data-contact-form data-email="${esc(email)}" data-subject="${esc(t.ui.emailSubject)}">
+            <div class="field">
+              <label for="f-name">${esc(t.contact.name)}</label>
+              <input id="f-name" name="name" type="text" autocomplete="name" required />
+            </div>
+            <div class="field">
+              <label for="f-email">${esc(t.contact.email)}</label>
+              <input id="f-email" name="email" type="email" autocomplete="email" required />
+            </div>
+            <div class="field">
+              <label for="f-message">${esc(t.contact.message)}</label>
+              <textarea id="f-message" name="message" required></textarea>
+            </div>
+            <button class="btn btn--primary" type="submit">${esc(t.contact.send)}<span class="arrow" aria-hidden="true">→</span></button>
+            <p class="form-note">${esc(t.ui.formNote)}</p>
+          </form>
+        </div>
+      </div>
+    </section>`;
+}
+
+function notFoundPage(lang, t, prefix) {
+  return `<section class="wrap notfound">
+      <p class="code">404</p>
+      <h1 class="h2">${esc(t.meta.notFound.title)}</h1>
+      <p>${esc(t.meta.notFound.description)}</p>
+      <div class="actions">
+        <a class="btn btn--primary" href="${prefix}/">${esc(t.meta.notFound.cta)}<span class="arrow" aria-hidden="true">→</span></a>
+        <a class="btn" href="/en/">English</a>
+      </div>
+    </section>`;
+}
+
+// ---------------------------------------------------------------- routes
+
+function build() {
+  const pages = [];
+
+  for (const lang of LANGS) {
+    const t = CONTENT[lang];
+    const prefix = prefixFor(lang);
+    const meta = t.meta;
+
+    pages.push({
+      lang,
+      path: `${prefix}/`,
+      title: `${t.brand} · ${meta.home.title}`,
+      description: meta.home.description,
+      main: homePage(lang, t, prefix),
+      jsonLd: personLd(lang, t),
+    });
+
+    pages.push({
+      lang,
+      path: `${prefix}/work/`,
+      title: `${meta.work.title} · ${t.brand}`,
+      description: meta.work.description,
+      main: workPage(lang, t, prefix),
+      jsonLd: breadcrumbLd(lang, t, [
+        { name: t.ui.home, item: `${ORIGIN}${prefix}/` },
+        { name: meta.work.title, item: `${ORIGIN}${prefix}/work/` },
+      ]),
+    });
+
+    for (const item of t.work.items) {
+      pages.push({
+        lang,
+        path: `${prefix}/work/${item.slug}/`,
+        title: `${item.name} · ${item.sub} · ${t.brand}`,
+        description: clip(item.objective),
+        main: projectPage(lang, t, prefix, item),
+        jsonLd: breadcrumbLd(lang, t, [
+          { name: t.ui.home, item: `${ORIGIN}${prefix}/` },
+          { name: meta.work.title, item: `${ORIGIN}${prefix}/work/` },
+          { name: item.name, item: `${ORIGIN}${prefix}/work/${item.slug}/` },
+        ]),
+      });
+    }
+
+    pages.push({
+      lang,
+      path: `${prefix}/stack/`,
+      title: `${meta.stack.title} · ${t.brand}`,
+      description: meta.stack.description,
+      main: stackPage(lang, t, prefix),
+      jsonLd: breadcrumbLd(lang, t, [
+        { name: t.ui.home, item: `${ORIGIN}${prefix}/` },
+        { name: meta.stack.title, item: `${ORIGIN}${prefix}/stack/` },
+      ]),
+    });
+
+    pages.push({
+      lang,
+      path: `${prefix}/about/`,
+      title: `${meta.about.title} · ${t.brand}`,
+      description: meta.about.description,
+      main: aboutPage(lang, t, prefix),
+      jsonLd: breadcrumbLd(lang, t, [
+        { name: t.ui.home, item: `${ORIGIN}${prefix}/` },
+        { name: meta.about.title, item: `${ORIGIN}${prefix}/about/` },
+      ]),
+    });
+
+    pages.push({
+      lang,
+      path: `${prefix}/contact/`,
+      title: `${meta.contact.title} · ${t.brand}`,
+      description: meta.contact.description,
+      main: contactPage(lang, t, prefix),
+      jsonLd: breadcrumbLd(lang, t, [
+        { name: t.ui.home, item: `${ORIGIN}${prefix}/` },
+        { name: meta.contact.title, item: `${ORIGIN}${prefix}/contact/` },
+      ]),
+    });
+  }
+
+  for (const page of pages) {
+    const t = CONTENT[page.lang];
+    const dir = page.path === '/' ? ROOT : join(ROOT, page.path);
+    mkdirSync(dir, { recursive: true });
+    writeFileSync(join(dir, 'index.html'), shell({ ...page, t }));
+  }
+
+  // 404 — Arabic shell, links to both languages
+  {
+    const t = CONTENT.ar;
+    const path = '/404.html';
+    writeFileSync(
+      join(ROOT, '404.html'),
+      shell({
+        lang: 'ar',
+        t,
+        path,
+        title: `${t.meta.notFound.title} · ${t.brand}`,
+        description: t.meta.notFound.description,
+        main: notFoundPage('ar', t, ''),
+        jsonLd: breadcrumbLd('ar', t, [{ name: t.ui.home, item: `${ORIGIN}/` }, { name: t.meta.notFound.title }]),
+      })
+    );
+  }
+
+  // sitemap with language alternates
+  const urls = pages
+    .map((page) => {
+      const ar = page.lang === 'ar' ? page.path : altPathFor(page.lang, page.path);
+      const en = page.lang === 'en' ? page.path : altPathFor(page.lang, page.path);
+      return `  <url>
+    <loc>${ORIGIN}${page.path}</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="${ORIGIN}${ar}" />
+    <xhtml:link rel="alternate" hreflang="en" href="${ORIGIN}${en}" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="${ORIGIN}${ar}" />
+  </url>`;
+    })
+    .join('\n');
+
+  writeFileSync(
+    join(ROOT, 'sitemap.xml'),
+    `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${urls}\n</urlset>\n`
+  );
+
+  writeFileSync(join(ROOT, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${ORIGIN}/sitemap.xml\n`);
+
+  console.log(`pages  ${pages.length}`);
+  for (const page of pages) console.log(`  ${page.path}`);
+  console.log('+ 404.html, sitemap.xml, robots.txt');
+}
+
+build();

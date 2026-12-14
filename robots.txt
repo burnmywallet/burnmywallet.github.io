@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://burnmywallet.github.io/sitemap.xml
