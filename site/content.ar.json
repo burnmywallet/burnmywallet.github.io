@@ -422,7 +422,11 @@
        "ترخيص النسخة المحلية وتحديثاتها، وتطبيق مبيعات للموبايل"
       ]
      }
-    ]
+    ],
+    "status": {
+     "state": "archived",
+     "label": "متوقف ومؤرشف"
+    }
    },
    {
     "id": "logistox",
@@ -458,7 +462,11 @@
       "k": "تقرير PDF وExcel"
      }
     ],
-    "note": "الريبو خاص حاليًا."
+    "note": "الريبو خاص حاليًا.",
+    "status": {
+     "state": "delivered",
+     "label": "مُسلَّم"
+    }
    },
    {
     "id": "stock",
@@ -499,7 +507,11 @@
       "k": "كونترولر"
      }
     ],
-    "note": "الريبو خاص حاليًا."
+    "note": "الريبو خاص حاليًا.",
+    "status": {
+     "state": "delivered",
+     "label": "مُسلَّم"
+    }
    },
    {
     "id": "dar",
@@ -539,7 +551,11 @@
       "k": "ألف سطر PHP"
      }
     ],
-    "note": "الريبو خاص حاليًا، لذا لا يوجد رابط."
+    "note": "الريبو خاص حاليًا، لذا لا يوجد رابط.",
+    "status": {
+     "state": "delivered",
+     "label": "مُسلَّم"
+    }
    }
   ]
  },
@@ -664,6 +680,38 @@
   ]
  },
  "footer": {
-  "built": "React · Tailwind · Framer Motion · GitHub Pages"
+  "built": "HTML · CSS · JavaScript · GitHub Pages"
+ },
+ "ui": {
+  "skip": "تخطَّ إلى المحتوى",
+  "navLabel": "أقسام الموقع",
+  "langName": "العربية",
+  "langSwitch": "English",
+  "langSwitchLabel": "اقرأ الصفحة بالإنجليزية",
+  "copyright": "© 2026 Abdelrahman Khamis — BURNMYWALLET. All rights reserved.",
+  "menu": "الأقسام",
+  "onThisPage": "في هذه الصفحة",
+  "factsLabel": "أرقام من الكود",
+  "systemsTitle": "الأنظمة",
+  "systemsSub": "أربعة أنظمة بنيتها بنفسي: ثلاثة مُسلَّمة، ومنصة متوقفة ومؤرشفة.",
+  "systemsAll": "كل المشاريع",
+  "contactTitle": "تواصل",
+  "contactSub": "واتساب أو بريد إلكتروني، والرد في نفس اليوم.",
+  "statusArchived": "متوقف ومؤرشف",
+  "statusDelivered": "مُسلَّم",
+  "backToWork": "كل المشاريع",
+  "prev": "السابق",
+  "next": "التالي",
+  "emailSubject": "مشروع جديد",
+  "formName": "الاسم",
+  "formEmail": "البريد الإلكتروني",
+  "formMessage": "تفاصيل المشروع",
+  "formSend": "افتح البريد بالرسالة",
+  "formNote": "تُفتح الرسالة جاهزة في برنامج البريد لديك، ولا تُرسل من الموقع.",
+  "builtWith": "HTML · CSS · JavaScript · GitHub Pages",
+  "updatedLabel": "آخر تحديث",
+  "updatedValue": "ديسمبر 2026",
+  "pageNotFound": "الصفحة غير موجودة",
+  "home": "الرئيسية"
  }
 }

@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8" />
+<title>BURNMYWALLET — share card</title>
+<link rel="stylesheet" href="/assets/fonts/fonts.css" />
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 1200px; height: 630px; }
+  body {
+    background: #08090c;
+    color: #f3f5f8;
+    font-family: 'IBM Plex Sans Arabic', system-ui, sans-serif;
+    position: relative;
+    overflow: hidden;
+    padding: 76px 80px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .grid {
+    position: absolute; inset: 0;
+    background-image: linear-gradient(rgba(255,255,255,.07) 1px, transparent 1px),
+                      linear-gradient(90deg, rgba(255,255,255,.07) 1px, transparent 1px);
+    background-size: 80px 80px;
+    -webkit-mask-image: radial-gradient(120% 90% at 70% 0%, #000 10%, transparent 70%);
+    mask-image: radial-gradient(120% 90% at 70% 0%, #000 10%, transparent 70%);
+  }
+  .glow {
+    position: absolute; inset: -30% -10% auto auto; width: 70%; height: 120%;
+    background: radial-gradient(60% 60% at 70% 40%, rgba(232,163,61,.22), transparent 70%);
+  }
+  .row { display: flex; align-items: center; gap: 16px; position: relative; }
+  .mark { width: 14px; height: 14px; background: #e8a33d; border-radius: 2px; box-shadow: 0 0 0 6px rgba(232,163,61,.14); }
+  .brand { font-family: ui-monospace, monospace; font-size: 20px; letter-spacing: .22em; text-transform: uppercase; }
+  h1 {
+    font-size: 88px; line-height: 1.02; font-weight: 600; letter-spacing: -.035em;
+    max-width: 15ch; position: relative;
+  }
+  h1 em { font-style: normal; color: #e8a33d; }
+  .foot { display: flex; align-items: flex-end; justify-content: space-between; position: relative; }
+  .who { font-size: 26px; color: #c6ccd6; }
+  .who b { display: block; font-weight: 600; color: #f3f5f8; font-size: 30px; margin-bottom: 6px; }
+  .url { font-family: ui-monospace, monospace; font-size: 18px; color: #8b94a2; letter-spacing: .06em; }
+  .rule { height: 1px; background: linear-gradient(90deg, #e8a33d, rgba(232,163,61,0)); position: relative; margin: 28px 0; }
+</style>
+</head>
+<body>
+  <div class="grid"></div>
+  <div class="glow"></div>
+  <div class="row"><span class="mark"></span><span class="brand">Burnmywallet</span></div>
+  <div>
+    <h1>Software that runs <em>the business.</em></h1>
+    <div class="rule"></div>
+    <div class="foot">
+      <div class="who"><b>Abdelrahman Khamis</b>Independent Software Engineer</div>
+      <div class="url">burnmywallet.github.io</div>
+    </div>
+  </div>
+</body>
+</html>

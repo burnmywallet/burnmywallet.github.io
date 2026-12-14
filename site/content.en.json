@@ -422,7 +422,11 @@
        "On-premise licensing and updates, and a mobile sales app"
       ]
      }
-    ]
+    ],
+    "status": {
+     "state": "archived",
+     "label": "Stopped and archived"
+    }
    },
    {
     "id": "logistox",
@@ -458,7 +462,11 @@
       "k": "PDF and Excel reports"
      }
     ],
-    "note": "Private repo for now."
+    "note": "Private repo for now.",
+    "status": {
+     "state": "delivered",
+     "label": "Delivered"
+    }
    },
    {
     "id": "stock",
@@ -499,7 +507,11 @@
       "k": "controllers"
      }
     ],
-    "note": "Private repo for now."
+    "note": "Private repo for now.",
+    "status": {
+     "state": "delivered",
+     "label": "Delivered"
+    }
    },
    {
     "id": "dar",
@@ -539,7 +551,11 @@
       "k": "k lines of PHP"
      }
     ],
-    "note": "The repository is private for now, so there is no link."
+    "note": "The repository is private for now, so there is no link.",
+    "status": {
+     "state": "delivered",
+     "label": "Delivered"
+    }
    }
   ]
  },
@@ -664,6 +680,38 @@
   ]
  },
  "footer": {
-  "built": "React · Tailwind · Framer Motion · GitHub Pages"
+  "built": "HTML · CSS · JavaScript · GitHub Pages"
+ },
+ "ui": {
+  "skip": "Skip to content",
+  "navLabel": "Site sections",
+  "langName": "English",
+  "langSwitch": "عربي",
+  "langSwitchLabel": "Read this page in Arabic",
+  "copyright": "© 2026 Abdelrahman Khamis — BURNMYWALLET. All rights reserved.",
+  "menu": "Sections",
+  "onThisPage": "On this page",
+  "factsLabel": "Numbers from the code",
+  "systemsTitle": "Systems",
+  "systemsSub": "Four systems I built myself: three delivered, and one platform stopped and archived.",
+  "systemsAll": "All projects",
+  "contactTitle": "Contact",
+  "contactSub": "WhatsApp or email, and I answer the same day.",
+  "statusArchived": "Stopped and archived",
+  "statusDelivered": "Delivered",
+  "backToWork": "All projects",
+  "prev": "Previous",
+  "next": "Next",
+  "emailSubject": "New project",
+  "formName": "Your name",
+  "formEmail": "Your email",
+  "formMessage": "Project details",
+  "formSend": "Open email with this message",
+  "formNote": "The message opens ready in your email app. Nothing is sent from the site.",
+  "builtWith": "HTML · CSS · JavaScript · GitHub Pages",
+  "updatedLabel": "Last updated",
+  "updatedValue": "December 2026",
+  "pageNotFound": "Page not found",
+  "home": "Home"
  }
 }
