@@ -33,11 +33,11 @@
  "meta": {
   "home": {
    "title": "Independent Software Engineer",
-   "description": "Independent software engineer. I am building Daftar Cloud, a multi-tenant cloud accounting and ERP platform, alongside web platforms, inventory and sales systems and financial reporting."
+   "description": "Independent software engineer. I built Daftar Cloud, a multi-tenant cloud accounting and ERP platform, alongside web platforms, inventory and sales systems and financial reporting."
   },
   "work": {
    "title": "Work",
-   "description": "Four web systems: Daftar Cloud in active development, and three delivered: Logistox, Stock-Movement and Dar Analytics. Each with its objective, stack and figures from the code."
+   "description": "Four web systems: Daftar Cloud stopped and archived, and three delivered: Logistox, Stock-Movement and Dar Analytics. Each with its objective, stack and figures from the code."
   },
   "stack": {
    "title": "Stack and numbers",
@@ -69,14 +69,14 @@
   "features": "Features",
   "facts": "Numbers from the code",
   "capabilities": "Built capabilities",
-  "direction": "In progress and direction"
+  "direction": "Status and direction"
  },
  "brand": "BURNMYWALLET",
  "hero": {
   "brand": "BURNMYWALLET",
   "role": "Independent Software Engineer",
   "headline": "I Build Software That Powers Businesses.",
-  "tagline": "I am building Daftar Cloud, a multi-tenant cloud accounting and ERP platform.",
+  "tagline": "Daftar Cloud, a multi-tenant cloud accounting and ERP platform, stopped and archived.",
   "lead": "Web platforms, Windows software for inventory and accounting, and Android apps, from the database to the interface.",
   "ctaPrimary": "Explore My Work",
   "ctaSecondary": "Start a Project",
@@ -169,7 +169,7 @@
   "eyebrow": "About",
   "title": "Systems on real data",
   "p": [
-   "I am Abdelrahman Khamis, an independent software engineer working under the name BURNMYWALLET. I build the systems companies run on: inventory and sales, the documentary cycle, and financial reporting. I am currently building Daftar Cloud, a multi-tenant cloud accounting and ERP platform.",
+   "I am Abdelrahman Khamis, an independent software engineer working under the name BURNMYWALLET. I build the systems companies run on: inventory and sales, the documentary cycle, and financial reporting. Daftar Cloud, a multi-tenant cloud accounting and ERP platform, is stopped and archived.",
    "I write the system from the database up: Python and FastAPI with PostgreSQL and SQLAlchemy in Daftar Cloud, MySQL in the earlier systems, and a PHP edition. Invoicing and item movement, PDF and Excel reporting, user permissions and an audit log.",
    "The work continues inside the documentary cycle: treasury, payroll, receivables and collections, costing and pricing, and KPIs."
   ],
@@ -191,7 +191,7 @@
  "work": {
   "eyebrow": "Work",
   "title": "Systems I built",
-  "sub": "Three delivered systems, and a fourth in active development. Pick a platform.",
+  "sub": "Three delivered systems, and a fourth stopped and archived. Pick a platform.",
   "filters": [
    {
     "id": "all",
@@ -227,7 +227,7 @@
     "platform": "web",
     "slug": "daftar-cloud",
     "name": "Daftar Cloud",
-    "sub": "Multi-tenant cloud accounting and ERP platform, in active development",
+    "sub": "Multi-tenant cloud accounting and ERP platform, stopped and archived",
     "stack": [
      "Python",
      "FastAPI",
@@ -236,7 +236,7 @@
      "React · TypeScript"
     ],
     "objective": "A cloud accounting and ERP platform for several companies at once, Arabic first, for small and mid-sized businesses, distributors, retailers and light manufacturing. One posting engine sits under all of it: every invoice, voucher, goods receipt or payroll run becomes exactly one balanced journal entry, and every figure in every report is read back from posted entries and posted stock movements.",
-    "role": "I am building the platform end to end: the design, the database, the posting engine, the API, the web client and the tests.",
+    "role": "I built the platform end to end: the design, the database, the posting engine, the API, the web client and the tests.",
     "built": [
      "One posting engine under every module",
      "One platform for several companies and branches",
@@ -261,7 +261,7 @@
       "k": "backend tests"
      }
     ],
-    "note": "In active development: printed documents in the Egyptian company format are still in progress. Figures measured on the code on 12 December 2026; the repository is private.",
+    "note": "Stopped and archived. Printed documents in the Egyptian company format were still in progress when work stopped. Figures measured on the code on 12 December 2026; the repository has been deleted from GitHub.",
     "groups": [
      {
       "t": "Platform and multi-tenancy",
@@ -379,7 +379,7 @@
        "Prefix, padding, yearly reset and starting number, optionally per branch",
        "Numbers taken at posting, with drafts carrying a temporary reference so an unposted draft leaves no hole in the posted sequence",
        "A document-range endpoint returning rows in number order with a gap check that reports missing, draft and voided numbers",
-       "In progress: stock adjustment, the last path without a number, becomes a numbered document with its own series"
+       "Not completed: stock adjustment, the last path without a number, becomes a numbered document with its own series"
       ]
      },
      {
@@ -404,7 +404,7 @@
     ],
     "nextGroups": [
      {
-      "t": "In progress now",
+      "t": "Stopped and archived",
       "items": [
        "The invoice and return layout in his format: the columns and boxes, the previous balance, the current balance and the net, and the amount in words in pounds and piastres",
        "The voucher-sheet format, and rolling the letterhead and the entry stamp onto the remaining documents and reports",
@@ -565,7 +565,7 @@
     "k": "delivered systems"
    }
   ],
-  "caption": "Three delivered systems, and a fourth in development."
+  "caption": "Three delivered systems, and a fourth stopped and archived."
  },
  "skills": {
   "eyebrow": "Skills",
@@ -614,7 +614,7 @@
     "when": "2026",
     "t": "Daftar Cloud · cloud accounting and ERP platform",
     "d": "Python · FastAPI · PostgreSQL · React",
-    "tag": "In development"
+    "tag": "Stopped and archived"
    },
    {
     "when": "2026",

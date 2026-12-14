@@ -26,7 +26,7 @@
 
 - `/` **الرئيسية** — الهيرو، والمنصة الحالية، وقائمة الأنظمة بروابط صفحاتها.
 - `/work/` **المشاريع** — فلتر حسب المنصة، وبطاقة لكل نظام فيها هدفه وأرقامه.
-- `/work/daftar-cloud/` **دفتر كلاود** — منصة محاسبة وERP سحابية متعددة الشركات، قيد التطوير: الهدف، والإسهام، والمميزات، وأرقام من الكود.
+- `/work/daftar-cloud/` **دفتر كلاود** — منصة محاسبة وERP سحابية متعددة الشركات، متوقفة ومؤرشفة: الهدف، والإسهام، والمميزات، وأرقام من الكود.
 - `/work/logistox/` · `/work/stock-movement/` · `/work/dar-analytics/` — صفحة لكل نظام مُسلَّم.
 - `/stack/` **التقنيات والأرقام** — المهارات، وأرقام مقاسة على الكود.
 - `/about/` **نبذة** — طريقة العمل، والتخصصات، والأنظمة بترتيب بنائها.
@@ -65,7 +65,7 @@ node site/build.mjs   # ثم commit وpush، وGitHub Pages ينشر من main
 ## المحتوى والأرقام
 
 - لا أرقام ولا إنجازات غير موثقة. كل رقم مأخوذ من الكود: 194 نقطة API و31 جدولًا و25 تقريرًا في Logistox، و34 صفحة إدارة و8 نقاط API و9 جداول في Dar Analytics، و67 جدولًا و23 وحدة API و129 اختبار باك-إند في دفتر كلاود (ديسمبر 2026).
-- دفتر كلاود قيد التطوير، والصفحة تقول ذلك صراحةً ولا تدّعي أنه منشور.
+- دفتر كلاود متوقف ومؤرشف، والصفحة تقول ذلك صراحةً ولا تدّعي أنه منشور.
 - الثيمات: `midnight` و`obsidian` و`light` و`warm`. الاختيار يتخزن في المتصفح، وأول زيارة تتبع إعداد النظام.
 
 ## التواصل
@@ -84,7 +84,7 @@ A static personal site for Abdelrahman Khamis. One interface in Arabic and Engli
 
 - `/` **Home** — hero, the current flagship, and the systems as links to their pages.
 - `/work/` **Work** — a platform filter and one card per system with its objective and figures.
-- `/work/daftar-cloud/` **Daftar Cloud** — a multi-tenant cloud accounting and ERP platform in active development: objective, contribution, features and figures from the code.
+- `/work/daftar-cloud/` **Daftar Cloud** — a multi-tenant cloud accounting and ERP platform, stopped and archived: objective, contribution, features and figures from the code.
 - `/work/logistox/` · `/work/stock-movement/` · `/work/dar-analytics/` — one page per delivered system.
 - `/stack/` **Stack and numbers** — skills and the figures measured on the code.
 - `/about/` **About** — how I work, the specialties, and the systems in the order I built them.
@@ -123,7 +123,7 @@ node site/build.mjs   # then commit and push; GitHub Pages publishes from main
 ## Content and numbers
 
 - No undocumented figures. Every number is measured on the code: 194 API endpoints, 31 tables and 25 reports in Logistox; 34 admin pages, 8 API endpoints and 9 tables in Dar Analytics; 67 tables, 23 API modules and 129 backend tests in Daftar Cloud (December 2026).
-- Daftar Cloud is in active development, and its page says so instead of implying it ships today.
+- Daftar Cloud is stopped and archived, and its page says so instead of implying it ships today.
 - Themes: `midnight`, `obsidian`, `light` and `warm`. The choice is stored in the browser, and a first visit follows the system setting.
 
 ## Contact
