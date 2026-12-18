@@ -82,19 +82,19 @@
     "ctaSecondary": "Start a Project",
     "stats": [
       {
-        "v": 194,
+        "v": 232,
         "k": "API endpoints"
       },
       {
-        "v": 34,
-        "k": "admin pages"
+        "v": 109,
+        "k": "admin screens"
       },
       {
-        "v": 25,
-        "k": "PDF and Excel reports"
+        "v": 129,
+        "k": "database tables"
       }
     ],
-    "statsNote": "From the Logistox, Dar Analytics and Bsocial codebases.",
+    "statsNote": "Counted from the Logistox, Dar Analytics, Stock-Movement and Bsocial code, 18 December 2026.",
     "panelTitle": "The stack I work in",
     "panelStack": [
       "Python",
@@ -242,14 +242,14 @@
         "role": "I build the whole platform: the design, the database, the backend, the interface, the tests and the documentation.",
         "built": [
           "Phase one of the backend is complete and running on real PostgreSQL",
-          "64 backend tests, all passing",
+          "71 automated tests in the repository",
           "13 database tables with an Alembic migration applied to a real database",
           "Arabic and English, RTL and LTR, in four themes"
         ],
         "facts": [
           {
-            "v": "64",
-            "k": "backend tests"
+            "v": "71",
+            "k": "automated tests"
           },
           {
             "v": "13",
@@ -353,22 +353,22 @@
         "facts": [
           {
             "v": "1",
-            "k": "posting engine for every module"
+            "k": "posting engine under every module"
           },
           {
-            "v": "67",
-            "k": "database tables"
+            "v": "Multi",
+            "k": "companies and branches"
           },
           {
-            "v": "23",
-            "k": "API modules"
+            "v": "Arabic",
+            "k": "Arabic-first interface and reports"
           },
           {
-            "v": "129",
-            "k": "backend tests"
+            "v": "Archived",
+            "k": "repo removed from GitHub"
           }
         ],
-        "note": "Stopped and archived. Printed documents in the Egyptian company format were still in progress when work stopped. Figures measured on the code on 12 December 2026; the repository has been deleted from GitHub.",
+        "note": "Stopped and archived. Printed documents in the Egyptian company format were in progress when it stopped. The repository was removed from GitHub, so there are no current numbers I can stand behind.",
         "groups": [
           {
             "t": "Platform and multi-tenancy",
@@ -564,22 +564,26 @@
         "role": "I wrote the whole system: database, API, interface and reports.",
         "built": [
           "Item movement, invoices and balances",
-          "25 PDF and Excel reports",
+          "33 PDF and Excel reports",
           "User permissions, audit log and backups",
           "HTML, CSS and JavaScript front end on Mako templates"
         ],
         "facts": [
           {
-            "v": "194",
+            "v": "164",
             "k": "API endpoints"
           },
           {
-            "v": "31",
+            "v": "34",
             "k": "database tables"
           },
           {
-            "v": "25",
+            "v": "33",
             "k": "PDF and Excel reports"
+          },
+          {
+            "v": "61.5",
+            "k": "k lines of Python"
           }
         ],
         "note": "Private repo for now.",
@@ -671,26 +675,26 @@
         "objective": "A system that runs a lab from booking to result: patients, appointments, tests and results, with an admin dashboard, a technician dashboard and PDF reports.",
         "role": "The whole system from scratch: database, admin pages, API and PDF reports.",
         "built": [
-          "34 admin pages: patients, appointments, tests, results, technicians, reports, settings",
+          "83 admin pages: patients, appointments, tests, results, technicians, reports, settings",
           "8 notification API endpoints: unread counter, mark as read, delete",
           "Roles (admin, technician, patient) and login-attempt logging",
           "Arabic PDF reports with TFPDF, plus result downloads with every download logged"
         ],
         "facts": [
           {
-            "v": "34",
+            "v": "83",
             "k": "admin pages"
           },
           {
-            "v": "8",
+            "v": "19",
             "k": "API endpoints"
           },
           {
-            "v": "9",
+            "v": "54",
             "k": "database tables"
           },
           {
-            "v": "11.9",
+            "v": "40.4",
             "k": "k lines of PHP"
           }
         ],
