@@ -29,8 +29,9 @@
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
 <link rel="preload" href="/assets/fonts/ibm-plex-sans-arabic-400-arabic.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="preload" href="/assets/fonts/ibm-plex-sans-arabic-700-arabic.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" as="image" href="/assets/portrait.webp" imagesrcset="/assets/portrait-400.webp 400w, /assets/portrait.webp 800w" imagesizes="(max-width: 900px) 92vw, 420px" type="image/webp" />
 <link rel="stylesheet" href="/assets/fonts/fonts.css" />
-<link rel="stylesheet" href="/assets/style.css" />
+<link rel="stylesheet" href="/assets/style.min.css" />
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Person","name":"Abdelrahman Khamis","alternateName":"BURNMYWALLET","jobTitle":"مهندس برمجيات مستقل","url":"https://burnmywallet.github.io/","image":"https://burnmywallet.github.io/assets/portrait.jpg","email":"mailto:ujarangel@gmail.com","sameAs":["https://github.com/burnmywallet"],"knowsAbout":["Python · FastAPI","SQLAlchemy 2 · PostgreSQL","PHP","JavaScript · TypeScript","React","HTML · CSS","SQL · MySQL","REST APIs","تعدد الشركات وعزل البيانات","صلاحيات المستخدمين","سجل تغييرات ونسخ احتياطي","تقارير PDF وExcel"]}
 </script>
@@ -43,7 +44,7 @@
           <span class="brand-mark" aria-hidden="true"></span>
           <span class="brand-name">BURNMYWALLET</span>
         </a>
-        <nav class="nav" aria-label="أقسام الموقع">
+        <nav class="nav" id="site-nav" aria-label="أقسام الموقع">
           <a class="nav-link" href="/" aria-current="page">الرئيسية</a>
           <a class="nav-link" href="/work/">المشاريع</a>
           <a class="nav-link" href="/stack/">التقنيات</a>
@@ -53,6 +54,7 @@
         <div class="head-tools">
           <a class="lang" href="/en/" hreflang="en" lang="en" title="اقرأ الصفحة بالإنجليزية">English</a>
           <div class="themes" role="group" aria-label="الثيم"><button class="theme-dot" type="button" data-theme-set="midnight" aria-pressed="false" aria-label="داكن أزرق" title="داكن أزرق"></button><button class="theme-dot" type="button" data-theme-set="obsidian" aria-pressed="false" aria-label="أسود زمردي" title="أسود زمردي"></button><button class="theme-dot" type="button" data-theme-set="light" aria-pressed="false" aria-label="فاتح" title="فاتح"></button><button class="theme-dot" type="button" data-theme-set="warm" aria-pressed="false" aria-label="دافئ" title="دافئ"></button></div>
+          <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="الأقسام"><span></span><span></span></button>
         </div>
       </div>
     </header>
@@ -67,13 +69,16 @@
             <a class="btn btn--primary" href="/work/">استعرض أعمالي<span class="arrow" aria-hidden="true">→</span></a>
             <a class="btn" href="/contact/">ابدأ مشروع</a>
           </div>
-          <p class="hero-note">دفتر كلاود، منصة محاسبة وERP سحابية متعددة الشركات، متوقف ومؤرشف.</p>
+          <p class="hero-note">أعمل الآن على Bsocial، شبكة اجتماعية مفتوحة المصدر، وعلى أنظمة المخازن والمحاسبة للشركات.</p>
           <dl class="stats"><div class="stat"><dt>نقطة API</dt><dd>194</dd></div><div class="stat"><dt>صفحة إدارة</dt><dd>34</dd></div><div class="stat"><dt>تقرير PDF وExcel</dt><dd>25</dd></div></dl>
-          <p class="stats-note">من كود Logistox و Dar Analytics.</p>
+          <p class="stats-note">من كود Logistox و Dar Analytics و Bsocial.</p>
         </div>
         <aside class="hero-aside">
           <figure class="portrait">
-            <img src="/assets/portrait.jpg" alt="Abdelrahman Khamis" width="800" height="1000" loading="eager" decoding="async" />
+            <picture>
+              <source type="image/webp" srcset="/assets/portrait-400.webp 400w, /assets/portrait.webp 800w" sizes="(max-width: 900px) 92vw, 420px" />
+              <img src="/assets/portrait.jpg" alt="Abdelrahman Khamis" width="800" height="1000" loading="eager" fetchpriority="high" decoding="async" />
+            </picture>
             <figcaption><span>Abdelrahman Khamis</span><span>BURNMYWALLET</span></figcaption>
           </figure>
           <div class="panel">
@@ -95,8 +100,22 @@
         </header>
         <ol class="ledger">
           <li class="ledger-row">
-            <a class="ledger-link" href="/work/daftar-cloud/">
+            <a class="ledger-link" href="/work/bsocial/">
               <span class="ledger-idx">01</span>
+              <span class="ledger-main">
+                <span class="ledger-name">Bsocial</span>
+                <span class="ledger-sub">شبكة اجتماعية مفتوحة المصدر لجماعات حقيقية</span>
+              </span>
+              <span class="ledger-meta">
+                <span class="ledger-stack">Python · FastAPI · PostgreSQL</span>
+                <span class="status status--building">قيد التطوير</span>
+              </span>
+              <span class="ledger-arrow" aria-hidden="true">↗</span>
+            </a>
+          </li>
+          <li class="ledger-row">
+            <a class="ledger-link" href="/work/daftar-cloud/">
+              <span class="ledger-idx">02</span>
               <span class="ledger-main">
                 <span class="ledger-name">Daftar Cloud</span>
                 <span class="ledger-sub">منصة محاسبة وERP سحابية متعددة الشركات، متوقفة ومؤرشفة</span>
@@ -110,7 +129,7 @@
           </li>
           <li class="ledger-row">
             <a class="ledger-link" href="/work/logistox/">
-              <span class="ledger-idx">02</span>
+              <span class="ledger-idx">03</span>
               <span class="ledger-main">
                 <span class="ledger-name">Logistox</span>
                 <span class="ledger-sub">نظام مخازن ومبيعات</span>
@@ -124,7 +143,7 @@
           </li>
           <li class="ledger-row">
             <a class="ledger-link" href="/work/stock-movement/">
-              <span class="ledger-idx">03</span>
+              <span class="ledger-idx">04</span>
               <span class="ledger-main">
                 <span class="ledger-name">Stock-Movement</span>
                 <span class="ledger-sub">نظام إدارة مخازن ومستودعات</span>
@@ -138,7 +157,7 @@
           </li>
           <li class="ledger-row">
             <a class="ledger-link" href="/work/dar-analytics/">
-              <span class="ledger-idx">04</span>
+              <span class="ledger-idx">05</span>
               <span class="ledger-main">
                 <span class="ledger-name">Dar Analytics</span>
                 <span class="ledger-sub">نظام إدارة معمل تحاليل</span>

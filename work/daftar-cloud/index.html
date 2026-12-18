@@ -29,8 +29,9 @@
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
 <link rel="preload" href="/assets/fonts/ibm-plex-sans-arabic-400-arabic.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="preload" href="/assets/fonts/ibm-plex-sans-arabic-700-arabic.woff2" as="font" type="font/woff2" crossorigin />
+
 <link rel="stylesheet" href="/assets/fonts/fonts.css" />
-<link rel="stylesheet" href="/assets/style.css" />
+<link rel="stylesheet" href="/assets/style.min.css" />
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"الرئيسية","item":"https://burnmywallet.github.io/"},{"@type":"ListItem","position":2,"name":"المشاريع","item":"https://burnmywallet.github.io/work/"},{"@type":"ListItem","position":3,"name":"Daftar Cloud","item":"https://burnmywallet.github.io/work/daftar-cloud/"}]}
 </script>
@@ -43,7 +44,7 @@
           <span class="brand-mark" aria-hidden="true"></span>
           <span class="brand-name">BURNMYWALLET</span>
         </a>
-        <nav class="nav" aria-label="أقسام الموقع">
+        <nav class="nav" id="site-nav" aria-label="أقسام الموقع">
           <a class="nav-link" href="/">الرئيسية</a>
           <a class="nav-link" href="/work/">المشاريع</a>
           <a class="nav-link" href="/stack/">التقنيات</a>
@@ -53,6 +54,7 @@
         <div class="head-tools">
           <a class="lang" href="/en/work/daftar-cloud/" hreflang="en" lang="en" title="اقرأ الصفحة بالإنجليزية">English</a>
           <div class="themes" role="group" aria-label="الثيم"><button class="theme-dot" type="button" data-theme-set="midnight" aria-pressed="false" aria-label="داكن أزرق" title="داكن أزرق"></button><button class="theme-dot" type="button" data-theme-set="obsidian" aria-pressed="false" aria-label="أسود زمردي" title="أسود زمردي"></button><button class="theme-dot" type="button" data-theme-set="light" aria-pressed="false" aria-label="فاتح" title="فاتح"></button><button class="theme-dot" type="button" data-theme-set="warm" aria-pressed="false" aria-label="دافئ" title="دافئ"></button></div>
+          <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="الأقسام"><span></span><span></span></button>
         </div>
       </div>
     </header>
@@ -64,11 +66,16 @@
           <a href="/work/">المشاريع</a><span class="sep">/</span>
           <span aria-current="page">Daftar Cloud</span>
         </nav>
-        <p class="status status--archived">متوقف ومؤرشف</p>
+        <p class="proj-kicker"><span class="proj-count" dir="ltr">02 / 05</span><span class="status status--archived">متوقف ومؤرشف</span></p>
         <h1 class="display display--sm">Daftar Cloud</h1>
         <p class="lede">منصة محاسبة وERP سحابية متعددة الشركات، متوقفة ومؤرشفة</p>
         <ul class="chips"><li class="chip">Python</li><li class="chip">FastAPI</li><li class="chip">SQLAlchemy 2</li><li class="chip">PostgreSQL</li><li class="chip">React · TypeScript</li></ul>
         <dl class="facts"><div class="fact"><dd>1</dd><dt>محرك ترحيل تحت كل الوحدات</dt></div><div class="fact"><dd>67</dd><dt>جدول قاعدة بيانات</dt></div><div class="fact"><dd>23</dd><dt>وحدة API</dt></div><div class="fact"><dd>129</dd><dt>اختبار باك-إند</dt></div></dl>
+        <figure class="arch">
+          <div class="arch-col"><span class="arch-label">الواجهة</span><ul class="chips"><li class="chip">React</li><li class="chip">TypeScript</li></ul></div>
+          <div class="arch-col"><span class="arch-label">الخدمة</span><ul class="chips"><li class="chip">FastAPI</li><li class="chip">SQLAlchemy</li></ul></div>
+          <div class="arch-col"><span class="arch-label">البيانات</span><ul class="chips"><li class="chip">PostgreSQL</li></ul></div>
+        </figure>
       </header>
 
       <div class="wrap proj-body">
@@ -79,26 +86,26 @@
         <div class="proj-main">
           <section class="proj-sec reveal" id="objective">
             <div class="proj-sec-head">
-              <p class="eyebrow"><span class="idx">01</span>الهدف</p>
+              <h2 class="eyebrow"><span class="idx">01</span>الهدف</h2>
             </div>
             <p class="body-text">منصة محاسبة وتخطيط موارد سحابية تخدم عدة شركات في وقت واحد، عربية أولًا، للشركات الصغيرة والمتوسطة والموزعين وتجار التجزئة والتصنيع الخفيف. يقوم كل شيء فيها على محرك ترحيل واحد: كل فاتورة أو سند أو إذن أو مسير رواتب يصبح قيدًا محاسبيًا متوازنًا واحدًا، وكل رقم في كل تقرير يُقرأ من القيود والحركات المُرحّلة.</p>
             <p class="callout">متوقف ومؤرشف. المستندات المطبوعة بصيغة الشركات المصرية كانت قيد التنفيذ وقت التوقف. الأرقام من الكود في 12 ديسمبر 2026، والريبو اتمسح من جيت هب.</p>
           </section>
           <section class="proj-sec reveal" id="role">
             <div class="proj-sec-head">
-              <p class="eyebrow"><span class="idx">02</span>إسهامي</p>
+              <h2 class="eyebrow"><span class="idx">02</span>إسهامي</h2>
             </div>
             <blockquote class="role-quote">بنيت المنصة بالكامل: التصميم، وقاعدة البيانات، ومحرك الترحيل، وواجهة الـAPI، وواجهة الويب، والاختبارات.</blockquote>
           </section>
           <section class="proj-sec reveal" id="features">
             <div class="proj-sec-head">
-              <p class="eyebrow"><span class="idx">03</span>المميزات</p>
+              <h2 class="eyebrow"><span class="idx">03</span>المميزات</h2>
             </div>
             <ul class="built-list"><li>محرك ترحيل واحد تحت كل الوحدات</li><li>منصة واحدة لعدة شركات وفروع</li><li>من البيع والشراء إلى الخزنة والمخزون والمرتبات</li><li>كل رقم في التقارير مأخوذ من القيود والحركات المُرحّلة</li></ul>
           </section>
           <section class="proj-sec reveal" id="capabilities">
             <div class="proj-sec-head">
-              <p class="eyebrow"><span class="idx">04</span>القدرات المبنية</p>
+              <h2 class="eyebrow"><span class="idx">04</span>القدرات المبنية</h2>
             </div>
             <div class="group-grid"><article class="group">
                 <h3><span class="num">01</span>المنصة وتعدد الشركات</h3>
@@ -146,7 +153,7 @@
           </section>
           <section class="proj-sec reveal" id="direction">
             <div class="proj-sec-head">
-              <p class="eyebrow"><span class="idx">05</span>الحالة والتوجه</p>
+              <h2 class="eyebrow"><span class="idx">05</span>الحالة والتوجه</h2>
             </div>
             <div class="group-grid"><article class="group">
                 <h3>متوقف ومؤرشف</h3>
@@ -161,7 +168,7 @@
 
       <div class="wrap">
         <nav class="pager" aria-label="كل المشاريع">
-          <span class="spacer"></span>
+          <a href="/work/bsocial/"><span class="dir">السابق</span><span class="name">Bsocial</span></a>
           <a href="/work/logistox/"><span class="dir">التالي</span><span class="name">Logistox</span></a>
         </nav>
       </div>

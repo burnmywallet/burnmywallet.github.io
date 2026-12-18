@@ -29,8 +29,9 @@
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
 <link rel="preload" href="/assets/fonts/ibm-plex-sans-arabic-400-arabic.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="preload" href="/assets/fonts/ibm-plex-sans-arabic-700-arabic.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" as="image" href="/assets/portrait.webp" imagesrcset="/assets/portrait-400.webp 400w, /assets/portrait.webp 800w" imagesizes="(max-width: 900px) 92vw, 420px" type="image/webp" />
 <link rel="stylesheet" href="/assets/fonts/fonts.css" />
-<link rel="stylesheet" href="/assets/style.css" />
+<link rel="stylesheet" href="/assets/style.min.css" />
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Person","name":"Abdelrahman Khamis","alternateName":"BURNMYWALLET","jobTitle":"Independent Software Engineer","url":"https://burnmywallet.github.io/","image":"https://burnmywallet.github.io/assets/portrait.jpg","email":"mailto:ujarangel@gmail.com","sameAs":["https://github.com/burnmywallet"],"knowsAbout":["Python · FastAPI","SQLAlchemy 2 · PostgreSQL","PHP","JavaScript · TypeScript","React","HTML · CSS","SQL · MySQL","REST APIs","Multi-tenancy and tenant isolation","User permissions","Audit logging and backups","PDF and Excel reporting"]}
 </script>
@@ -43,7 +44,7 @@
           <span class="brand-mark" aria-hidden="true"></span>
           <span class="brand-name">BURNMYWALLET</span>
         </a>
-        <nav class="nav" aria-label="Site sections">
+        <nav class="nav" id="site-nav" aria-label="Site sections">
           <a class="nav-link" href="/en/" aria-current="page">Home</a>
           <a class="nav-link" href="/en/work/">Work</a>
           <a class="nav-link" href="/en/stack/">Stack</a>
@@ -53,6 +54,7 @@
         <div class="head-tools">
           <a class="lang" href="/" hreflang="ar" lang="ar" title="Read this page in Arabic">عربي</a>
           <div class="themes" role="group" aria-label="Theme"><button class="theme-dot" type="button" data-theme-set="midnight" aria-pressed="false" aria-label="Midnight" title="Midnight"></button><button class="theme-dot" type="button" data-theme-set="obsidian" aria-pressed="false" aria-label="Obsidian" title="Obsidian"></button><button class="theme-dot" type="button" data-theme-set="light" aria-pressed="false" aria-label="Daylight" title="Daylight"></button><button class="theme-dot" type="button" data-theme-set="warm" aria-pressed="false" aria-label="Warm" title="Warm"></button></div>
+          <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Sections"><span></span><span></span></button>
         </div>
       </div>
     </header>
@@ -67,13 +69,16 @@
             <a class="btn btn--primary" href="/en/work/">Explore My Work<span class="arrow" aria-hidden="true">→</span></a>
             <a class="btn" href="/en/contact/">Start a Project</a>
           </div>
-          <p class="hero-note">Daftar Cloud, a multi-tenant cloud accounting and ERP platform, stopped and archived.</p>
+          <p class="hero-note">Currently building Bsocial, an open-source social network, alongside inventory and accounting systems for companies.</p>
           <dl class="stats"><div class="stat"><dt>API endpoints</dt><dd>194</dd></div><div class="stat"><dt>admin pages</dt><dd>34</dd></div><div class="stat"><dt>PDF and Excel reports</dt><dd>25</dd></div></dl>
-          <p class="stats-note">From the Logistox and Dar Analytics code.</p>
+          <p class="stats-note">From the Logistox, Dar Analytics and Bsocial codebases.</p>
         </div>
         <aside class="hero-aside">
           <figure class="portrait">
-            <img src="/assets/portrait.jpg" alt="Abdelrahman Khamis" width="800" height="1000" loading="eager" decoding="async" />
+            <picture>
+              <source type="image/webp" srcset="/assets/portrait-400.webp 400w, /assets/portrait.webp 800w" sizes="(max-width: 900px) 92vw, 420px" />
+              <img src="/assets/portrait.jpg" alt="Abdelrahman Khamis" width="800" height="1000" loading="eager" fetchpriority="high" decoding="async" />
+            </picture>
             <figcaption><span>Abdelrahman Khamis</span><span>BURNMYWALLET</span></figcaption>
           </figure>
           <div class="panel">
@@ -95,8 +100,22 @@
         </header>
         <ol class="ledger">
           <li class="ledger-row">
-            <a class="ledger-link" href="/en/work/daftar-cloud/">
+            <a class="ledger-link" href="/en/work/bsocial/">
               <span class="ledger-idx">01</span>
+              <span class="ledger-main">
+                <span class="ledger-name">Bsocial</span>
+                <span class="ledger-sub">An open-source social network for real communities</span>
+              </span>
+              <span class="ledger-meta">
+                <span class="ledger-stack">Python · FastAPI · PostgreSQL</span>
+                <span class="status status--building">In development</span>
+              </span>
+              <span class="ledger-arrow" aria-hidden="true">↗</span>
+            </a>
+          </li>
+          <li class="ledger-row">
+            <a class="ledger-link" href="/en/work/daftar-cloud/">
+              <span class="ledger-idx">02</span>
               <span class="ledger-main">
                 <span class="ledger-name">Daftar Cloud</span>
                 <span class="ledger-sub">Multi-tenant cloud accounting and ERP platform, stopped and archived</span>
@@ -110,7 +129,7 @@
           </li>
           <li class="ledger-row">
             <a class="ledger-link" href="/en/work/logistox/">
-              <span class="ledger-idx">02</span>
+              <span class="ledger-idx">03</span>
               <span class="ledger-main">
                 <span class="ledger-name">Logistox</span>
                 <span class="ledger-sub">Inventory and sales system</span>
@@ -124,7 +143,7 @@
           </li>
           <li class="ledger-row">
             <a class="ledger-link" href="/en/work/stock-movement/">
-              <span class="ledger-idx">03</span>
+              <span class="ledger-idx">04</span>
               <span class="ledger-main">
                 <span class="ledger-name">Stock-Movement</span>
                 <span class="ledger-sub">Warehouse and inventory management system</span>
@@ -138,7 +157,7 @@
           </li>
           <li class="ledger-row">
             <a class="ledger-link" href="/en/work/dar-analytics/">
-              <span class="ledger-idx">04</span>
+              <span class="ledger-idx">05</span>
               <span class="ledger-main">
                 <span class="ledger-name">Dar Analytics</span>
                 <span class="ledger-sub">Lab management system</span>
