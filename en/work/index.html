@@ -29,8 +29,9 @@
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
 <link rel="preload" href="/assets/fonts/ibm-plex-sans-arabic-400-arabic.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="preload" href="/assets/fonts/ibm-plex-sans-arabic-700-arabic.woff2" as="font" type="font/woff2" crossorigin />
+
 <link rel="stylesheet" href="/assets/fonts/fonts.css" />
-<link rel="stylesheet" href="/assets/style.css" />
+<link rel="stylesheet" href="/assets/style.min.css" />
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://burnmywallet.github.io/en/"},{"@type":"ListItem","position":2,"name":"Work","item":"https://burnmywallet.github.io/en/work/"}]}
 </script>
@@ -43,7 +44,7 @@
           <span class="brand-mark" aria-hidden="true"></span>
           <span class="brand-name">BURNMYWALLET</span>
         </a>
-        <nav class="nav" aria-label="Site sections">
+        <nav class="nav" id="site-nav" aria-label="Site sections">
           <a class="nav-link" href="/en/">Home</a>
           <a class="nav-link" href="/en/work/" aria-current="page">Work</a>
           <a class="nav-link" href="/en/stack/">Stack</a>
@@ -53,6 +54,7 @@
         <div class="head-tools">
           <a class="lang" href="/work/" hreflang="ar" lang="ar" title="Read this page in Arabic">عربي</a>
           <div class="themes" role="group" aria-label="Theme"><button class="theme-dot" type="button" data-theme-set="midnight" aria-pressed="false" aria-label="Midnight" title="Midnight"></button><button class="theme-dot" type="button" data-theme-set="obsidian" aria-pressed="false" aria-label="Obsidian" title="Obsidian"></button><button class="theme-dot" type="button" data-theme-set="light" aria-pressed="false" aria-label="Daylight" title="Daylight"></button><button class="theme-dot" type="button" data-theme-set="warm" aria-pressed="false" aria-label="Warm" title="Warm"></button></div>
+          <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Sections"><span></span><span></span></button>
         </div>
       </div>
     </header>
@@ -62,10 +64,23 @@
         <header class="section-head">
           <p class="eyebrow"><span class="idx">02</span>Work</p>
           <h1 class="display display--sm">Systems I built</h1>
-          <p class="section-sub">Three delivered systems, and a fourth stopped and archived. Pick a platform.</p>
+          <p class="section-sub">Three completed systems, one in development and one stopped and archived. Open any of them for the detail.</p>
         </header>
         <div class="filters" role="group" aria-label="Work"><button class="filter" type="button" data-filter="all" aria-pressed="true">All</button><button class="filter" type="button" data-filter="web" aria-pressed="false">Web Applications</button><button class="filter" type="button" data-filter="desktop" aria-pressed="false">Desktop Software</button><button class="filter" type="button" data-filter="android" aria-pressed="false">Android Applications</button></div>
         <div class="cards" id="work-grid">
+            <a class="card proj-card reveal" href="/en/work/bsocial/" data-platform="web">
+              <div class="card-head">
+                <span class="card-kicker">Web</span>
+                <span class="status status--building">In development</span>
+              </div>
+              <h2 class="proj-name">Bsocial</h2>
+              <p class="proj-sub">An open-source social network — posts, feed, friends and notifications</p>
+              <p class="proj-objective">A real social platform built from the ground up on a database: accounts, profiles, a follow graph and privacy controls, then posts, a feed, reactions, comments, attachments, friends and notifications. Every feature is wired from the interface to the API to PostgreSQL, and permissions and validation are enforced on the server, not in the browser.</p>
+              <div class="card-foot">
+                <span>Python · FastAPI</span>
+                <span class="link-more">Read the case<span class="arrow" aria-hidden="true">→</span></span>
+              </div>
+            </a>
             <a class="card proj-card reveal" href="/en/work/daftar-cloud/" data-platform="web">
               <div class="card-head">
                 <span class="card-kicker">Web</span>
@@ -85,8 +100,8 @@
                 <span class="status status--delivered">Delivered</span>
               </div>
               <h2 class="proj-name">Logistox</h2>
-              <p class="proj-sub">Inventory and sales system</p>
-              <p class="proj-objective">One system that runs the warehouse and the sales, and produces reports from the same data.</p>
+              <p class="proj-sub">Inventory and sales software where documents are approved, with 33 reports</p>
+              <p class="proj-objective">Warehouse and sales software for companies: warehouses, items and live balances, where every movement goes through a document (receipt, issue, transfer, return, count) with an approval path, and every number in every report comes from recorded stock movements rather than from arithmetic in the interface.</p>
               <div class="card-foot">
                 <span>Python · FastAPI</span>
                 <span class="link-more">Read the case<span class="arrow" aria-hidden="true">→</span></span>
@@ -98,8 +113,8 @@
                 <span class="status status--delivered">Delivered</span>
               </div>
               <h2 class="proj-name">Stock-Movement</h2>
-              <p class="proj-sub">Warehouse and inventory management system</p>
-              <p class="proj-objective">A multi-warehouse inventory system: item movement, receipts and issues, transfers between warehouses, and stocktaking.</p>
+              <p class="proj-sub">Warehouse and inventory software in PHP and MySQL</p>
+              <p class="proj-objective">Practical warehouse software for a single company or a local network: items, warehouses and balances, receipts, issues, transfers and returns, stock counts and adjustments, permissions per role, and reports for printing and export.</p>
               <div class="card-foot">
                 <span>PHP · MySQL</span>
                 <span class="link-more">Read the case<span class="arrow" aria-hidden="true">→</span></span>
@@ -111,8 +126,8 @@
                 <span class="status status--delivered">Delivered</span>
               </div>
               <h2 class="proj-name">Dar Analytics</h2>
-              <p class="proj-sub">Lab management system</p>
-              <p class="proj-objective">A system that runs a lab from booking to result: patients, appointments, tests and results, with an admin dashboard, a technician dashboard and PDF reports.</p>
+              <p class="proj-sub">A laboratory management system: patients, appointments, results and invoices</p>
+              <p class="proj-objective">A complete operating system for a medical laboratory: patient booking, orders and samples, result entry and approval, invoices and collection, shifts and cash, inventory and purchasing, commissions and reports, plus a patient portal and a referring-doctor portal.</p>
               <div class="card-foot">
                 <span>PHP · MySQL</span>
                 <span class="link-more">Read the case<span class="arrow" aria-hidden="true">→</span></span>

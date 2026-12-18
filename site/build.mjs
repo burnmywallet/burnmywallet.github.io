@@ -60,7 +60,7 @@ function header(lang, t, prefix, current, altHref) {
           <span class="brand-mark" aria-hidden="true"></span>
           <span class="brand-name">${esc(t.brand)}</span>
         </a>
-        <nav class="nav" aria-label="${esc(t.ui.navLabel)}">
+        <nav class="nav" id="site-nav" aria-label="${esc(t.ui.navLabel)}">
           ${navBar(t, prefix, current)}
         </nav>
         <div class="head-tools">
@@ -68,6 +68,9 @@ function header(lang, t, prefix, current, altHref) {
     t.ui.langSwitchLabel
   )}">${esc(t.ui.langSwitch)}</a>
           <div class="themes" role="group" aria-label="${esc(t.themeLabel)}">${themeDots(t)}</div>
+          <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="${esc(
+            t.ui.menu
+          )}"><span></span><span></span></button>
         </div>
       </div>
     </header>`;
@@ -141,8 +144,9 @@ ${is404 ? '' : `<link rel="alternate" hreflang="ar" href="${ORIGIN}${arHref}" />
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
 <link rel="preload" href="/assets/fonts/ibm-plex-sans-arabic-400-arabic.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="preload" href="/assets/fonts/ibm-plex-sans-arabic-700-arabic.woff2" as="font" type="font/woff2" crossorigin />
+${path === '/' || path === '/en/' ? '<link rel="preload" as="image" href="/assets/portrait.webp" imagesrcset="/assets/portrait-400.webp 400w, /assets/portrait.webp 800w" imagesizes="(max-width: 900px) 92vw, 420px" type="image/webp" />' : ''}
 <link rel="stylesheet" href="/assets/fonts/fonts.css" />
-<link rel="stylesheet" href="/assets/style.css" />
+<link rel="stylesheet" href="/assets/style.min.css" />
 <script type="application/ld+json">
 ${JSON.stringify(jsonLd)}
 </script>
@@ -277,7 +281,10 @@ function homePage(lang, t, prefix) {
         </div>
         <aside class="hero-aside">
           <figure class="portrait">
-            <img src="/assets/portrait.jpg" alt="Abdelrahman Khamis" width="800" height="1000" loading="eager" decoding="async" />
+            <picture>
+              <source type="image/webp" srcset="/assets/portrait-400.webp 400w, /assets/portrait.webp 800w" sizes="(max-width: 900px) 92vw, 420px" />
+              <img src="/assets/portrait.jpg" alt="Abdelrahman Khamis" width="800" height="1000" loading="eager" fetchpriority="high" decoding="async" />
+            </picture>
             <figcaption><span>Abdelrahman Khamis</span><span>${esc(t.brand)}</span></figcaption>
           </figure>
           <div class="panel">
@@ -360,89 +367,105 @@ function projectPage(lang, t, prefix, item) {
   const index = t.work.items.findIndex((x) => x.id === item.id);
   const prev = t.work.items[index - 1];
   const next = t.work.items[index + 1];
+
   const sections = [];
-
-  const block = (id, idx, title, inner) => {
-    sections.push({ id, title });
-    return `<section class="proj-sec reveal" id="${id}">
-            <div class="proj-sec-head">
-              <p class="eyebrow"><span class="idx">${idx}</span>${esc(title)}</p>
-            </div>
-            ${inner}
-          </section>`;
-  };
-
   const parts = [];
 
-  parts.push(
-    block(
-      'objective',
-      '01',
-      L.objective,
-      `<p class="body-text">${esc(item.objective)}</p>
+  const block = (id, title, inner) => {
+    const idx = pad(sections.length + 1);
+    sections.push({ id, title });
+    parts.push(`<section class="proj-sec reveal" id="${id}">
+            <div class="proj-sec-head">
+              <h2 class="eyebrow"><span class="idx">${idx}</span>${esc(title)}</h2>
+            </div>
+            ${inner}
+          </section>`);
+  };
+
+  block(
+    'objective',
+    L.objective,
+    `<p class="body-text">${esc(item.objective)}</p>
             ${item.note ? `<p class="callout">${esc(item.note)}</p>` : ''}`
-    )
   );
 
-  parts.push(block('role', '02', L.role, `<blockquote class="role-quote">${esc(item.role)}</blockquote>`));
+  block('role', L.role, `<blockquote class="role-quote">${esc(item.role)}</blockquote>`);
 
-  if (item.built && item.built.length) {
-    parts.push(
-      block(
-        'features',
-        '03',
-        L.features,
-        `<ul class="built-list">${item.built.map((b) => `<li>${esc(b)}</li>`).join('')}</ul>`
-      )
+  if (item.architecture) {
+    block(
+      'architecture',
+      L.architecture,
+      `<p class="body-text">${esc(item.architecture.text)}</p>
+            <div class="arch-layers">${item.architecture.layers
+              .map(
+                (layer) => `<article class="arch-layer">
+                <h3>${esc(layer.t)}</h3>
+                <ul>${layer.items.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
+              </article>`
+              )
+              .join('')}</div>`
     );
   }
 
+  if (item.built && item.built.length) {
+    block('features', L.features, `<ul class="built-list">${item.built.map((b) => `<li>${esc(b)}</li>`).join('')}</ul>`);
+  }
+
   if (item.groups && item.groups.length) {
-    parts.push(
-      block(
-        'capabilities',
-        '04',
-        L.capabilities,
-        `<div class="group-grid">${item.groups
-          .map(
-            (g, i) => `<article class="group">
+    block(
+      'capabilities',
+      L.capabilities,
+      `<div class="group-grid">${item.groups
+        .map(
+          (g, i) => `<article class="group">
                 <h3><span class="num">${pad(i + 1)}</span>${esc(g.t)}</h3>
                 <ul>${g.items.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
               </article>`
-          )
-          .join('')}</div>`
-      )
+        )
+        .join('')}</div>`
+    );
+  }
+
+  if (item.challenges && item.challenges.length) {
+    block(
+      'challenges',
+      L.challenges,
+      `<div class="challenge-list">${item.challenges
+        .map(
+          (c) => `<article class="challenge">
+                <h3>${esc(c.t)}</h3>
+                <p>${esc(c.d)}</p>
+              </article>`
+        )
+        .join('')}</div>`
     );
   }
 
   if (item.nextGroups && item.nextGroups.length) {
-    parts.push(
-      block(
-        'direction',
-        '05',
-        L.direction,
-        `<div class="group-grid">${item.nextGroups
-          .map(
-            (g) => `<article class="group">
+    block(
+      'direction',
+      L.direction,
+      `<div class="group-grid">${item.nextGroups
+        .map(
+          (g) => `<article class="group">
                 <h3>${esc(g.t)}</h3>
                 <ul>${g.items.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
               </article>`
-          )
-          .join('')}</div>`
-      )
+        )
+        .join('')}</div>`
     );
   }
 
-  const toc = sections
-    .map((s) => `<a href="#${s.id}">${esc(s.title)}</a>`)
-    .join('');
+  const toc = sections.map((s) => `<a href="#${s.id}">${esc(s.title)}</a>`).join('');
 
   const pagerLink = (target, dir) =>
     target
       ? `<a href="${prefix}/work/${target.slug}/"><span class="dir">${esc(dir)}</span><span class="name">${esc(
           target.name
         )}</span></a>`
-      : '<span class="spacer"></span>';
+      : `<a class="pager-ghost" href="${prefix}/work/"><span class="dir">${esc(t.work.back)}</span><span class="name">${esc(
+          t.work.title
+        )}</span></a>`;
 
   return `<article>
       <header class="proj-head wrap">
@@ -451,11 +474,28 @@ function projectPage(lang, t, prefix, item) {
           <a href="${prefix}/work/">${esc(t.meta.work.title)}</a><span class="sep">/</span>
           <span aria-current="page">${esc(item.name)}</span>
         </nav>
-        <p class="status status--${item.status.state}">${esc(item.status.label)}</p>
+        <p class="proj-kicker"><span class="proj-count" dir="ltr">${pad(index + 1)} / ${pad(
+    t.work.items.length
+  )}</span><span class="status status--${item.status.state}">${esc(item.status.label)}</span></p>
         <h1 class="display display--sm">${esc(item.name)}</h1>
         <p class="lede">${esc(item.sub)}</p>
         <ul class="chips">${item.stack.map((s) => `<li class="chip">${esc(s)}</li>`).join('')}</ul>
         <dl class="facts">${factRow(item.facts)}</dl>
+        ${
+          item.arch
+            ? `<figure class="arch">
+          <div class="arch-col"><span class="arch-label">${esc(t.ui.uiLayer)}</span><ul class="chips">${item.arch.ui
+            .map((x) => `<li class="chip">${esc(x)}</li>`)
+            .join('')}</ul></div>
+          <div class="arch-col"><span class="arch-label">${esc(t.ui.svcLayer)}</span><ul class="chips">${item.arch.svc
+            .map((x) => `<li class="chip">${esc(x)}</li>`)
+            .join('')}</ul></div>
+          <div class="arch-col"><span class="arch-label">${esc(t.ui.dataLayer)}</span><ul class="chips">${item.arch.data
+            .map((x) => `<li class="chip">${esc(x)}</li>`)
+            .join('')}</ul></div>
+        </figure>`
+            : ''
+        }
       </header>
 
       <div class="wrap proj-body">
@@ -736,9 +776,41 @@ function build() {
 
   writeFileSync(join(ROOT, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${ORIGIN}/sitemap.xml\n`);
 
+  // ship a minified stylesheet next to the readable source
+  const css = readFileSync(join(ROOT, 'assets/style.css'), 'utf8');
+  writeFileSync(join(ROOT, 'assets/style.min.css'), minifyCss(css));
+
   console.log(`pages  ${pages.length}`);
   for (const page of pages) console.log(`  ${page.path}`);
   console.log('+ 404.html, sitemap.xml, robots.txt');
+}
+
+
+// Conservative CSS minifier: drops comments and redundant whitespace without
+// touching anything inside quotes.
+function minifyCss(src) {
+  let out = '';
+  let quote = null;
+  for (let i = 0; i < src.length; i++) {
+    const c = src[i];
+    if (quote) {
+      out += c;
+      if (c === quote && src[i - 1] !== '\\') quote = null;
+      continue;
+    }
+    if (c === '"' || c === "'") { quote = c; out += c; continue; }
+    if (c === '/' && src[i + 1] === '*') {
+      const end = src.indexOf('*/', i + 2);
+      i = end === -1 ? src.length : end + 1;
+      continue;
+    }
+    out += c;
+  }
+  return out
+    .replace(/\s+/g, ' ')
+    .replace(/\s*([{}:;,>~+])\s*/g, '$1')
+    .replace(/;}/g, '}')
+    .replace(/^\s+|\s+$/g, '') + '\n';
 }
 
 build();

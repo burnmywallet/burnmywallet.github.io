@@ -13,6 +13,12 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://burnmywallet.github.io/work/" />
   </url>
   <url>
+    <loc>https://burnmywallet.github.io/work/bsocial/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://burnmywallet.github.io/work/bsocial/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://burnmywallet.github.io/en/work/bsocial/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://burnmywallet.github.io/work/bsocial/" />
+  </url>
+  <url>
     <loc>https://burnmywallet.github.io/work/daftar-cloud/</loc>
     <xhtml:link rel="alternate" hreflang="ar" href="https://burnmywallet.github.io/work/daftar-cloud/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://burnmywallet.github.io/en/work/daftar-cloud/" />
@@ -65,6 +71,12 @@
     <xhtml:link rel="alternate" hreflang="ar" href="https://burnmywallet.github.io/work/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://burnmywallet.github.io/en/work/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://burnmywallet.github.io/work/" />
+  </url>
+  <url>
+    <loc>https://burnmywallet.github.io/en/work/bsocial/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://burnmywallet.github.io/work/bsocial/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://burnmywallet.github.io/en/work/bsocial/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://burnmywallet.github.io/work/bsocial/" />
   </url>
   <url>
     <loc>https://burnmywallet.github.io/en/work/daftar-cloud/</loc>

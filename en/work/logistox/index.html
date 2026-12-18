@@ -4,8 +4,8 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <script>(function(){var d=document.documentElement;d.classList.add('js');try{var s=localStorage.getItem('burnmywallet-theme');if(!s){s=window.matchMedia('(prefers-color-scheme: light)').matches?'light':'midnight';}d.setAttribute('data-theme',s);}catch(e){}})();</script>
-<title>Logistox · Inventory and sales system · BURNMYWALLET</title>
-<meta name="description" content="One system that runs the warehouse and the sales, and produces reports from the same data." />
+<title>Logistox · Inventory and sales software where documents are approved, with 33 reports · BURNMYWALLET</title>
+<meta name="description" content="Warehouse and sales software for companies: warehouses, items and live balances, where every movement goes through a document (receipt, issue, transfer, retu…" />
 <meta name="author" content="Abdelrahman Khamis (BURNMYWALLET)" />
 <link rel="canonical" href="https://burnmywallet.github.io/en/work/logistox/" />
 <link rel="alternate" hreflang="ar" href="https://burnmywallet.github.io/work/logistox/" />
@@ -14,8 +14,8 @@
 <meta name="theme-color" content="#08090c" />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="BURNMYWALLET" />
-<meta property="og:title" content="Logistox · Inventory and sales system · BURNMYWALLET" />
-<meta property="og:description" content="One system that runs the warehouse and the sales, and produces reports from the same data." />
+<meta property="og:title" content="Logistox · Inventory and sales software where documents are approved, with 33 reports · BURNMYWALLET" />
+<meta property="og:description" content="Warehouse and sales software for companies: warehouses, items and live balances, where every movement goes through a document (receipt, issue, transfer, retu…" />
 <meta property="og:url" content="https://burnmywallet.github.io/en/work/logistox/" />
 <meta property="og:locale" content="en_US" />
 <meta property="og:image" content="https://burnmywallet.github.io/assets/share.jpg" />
@@ -23,14 +23,15 @@
 <meta property="og:image:height" content="630" />
 <meta property="og:image:alt" content="Abdelrahman Khamis — BURNMYWALLET" />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="Logistox · Inventory and sales system · BURNMYWALLET" />
-<meta name="twitter:description" content="One system that runs the warehouse and the sales, and produces reports from the same data." />
+<meta name="twitter:title" content="Logistox · Inventory and sales software where documents are approved, with 33 reports · BURNMYWALLET" />
+<meta name="twitter:description" content="Warehouse and sales software for companies: warehouses, items and live balances, where every movement goes through a document (receipt, issue, transfer, retu…" />
 <meta name="twitter:image" content="https://burnmywallet.github.io/assets/share.jpg" />
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
 <link rel="preload" href="/assets/fonts/ibm-plex-sans-arabic-400-arabic.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="preload" href="/assets/fonts/ibm-plex-sans-arabic-700-arabic.woff2" as="font" type="font/woff2" crossorigin />
+
 <link rel="stylesheet" href="/assets/fonts/fonts.css" />
-<link rel="stylesheet" href="/assets/style.css" />
+<link rel="stylesheet" href="/assets/style.min.css" />
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://burnmywallet.github.io/en/"},{"@type":"ListItem","position":2,"name":"Work","item":"https://burnmywallet.github.io/en/work/"},{"@type":"ListItem","position":3,"name":"Logistox","item":"https://burnmywallet.github.io/en/work/logistox/"}]}
 </script>
@@ -43,7 +44,7 @@
           <span class="brand-mark" aria-hidden="true"></span>
           <span class="brand-name">BURNMYWALLET</span>
         </a>
-        <nav class="nav" aria-label="Site sections">
+        <nav class="nav" id="site-nav" aria-label="Site sections">
           <a class="nav-link" href="/en/">Home</a>
           <a class="nav-link" href="/en/work/">Work</a>
           <a class="nav-link" href="/en/stack/">Stack</a>
@@ -53,6 +54,7 @@
         <div class="head-tools">
           <a class="lang" href="/work/logistox/" hreflang="ar" lang="ar" title="Read this page in Arabic">عربي</a>
           <div class="themes" role="group" aria-label="Theme"><button class="theme-dot" type="button" data-theme-set="midnight" aria-pressed="false" aria-label="Midnight" title="Midnight"></button><button class="theme-dot" type="button" data-theme-set="obsidian" aria-pressed="false" aria-label="Obsidian" title="Obsidian"></button><button class="theme-dot" type="button" data-theme-set="light" aria-pressed="false" aria-label="Daylight" title="Daylight"></button><button class="theme-dot" type="button" data-theme-set="warm" aria-pressed="false" aria-label="Warm" title="Warm"></button></div>
+          <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Sections"><span></span><span></span></button>
         </div>
       </div>
     </header>
@@ -64,37 +66,106 @@
           <a href="/en/work/">Work</a><span class="sep">/</span>
           <span aria-current="page">Logistox</span>
         </nav>
-        <p class="status status--delivered">Delivered</p>
+        <p class="proj-kicker"><span class="proj-count" dir="ltr">03 / 05</span><span class="status status--delivered">Delivered</span></p>
         <h1 class="display display--sm">Logistox</h1>
-        <p class="lede">Inventory and sales system</p>
+        <p class="lede">Inventory and sales software where documents are approved, with 33 reports</p>
         <ul class="chips"><li class="chip">Python</li><li class="chip">FastAPI</li><li class="chip">MySQL</li><li class="chip">Mako</li></ul>
-        <dl class="facts"><div class="fact"><dd>194</dd><dt>API endpoints</dt></div><div class="fact"><dd>31</dd><dt>database tables</dt></div><div class="fact"><dd>25</dd><dt>PDF and Excel reports</dt></div></dl>
+        <dl class="facts"><div class="fact"><dd>164</dd><dt>API endpoints</dt></div><div class="fact"><dd>34</dd><dt>database tables</dt></div><div class="fact"><dd>33</dd><dt>PDF and Excel reports</dt></div><div class="fact"><dd>191</dd><dt>automated tests</dt></div></dl>
+        <figure class="arch">
+          <div class="arch-col"><span class="arch-label">Interface</span><ul class="chips"><li class="chip">Web UI</li></ul></div>
+          <div class="arch-col"><span class="arch-label">Service</span><ul class="chips"><li class="chip">FastAPI</li><li class="chip">Python</li></ul></div>
+          <div class="arch-col"><span class="arch-label">Data</span><ul class="chips"><li class="chip">MySQL</li></ul></div>
+        </figure>
       </header>
 
       <div class="wrap proj-body">
         <nav class="toc" aria-label="On this page">
           <p class="toc-title">On this page</p>
-          <a href="#objective">Objective</a><a href="#role">My contribution</a><a href="#features">Features</a>
+          <a href="#objective">The idea</a><a href="#role">My part</a><a href="#architecture">Architecture</a><a href="#features">Highlights</a><a href="#capabilities">Features in detail</a><a href="#challenges">Challenges</a>
         </nav>
         <div class="proj-main">
           <section class="proj-sec reveal" id="objective">
             <div class="proj-sec-head">
-              <p class="eyebrow"><span class="idx">01</span>Objective</p>
+              <h2 class="eyebrow"><span class="idx">01</span>The idea</h2>
             </div>
-            <p class="body-text">One system that runs the warehouse and the sales, and produces reports from the same data.</p>
-            <p class="callout">Private repo for now.</p>
+            <p class="body-text">Warehouse and sales software for companies: warehouses, items and live balances, where every movement goes through a document (receipt, issue, transfer, return, count) with an approval path, and every number in every report comes from recorded stock movements rather than from arithmetic in the interface.</p>
+            
           </section>
           <section class="proj-sec reveal" id="role">
             <div class="proj-sec-head">
-              <p class="eyebrow"><span class="idx">02</span>My contribution</p>
+              <h2 class="eyebrow"><span class="idx">02</span>My part</h2>
             </div>
-            <blockquote class="role-quote">I wrote the whole system: database, API, interface and reports.</blockquote>
+            <blockquote class="role-quote">I built the whole system: the database, the backend, the interface, the reports, the tests, and the Linux and Windows deployment guides.</blockquote>
+          </section>
+          <section class="proj-sec reveal" id="architecture">
+            <div class="proj-sec-head">
+              <h2 class="eyebrow"><span class="idx">03</span>Architecture</h2>
+            </div>
+            <p class="body-text">FastAPI and MySQL in layers: routes for HTTP, services for business rules, models for data. Every document moves from draft to approved, and approval alone produces the stock movement and the ledger entry. Permissions are checked in the service, never in the interface, and each user's warehouse scope is computed per request.</p>
+            <div class="arch-layers"><article class="arch-layer">
+                <h3>Interface</h3>
+                <ul><li>Hand-written HTML, CSS and JS</li><li>Arabic RTL and a dark mode</li><li>Mobile-first, tuned for 1366 to 1920</li></ul>
+              </article><article class="arch-layer">
+                <h3>Service</h3>
+                <ul><li>FastAPI and SQLAlchemy</li><li>Document, report and permission services</li><li>Sessions, audit log and rate limits</li></ul>
+              </article><article class="arch-layer">
+                <h3>Data and operations</h3>
+                <ul><li>MySQL, 34 tables, Alembic migrations</li><li>Manual and scheduled backups</li><li>Deployment on Linux and Windows</li></ul>
+              </article></div>
           </section>
           <section class="proj-sec reveal" id="features">
             <div class="proj-sec-head">
-              <p class="eyebrow"><span class="idx">03</span>Features</p>
+              <h2 class="eyebrow"><span class="idx">04</span>Highlights</h2>
             </div>
-            <ul class="built-list"><li>Item movement, invoices and balances</li><li>25 PDF and Excel reports</li><li>User permissions, audit log and backups</li><li>HTML, CSS and JavaScript front end on Mako templates</li></ul>
+            <ul class="built-list"><li>Item movement, invoices and balances</li><li>33 PDF and Excel reports</li><li>User permissions, audit log and backups</li><li>HTML, CSS and JavaScript front end on Mako templates</li></ul>
+          </section>
+          <section class="proj-sec reveal" id="capabilities">
+            <div class="proj-sec-head">
+              <h2 class="eyebrow"><span class="idx">05</span>Features in detail</h2>
+            </div>
+            <div class="group-grid"><article class="group">
+                <h3><span class="num">01</span>Inventory and operations</h3>
+                <ul><li>Hierarchical warehouses, parent and branches, with live balances per warehouse</li><li>Items with categories, groups, flexible units and barcodes</li><li>Receipts from suppliers, issues to many recipients, transfers between warehouses</li><li>Returns to suppliers and from recipients; stock counts with automatic adjustments</li><li>A full ledger for every movement, with the item card linked to its history</li></ul>
+              </article><article class="group">
+                <h3><span class="num">02</span>Documents and approval</h3>
+                <ul><li>Every document is an editable draft; approval is what moves balances</li><li>The right to approve documents the user created themselves</li><li>Approved documents cannot be edited; cancellation has its own path</li></ul>
+              </article><article class="group">
+                <h3><span class="num">03</span>Cost and valuation</h3>
+                <ul><li>Average cost computed automatically from purchase prices on receipts</li><li>Purchase price on the receipt, average cost read-only on the item</li><li>Stock valuation, balance ageing and below-minimum reports</li></ul>
+              </article><article class="group">
+                <h3><span class="num">04</span>Reports</h3>
+                <ul><li>33 reports in six categories: balances, movements, documents, master data, summaries, advanced analysis</li><li>Filters built per report from its own columns; PDF, Excel and CSV export</li><li>Saved report templates and a run history for every report</li><li>A totals row in report results, with figures linked back to the item card</li></ul>
+              </article><article class="group">
+                <h3><span class="num">05</span>Printing</h3>
+                <ul><li>A4 and A5, with A5 portrait as the default</li><li>Company details and logo read from the settings screen</li><li>A print preview at paper width</li></ul>
+              </article><article class="group">
+                <h3><span class="num">06</span>Security and permissions</h3>
+                <ul><li>Full RBAC with roles and permissions, and a warehouse scope per user</li><li>Sessions, forced sign-out, and an audit trail for every operation</li><li>Temporary locks and permanent bans; a forced password change</li></ul>
+              </article><article class="group">
+                <h3><span class="num">07</span>Operations</h3>
+                <ul><li>Period close, maintenance mode, and manual and scheduled backups</li><li>Global search with Arabic normalisation and barcode search</li><li>Arabic deployment guides for Linux and Windows</li></ul>
+              </article></div>
+          </section>
+          <section class="proj-sec reveal" id="challenges">
+            <div class="proj-sec-head">
+              <h2 class="eyebrow"><span class="idx">06</span>Challenges</h2>
+            </div>
+            <div class="challenge-list"><article class="challenge">
+                <h3>Backup on Windows</h3>
+                <p>Backup and restore depended on bash and gzip, which a Windows server does not have. The path was rewritten in Python so it runs on both systems.</p>
+              </article><article class="challenge">
+                <h3>Average cost</h3>
+                <p>Average cost is computed from purchase prices on receipts and read-only on the item, so the number in the report always matches the movement.</p>
+              </article><article class="challenge">
+                <h3>Arabic search</h3>
+                <p>Global search needed Arabic normalisation (hamza forms, taa marbuta, alef maqsura) so an item is found however it is typed.</p>
+              </article><article class="challenge">
+                <h3>Repeatable migrations</h3>
+                <p>Permission seeding uses INSERT IGNORE so a migration can run more than once on a database that already holds data.</p>
+              </article><article class="challenge">
+                <h3>Dates and filters</h3>
+                <p>Every date field is day/month/year, and the filter bar was tuned at 1366, 1440 and 1920.</p>
+              </article></div>
           </section>
         </div>
       </div>

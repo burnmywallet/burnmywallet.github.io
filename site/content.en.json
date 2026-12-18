@@ -1,717 +1,1269 @@
 {
- "dir": "ltr",
- "langLabel": "عربي",
- "themeLabel": "Theme",
- "themes": {
-  "midnight": "Midnight",
-  "obsidian": "Obsidian",
-  "light": "Daylight",
-  "warm": "Warm"
- },
- "nav": [
-  {
-   "path": "/",
-   "label": "Home"
+  "dir": "ltr",
+  "langLabel": "عربي",
+  "themeLabel": "Theme",
+  "themes": {
+    "midnight": "Midnight",
+    "obsidian": "Obsidian",
+    "light": "Daylight",
+    "warm": "Warm"
   },
-  {
-   "path": "/work/",
-   "label": "Work"
+  "nav": [
+    {
+      "path": "/",
+      "label": "Home"
+    },
+    {
+      "path": "/work/",
+      "label": "Work"
+    },
+    {
+      "path": "/stack/",
+      "label": "Stack"
+    },
+    {
+      "path": "/about/",
+      "label": "About"
+    },
+    {
+      "path": "/contact/",
+      "label": "Contact"
+    }
+  ],
+  "meta": {
+    "home": {
+      "title": "Independent Software Engineer",
+      "description": "Independent software engineer. I built Daftar Cloud, a multi-tenant cloud accounting and ERP platform, alongside web platforms, inventory and sales systems and financial reporting."
+    },
+    "work": {
+      "title": "Work",
+      "description": "Four web systems: Daftar Cloud stopped and archived, and three delivered: Logistox, Stock-Movement and Dar Analytics. Each with its objective, stack and figures from the code."
+    },
+    "stack": {
+      "title": "Stack and numbers",
+      "description": "Python, FastAPI, SQLAlchemy, PostgreSQL, PHP, MySQL and JavaScript, with figures measured on the code itself."
+    },
+    "about": {
+      "title": "About",
+      "description": "How I build company systems, and the systems in the order I built them."
+    },
+    "contact": {
+      "title": "Contact",
+      "description": "WhatsApp, email, and a form that opens your mail app with the message ready."
+    },
+    "notFound": {
+      "title": "Page not found",
+      "description": "The link you opened does not exist on this site.",
+      "cta": "Back to home"
+    }
   },
-  {
-   "path": "/stack/",
-   "label": "Stack"
-  },
-  {
-   "path": "/about/",
-   "label": "About"
-  },
-  {
-   "path": "/contact/",
-   "label": "Contact"
-  }
- ],
- "meta": {
   "home": {
-   "title": "Independent Software Engineer",
-   "description": "Independent software engineer. I built Daftar Cloud, a multi-tenant cloud accounting and ERP platform, alongside web platforms, inventory and sales systems and financial reporting."
+    "workCta": "All projects",
+    "ctaTitle": "Have a system that needs building?",
+    "ctaText": "Tell me what the system runs on, and I will come back with the stack and the steps.",
+    "ctaBtn": "Start a project"
   },
-  "work": {
-   "title": "Work",
-   "description": "Four web systems: Daftar Cloud stopped and archived, and three delivered: Logistox, Stock-Movement and Dar Analytics. Each with its objective, stack and figures from the code."
+  "projectLabels": {
+    "objective": "The idea",
+    "role": "My part",
+    "architecture": "Architecture",
+    "features": "Highlights",
+    "facts": "Numbers from the code",
+    "capabilities": "Features in detail",
+    "challenges": "Challenges",
+    "direction": "Status and next"
   },
-  "stack": {
-   "title": "Stack and numbers",
-   "description": "Python, FastAPI, SQLAlchemy, PostgreSQL, PHP, MySQL and JavaScript, with figures measured on the code itself."
+  "brand": "BURNMYWALLET",
+  "hero": {
+    "brand": "BURNMYWALLET",
+    "role": "Independent Software Engineer",
+    "headline": "I Build Software That Powers Businesses.",
+    "tagline": "Currently building Bsocial, an open-source social network, alongside inventory and accounting systems for companies.",
+    "lead": "Web platforms, Windows software for inventory and accounting, and Android apps, from the database to the interface.",
+    "ctaPrimary": "Explore My Work",
+    "ctaSecondary": "Start a Project",
+    "stats": [
+      {
+        "v": 262,
+        "k": "API endpoints"
+      },
+      {
+        "v": 109,
+        "k": "admin screens"
+      },
+      {
+        "v": 141,
+        "k": "database tables"
+      }
+    ],
+    "statsNote": "Counted from the Logistox, Dar Analytics, Stock-Movement and Bsocial code, 18 December 2026.",
+    "panelTitle": "The stack I work in",
+    "panelStack": [
+      "Python",
+      "FastAPI",
+      "PostgreSQL",
+      "React · TypeScript",
+      "MySQL",
+      "PHP",
+      "JavaScript",
+      "REST APIs"
+    ],
+    "panelLine": "Every system is built end to end: database, API, interface and reports.",
+    "nodes": [
+      "data",
+      "service",
+      "interface"
+    ]
+  },
+  "specialties": {
+    "eyebrow": "Specialties",
+    "title": "Web, desktop and Android",
+    "sub": "The work below is web. Desktop and Android are services I offer too.",
+    "cards": [
+      {
+        "id": "web",
+        "key": "WEB",
+        "title": "Web Platforms",
+        "en": "Web Platforms",
+        "desc": "Company sites, business platforms, admin dashboards and stores, with a fast interface, a REST API and a database.",
+        "points": [
+          "Company sites and business platforms",
+          "Admin dashboards and stores",
+          "REST APIs and databases",
+          "SaaS applications"
+        ],
+        "note": "Published work",
+        "state": "live"
+      },
+      {
+        "id": "desktop",
+        "key": "DESKTOP",
+        "title": "Business Software",
+        "en": "Business Software",
+        "desc": "Inventory and warehouse software, accounting and finance software, ERP systems, and Windows apps that run offline-first.",
+        "points": [
+          "Inventory and warehouses",
+          "Accounting, finance and ERP",
+          "Windows applications",
+          "Offline-first with sync"
+        ],
+        "note": "Service available",
+        "state": "service"
+      },
+      {
+        "id": "android",
+        "key": "ANDROID",
+        "title": "Android Apps",
+        "en": "Android Apps",
+        "desc": "Business management and inventory apps, productivity tools, API-connected apps, with clean Android interfaces.",
+        "points": [
+          "Business and inventory apps",
+          "Productivity tools",
+          "API-connected apps",
+          "Android interfaces"
+        ],
+        "note": "Service available",
+        "state": "service"
+      }
+    ]
   },
   "about": {
-   "title": "About",
-   "description": "How I build company systems, and the systems in the order I built them."
+    "eyebrow": "About",
+    "title": "Systems on real data",
+    "p": [
+      "I am Abdelrahman Khamis, an independent software engineer working under the name BURNMYWALLET. I build the systems companies run on: inventory and sales, the documentary cycle, and financial reporting. Daftar Cloud, a multi-tenant cloud accounting and ERP platform, is stopped and archived.",
+      "I write the system from the database up: Python and FastAPI with PostgreSQL and SQLAlchemy in Daftar Cloud, MySQL in the earlier systems, and a PHP edition. Invoicing and item movement, PDF and Excel reporting, user permissions and an audit log.",
+      "The work continues inside the documentary cycle: treasury, payroll, receivables and collections, costing and pricing, and KPIs."
+    ],
+    "points": [
+      {
+        "t": "Data first",
+        "d": "I start from the data the company actually works on, then build the interface and the reports."
+      },
+      {
+        "t": "Permissions by design",
+        "d": "User permissions and audit logging are part of the design, not a later addition."
+      },
+      {
+        "t": "Reports from the same data",
+        "d": "Reports come out of the database itself, so there are no separate copies of the same figure."
+      }
+    ]
+  },
+  "work": {
+    "eyebrow": "Work",
+    "title": "Systems I built",
+    "sub": "Three completed systems, one in development and one stopped and archived. Open any of them for the detail.",
+    "filters": [
+      {
+        "id": "all",
+        "label": "All"
+      },
+      {
+        "id": "web",
+        "label": "Web Applications"
+      },
+      {
+        "id": "desktop",
+        "label": "Desktop Software"
+      },
+      {
+        "id": "android",
+        "label": "Android Applications"
+      }
+    ],
+    "platformLabels": {
+      "web": "Web",
+      "desktop": "Desktop",
+      "android": "Android"
+    },
+    "readMore": "Read the case",
+    "back": "All projects",
+    "prev": "Previous project",
+    "next": "Next project",
+    "emptyTitle": "No published projects on this platform yet.",
+    "emptyText": "The service is available. Get in touch if you have a project on this platform.",
+    "items": [
+      {
+        "id": "bsocial",
+        "platform": "web",
+        "slug": "bsocial",
+        "name": "Bsocial",
+        "sub": "An open-source social network — posts, feed, friends and notifications",
+        "stack": [
+          "Python",
+          "FastAPI",
+          "PostgreSQL",
+          "React · TypeScript"
+        ],
+        "status": {
+          "state": "building",
+          "label": "In development"
+        },
+        "objective": "A real social platform built from the ground up on a database: accounts, profiles, a follow graph and privacy controls, then posts, a feed, reactions, comments, attachments, friends and notifications. Every feature is wired from the interface to the API to PostgreSQL, and permissions and validation are enforced on the server, not in the browser.",
+        "role": "I build the whole platform: the architecture, the database, the backend, the interface, the tests and the documentation.",
+        "built": [
+          "Phase one of the backend is complete and running on real PostgreSQL",
+          "71 automated tests in the repository",
+          "13 database tables with an Alembic migration applied to a real database",
+          "Arabic and English, RTL and LTR, in four themes"
+        ],
+        "facts": [
+          {
+            "v": "173",
+            "k": "automated tests"
+          },
+          {
+            "v": "79",
+            "k": "API endpoints"
+          },
+          {
+            "v": "25",
+            "k": "database tables"
+          },
+          {
+            "v": "4",
+            "k": "themes"
+          }
+        ],
+        "note": "In development. Phases one and two are complete — accounts and profiles, then posts, feed, reactions and comments — and phase three has shipped in part: image and video attachments, friends, and notifications.",
+        "groups": [
+          {
+            "t": "Accounts and sessions",
+            "items": [
+              "Register, sign in and out, email verification before activation",
+              "A 15-minute JWT access token with a rotating refresh token",
+              "Refresh reuse is treated as theft: the session family is revoked and audited",
+              "Session and device management, revoke one or all, sign-in history",
+              "Lockout after repeated failures; a password change revokes other sessions",
+              "TOTP two-factor with eight encrypted backup codes",
+              "scrypt password hashing, with no 72-byte truncation"
+            ]
+          },
+          {
+            "t": "Profiles and privacy",
+            "items": [
+              "Name, bio, location, website and birthday, each with its own visibility",
+              "Avatar and cover with real image work: magic-byte checks, resize, WebP, thumbnail",
+              "Public or private profiles, follow requests, follower and following lists",
+              "Blocking hides the blocked account from search and the feed",
+              "Account data export, deactivation and deletion"
+            ]
+          },
+          {
+            "t": "Content: posts and feed",
+            "items": [
+              "Text posts, images, multiple images, link previews, background text and polls",
+              "Chronological and ranked feed with keyset pagination, not offsets",
+              "Reactions, comments with nested replies, editing and deleting",
+              "Saved and hidden posts, and reposts",
+              "Hashtags and mentions; friends (mutual follow) kept separate from following",
+              "Post visibility enforced on the server: private, followers, public"
+            ]
+          },
+          {
+            "t": "Notifications",
+            "items": [
+              "Typed notifications with per-type preferences",
+              "Unread counts and mark-as-read",
+              "Email through an outbox in dev and SMTP in production"
+            ]
+          },
+          {
+            "t": "Security and admin",
+            "items": [
+              "Role-based access control and input validation on every route",
+              "Security headers, rate limiting, and CSRF on session rotation",
+              "An audit log for sensitive events",
+              "Admin: platform statistics, account search, suspend, ban, reinstate"
+            ]
+          },
+          {
+            "t": "Interface",
+            "items": [
+              "Four themes: Bsocial Dark, Bsocial Light, Midnight and Ember",
+              "Arabic and English with full RTL and a computed direction",
+              "Skeletons, toasts, modals, desktop and mobile layouts",
+              "No empty buttons: anything not built is not shown"
+            ]
+          }
+        ],
+        "nextGroups": [
+          {
+            "t": "Next",
+            "items": [
+              "Messaging over WebSockets",
+              "Stories and reels",
+              "Groups, pages and global search",
+              "A full admin dashboard and moderation"
+            ]
+          }
+        ],
+        "arch": {
+          "ui": [
+            "React",
+            "TypeScript"
+          ],
+          "svc": [
+            "FastAPI",
+            "Python"
+          ],
+          "data": [
+            "PostgreSQL 14"
+          ]
+        },
+        "architecture": {
+          "text": "A React and TypeScript client talks to a FastAPI JSON API, both behind one origin (nginx proxies /api), so cookies and CSRF rules stay simple. The backend is layered: routes handle HTTP only, services hold the business rules, models are SQLAlchemy, schemas are Pydantic. Privacy decisions live in one function that every route goes through, and each request is one transaction that either commits or rolls back whole.",
+          "layers": [
+            {
+              "t": "Interface",
+              "items": [
+                "React 18, TypeScript, Vite",
+                "TanStack Query for data",
+                "Tailwind and CSS-variable themes",
+                "Arabic and English with RTL"
+              ]
+            },
+            {
+              "t": "Service",
+              "items": [
+                "FastAPI and SQLAlchemy 2",
+                "routes to services to models",
+                "Short JWT with rotating refresh",
+                "Rate limiting and CSRF"
+              ]
+            },
+            {
+              "t": "Data and operations",
+              "items": [
+                "PostgreSQL 16 with Alembic migrations",
+                "Media storage behind an interface (disk now, S3 later)",
+                "Email through an outbox in dev, SMTP in production",
+                "Docker Compose and GitHub Actions"
+              ]
+            }
+          ]
+        },
+        "challenges": [
+          {
+            "t": "Privacy holes in the detail",
+            "d": "A privacy matrix suite found three holes: private-post media was readable directly, a deleted user's files stayed, and a deactivated account stayed visible. The decision moved to one place: a single function decides what a viewer may see, and every route goes through it."
+          },
+          {
+            "t": "Refresh-token theft",
+            "d": "Refresh tokens are stored as hashes only, and every rotation marks the old one used. Presenting a used token is treated as theft: the whole session family is revoked and audited."
+          },
+          {
+            "t": "CSRF with a cookie",
+            "d": "Cookie-based rotation requires an X-CSRF:1 header, so a form on another site cannot rotate a session. Session restore on page load runs once and sends that header."
+          },
+          {
+            "t": "Dangerous defaults",
+            "d": "The API refuses to start with an empty, short or placeholder SECRET_KEY — the rule lives in the code, not in the documentation."
+          },
+          {
+            "t": "An interface that promises nothing false",
+            "d": "Any feature that is not built is not shown, so the product never offers something that does not exist."
+          }
+        ]
+      },
+      {
+        "id": "daftar",
+        "platform": "web",
+        "slug": "daftar-cloud",
+        "name": "Daftar Cloud",
+        "sub": "Multi-tenant cloud accounting and ERP platform, stopped and archived",
+        "stack": [
+          "Python",
+          "FastAPI",
+          "SQLAlchemy 2",
+          "PostgreSQL",
+          "React · TypeScript"
+        ],
+        "objective": "A cloud accounting and ERP platform for several companies at once, Arabic first, for small and mid-sized businesses, distributors, retailers and light manufacturing. One posting engine sits under all of it: every invoice, voucher, goods receipt or payroll run becomes exactly one balanced journal entry, and every figure in every report is read back from posted entries and posted stock movements.",
+        "role": "I built the platform end to end: the design, the database, the posting engine, the API, the web client and the tests.",
+        "built": [
+          "One posting engine under every module",
+          "One platform for several companies and branches",
+          "From sales and purchasing through treasury, inventory and payroll",
+          "Every figure in every report read from posted entries and posted movements"
+        ],
+        "facts": [
+          {
+            "v": "1",
+            "k": "posting engine under every module"
+          },
+          {
+            "v": "Multi",
+            "k": "companies and branches"
+          },
+          {
+            "v": "Arabic",
+            "k": "Arabic-first interface and reports"
+          },
+          {
+            "v": "Archived",
+            "k": "repo removed from GitHub"
+          }
+        ],
+        "note": "Stopped and archived. Printed documents in the Egyptian company format were in progress when it stopped. The repository was removed from GitHub, so there are no current numbers I can stand behind.",
+        "groups": [
+          {
+            "t": "Platform and multi-tenancy",
+            "items": [
+              "One platform serving several companies, with every table in the database scoped to its company",
+              "The company is resolved from the caller on every request, and a foreign company id returns 404 instead of data",
+              "Registering a company creates its branch, chart of accounts, cashbox, bank account, warehouse and trial subscription in one transaction",
+              "Several branches under one company, and every entry carries its branch",
+              "Subscription plans with limits enforced in code, and subscription state read from one source",
+              "Web client in React and TypeScript, Arabic RTL and English LTR, light and dark"
+            ]
+          },
+          {
+            "t": "Chart of accounts and its settings",
+            "items": [
+              "A hierarchical chart: a child account extends its parent and sits one level deeper",
+              "Per account: type and nature, group or postable, currency, tax linkage (VAT input and output), allowed branches, and whether a cost centre is required",
+              "Type and nature freeze after the first movement, and the API names the correct path instead of allowing a silent reclassification",
+              "An opening balance with its own lock, and contra accounts that reduce their section by nature rather than by sign"
+            ]
+          },
+          {
+            "t": "Journal, general ledger and periods",
+            "items": [
+              "Manual and automatic entries: draft, post, reverse",
+              "No entry is stored unless its two sides balance, each line carries one side, and no line is zero or negative",
+              "A posted entry cannot be edited or deleted; corrections are linked reversals, and both stay visible in the ledger",
+              "General ledger with opening balance, movement and closing per account, filtered by branch and date",
+              "Fiscal years and monthly periods in open, closed and locked states, with posting refused into a closed period",
+              "Drill-through from trial balance to account ledger, from a line to its entry, and from the entry to the document that created it"
+            ]
+          },
+          {
+            "t": "Cost centres",
+            "items": [
+              "A dimension on the journal line, inherited from the branch when none is given, and an account that requires one refuses the entry without it",
+              "Allocation rules that post a real entry: the account is debited per target centre and credited for the source one, so the balance is untouched",
+              "A cost-centre statement whose net equals the income statement's net profit, asserted by a test",
+              "An unallocated report listing everything not yet charged to a centre"
+            ]
+          },
+          {
+            "t": "Sales chain",
+            "items": [
+              "Quotation, then sales order, then delivery note that moves stock and costs the goods, then invoice that recognises revenue and output VAT without a second stock movement, then receipt",
+              "Credit limits and payment terms checked at posting",
+              "Sales returns restock the item and reverse the revenue",
+              "Cancellation by reversal, never by deletion",
+              "Tax-inclusive or tax-exclusive pricing, with line discounts and document discounts"
+            ]
+          },
+          {
+            "t": "Purchase chain",
+            "items": [
+              "Purchase request: draft, then submitted, then approved, with no ledger effect",
+              "Purchase order, then goods receipt that brings inventory against the goods-received-not-invoiced account",
+              "Supplier invoice that clears the receipt account and recognises input VAT and the payable",
+              "Landed costs capitalised into inventory, and purchase returns",
+              "Supplier payment allocated against invoices"
+            ]
+          },
+          {
+            "t": "Treasury, banks and cheques",
+            "items": [
+              "Cashboxes and bank accounts, receipts and payments allocated to invoices with partial payments",
+              "Internal transfers between cashboxes and banks, and a treasury summary",
+              "Post-dated cheques that stay off the ledger until they clear",
+              "Revenue and expense vouchers with cost centres"
+            ]
+          },
+          {
+            "t": "Inventory",
+            "items": [
+              "Products, units, categories and warehouses",
+              "An append-only movement ledger, with quantities derived from it rather than stored as a typed number",
+              "Weighted average and FIFO valuation, with FIFO layers derived rather than stored",
+              "Transfers between warehouses, stocktaking and adjustments",
+              "Reorder points compared company-wide per product"
+            ]
+          },
+          {
+            "t": "Payroll",
+            "items": [
+              "Employees and a monthly run with insurance, tax, overtime and bonuses",
+              "Automatic posting to the ledger",
+              "The run is numbered at posting from its own PAY- series, and a draft carries a temporary reference so it leaves no hole in the posted sequence",
+              "The document range covers payroll like every other type, so no document type is left unnumbered"
+            ]
+          },
+          {
+            "t": "Statements and reporting",
+            "items": [
+              "Customer and supplier statements built from the control account itself (1110 for customers, 2101 for suppliers), detailed, summary and printable",
+              "The printed statement in his reference format: an Arabic description of the movement, a two-tier header for the account movement and the balance, and columns for م, entry number, document, description, debit, credit and balance",
+              "The statement reconciles to the control account by construction, and a test asserts it",
+              "Trial balance, income statement, balance sheet, cash flow, aging and general ledger",
+              "Sales and purchases by period, stock valuation, product performance, branch profitability, cost-centre statement",
+              "Every figure compared against the previous period and the same period last year, with absolute variance, percentage and direction",
+              "Dashboard KPIs read from the same entries, with a test asserting the KPI equals its report"
+            ]
+          },
+          {
+            "t": "Printed documents",
+            "items": [
+              "One letterhead drawn by one component for every document and report: company name, legal name, tax number, address, two phones, commercial register and logo, all of it the company's own data",
+              "A letterhead settings screen with a live preview, and changing it writes no journal entry, asserted against the trial balance",
+              "An entry stamp on the document: مدخل, the entry moment, and the name of the employee who entered it, kept distinct from the sales rep",
+              "The customer statement prints through that same letterhead instead of a header of its own"
+            ]
+          },
+          {
+            "t": "Numbering and documents",
+            "items": [
+              "A sequence per document type, or per family of types sharing one series",
+              "Prefix, padding, yearly reset and starting number, optionally per branch",
+              "Numbers taken at posting, with drafts carrying a temporary reference so an unposted draft leaves no hole in the posted sequence",
+              "A document-range endpoint returning rows in number order with a gap check that reports missing, draft and voided numbers",
+              "Not completed: stock adjustment, the last path without a number, becomes a numbered document with its own series"
+            ]
+          },
+          {
+            "t": "Users, permissions and approvals",
+            "items": [
+              "Argon2 hashing and JWT access tokens with rotating refresh tokens and reuse detection",
+              "Ten default roles with per-module permissions, and branch-level restriction",
+              "Login attempt tracking and account lockout",
+              "Approval rules per document type with a minimum amount, and a posting guard that cannot be bypassed from any path"
+            ]
+          },
+          {
+            "t": "Audit trail and reliability",
+            "items": [
+              "An audit log on creation, posting, reversal, period locking and role changes, with user, IP and payload",
+              "Idempotency keys on financial writes: a retried request returns the original document instead of a duplicate",
+              "Money as Decimal end to end and NUMERIC(20,6) in the database, with no floating point",
+              "Attachments with a SHA-256 hash, a size limit, a MIME whitelist and a per-company directory",
+              "Excel and PDF export for trial balance, income statement, balance sheet, aging and stock valuation, from the same data as the API, with Arabic RTL in Excel sheets"
+            ]
+          }
+        ],
+        "nextGroups": [
+          {
+            "t": "Stopped and archived",
+            "items": [
+              "The invoice and return layout in his format: the columns and boxes, the previous balance, the current balance and the net, and the amount in words in pounds and piastres",
+              "The voucher-sheet format, and rolling the letterhead and the entry stamp onto the remaining documents and reports",
+              "The document-range screen: preview, click-through and two print modes. The API is ready; the screen is not built yet",
+              "The rest of the reporting set: VAT, cashbox and bank, stock movement, returns, expenses, payroll, equity statement, ratios"
+            ]
+          },
+          {
+            "t": "Planned, not started",
+            "items": [
+              "Coding screens for every master-data entity with standardised action buttons",
+              "Batch, serial and expiry tracking",
+              "Automatic year-end closing, and multi-currency posting",
+              "Super-admin console, and row-level security",
+              "On-premise licensing and updates, and a mobile sales app"
+            ]
+          }
+        ],
+        "status": {
+          "state": "archived",
+          "label": "Stopped and archived"
+        },
+        "arch": {
+          "ui": [
+            "React",
+            "TypeScript"
+          ],
+          "svc": [
+            "FastAPI",
+            "SQLAlchemy"
+          ],
+          "data": [
+            "PostgreSQL"
+          ]
+        }
+      },
+      {
+        "id": "logistox",
+        "platform": "web",
+        "slug": "logistox",
+        "name": "Logistox",
+        "sub": "Inventory and sales software where documents are approved, with 33 reports",
+        "stack": [
+          "Python",
+          "FastAPI",
+          "MySQL",
+          "Mako"
+        ],
+        "objective": "Warehouse and sales software for companies: warehouses, items and live balances, where every movement goes through a document (receipt, issue, transfer, return, count) with an approval path, and every number in every report comes from recorded stock movements rather than from arithmetic in the interface.",
+        "role": "I built the whole system: the database, the backend, the interface, the reports, the tests, and the Linux and Windows deployment guides.",
+        "built": [
+          "Item movement, invoices and balances",
+          "33 PDF and Excel reports",
+          "User permissions, audit log and backups",
+          "HTML, CSS and JavaScript front end on Mako templates"
+        ],
+        "facts": [
+          {
+            "v": "164",
+            "k": "API endpoints"
+          },
+          {
+            "v": "34",
+            "k": "database tables"
+          },
+          {
+            "v": "33",
+            "k": "PDF and Excel reports"
+          },
+          {
+            "v": "191",
+            "k": "automated tests"
+          }
+        ],
+        "status": {
+          "state": "delivered",
+          "label": "Delivered"
+        },
+        "arch": {
+          "ui": [
+            "Web UI"
+          ],
+          "svc": [
+            "FastAPI",
+            "Python"
+          ],
+          "data": [
+            "MySQL"
+          ]
+        },
+        "architecture": {
+          "text": "FastAPI and MySQL in layers: routes for HTTP, services for business rules, models for data. Every document moves from draft to approved, and approval alone produces the stock movement and the ledger entry. Permissions are checked in the service, never in the interface, and each user's warehouse scope is computed per request.",
+          "layers": [
+            {
+              "t": "Interface",
+              "items": [
+                "Hand-written HTML, CSS and JS",
+                "Arabic RTL and a dark mode",
+                "Mobile-first, tuned for 1366 to 1920"
+              ]
+            },
+            {
+              "t": "Service",
+              "items": [
+                "FastAPI and SQLAlchemy",
+                "Document, report and permission services",
+                "Sessions, audit log and rate limits"
+              ]
+            },
+            {
+              "t": "Data and operations",
+              "items": [
+                "MySQL, 34 tables, Alembic migrations",
+                "Manual and scheduled backups",
+                "Deployment on Linux and Windows"
+              ]
+            }
+          ]
+        },
+        "groups": [
+          {
+            "t": "Inventory and operations",
+            "items": [
+              "Hierarchical warehouses, parent and branches, with live balances per warehouse",
+              "Items with categories, groups, flexible units and barcodes",
+              "Receipts from suppliers, issues to many recipients, transfers between warehouses",
+              "Returns to suppliers and from recipients; stock counts with automatic adjustments",
+              "A full ledger for every movement, with the item card linked to its history"
+            ]
+          },
+          {
+            "t": "Documents and approval",
+            "items": [
+              "Every document is an editable draft; approval is what moves balances",
+              "The right to approve documents the user created themselves",
+              "Approved documents cannot be edited; cancellation has its own path"
+            ]
+          },
+          {
+            "t": "Cost and valuation",
+            "items": [
+              "Average cost computed automatically from purchase prices on receipts",
+              "Purchase price on the receipt, average cost read-only on the item",
+              "Stock valuation, balance ageing and below-minimum reports"
+            ]
+          },
+          {
+            "t": "Reports",
+            "items": [
+              "33 reports in six categories: balances, movements, documents, master data, summaries, advanced analysis",
+              "Filters built per report from its own columns; PDF, Excel and CSV export",
+              "Saved report templates and a run history for every report",
+              "A totals row in report results, with figures linked back to the item card"
+            ]
+          },
+          {
+            "t": "Printing",
+            "items": [
+              "A4 and A5, with A5 portrait as the default",
+              "Company details and logo read from the settings screen",
+              "A print preview at paper width"
+            ]
+          },
+          {
+            "t": "Security and permissions",
+            "items": [
+              "Full RBAC with roles and permissions, and a warehouse scope per user",
+              "Sessions, forced sign-out, and an audit trail for every operation",
+              "Temporary locks and permanent bans; a forced password change"
+            ]
+          },
+          {
+            "t": "Operations",
+            "items": [
+              "Period close, maintenance mode, and manual and scheduled backups",
+              "Global search with Arabic normalisation and barcode search",
+              "Arabic deployment guides for Linux and Windows"
+            ]
+          }
+        ],
+        "challenges": [
+          {
+            "t": "Backup on Windows",
+            "d": "Backup and restore depended on bash and gzip, which a Windows server does not have. The path was rewritten in Python so it runs on both systems."
+          },
+          {
+            "t": "Average cost",
+            "d": "Average cost is computed from purchase prices on receipts and read-only on the item, so the number in the report always matches the movement."
+          },
+          {
+            "t": "Arabic search",
+            "d": "Global search needed Arabic normalisation (hamza forms, taa marbuta, alef maqsura) so an item is found however it is typed."
+          },
+          {
+            "t": "Repeatable migrations",
+            "d": "Permission seeding uses INSERT IGNORE so a migration can run more than once on a database that already holds data."
+          },
+          {
+            "t": "Dates and filters",
+            "d": "Every date field is day/month/year, and the filter bar was tuned at 1366, 1440 and 1920."
+          }
+        ],
+        "nextGroups": []
+      },
+      {
+        "id": "stock",
+        "platform": "web",
+        "slug": "stock-movement",
+        "name": "Stock-Movement",
+        "sub": "Warehouse and inventory software in PHP and MySQL",
+        "stack": [
+          "PHP",
+          "MySQL",
+          "JavaScript",
+          "HTML · CSS"
+        ],
+        "objective": "Practical warehouse software for a single company or a local network: items, warehouses and balances, receipts, issues, transfers and returns, stock counts and adjustments, permissions per role, and reports for printing and export.",
+        "role": "I built the system and cleaned it up: the code, the configuration, permissions, reports and the deployment guide.",
+        "built": [
+          "Multiple warehouses and transfers between them",
+          "Receipts, issues and returns",
+          "Stocktaking and stock adjustments",
+          "Roles, permissions, audit log and login history",
+          "Notifications, backups and settings"
+        ],
+        "facts": [
+          {
+            "v": "28",
+            "k": "database tables"
+          },
+          {
+            "v": "52",
+            "k": "PHP files"
+          },
+          {
+            "v": "34.5",
+            "k": "k lines of PHP"
+          },
+          {
+            "v": "23",
+            "k": "controllers"
+          }
+        ],
+        "status": {
+          "state": "delivered",
+          "label": "Delivered"
+        },
+        "arch": {
+          "ui": [
+            "Web UI"
+          ],
+          "svc": [
+            "PHP"
+          ],
+          "data": [
+            "MySQL"
+          ]
+        },
+        "architecture": {
+          "text": "PHP 8 and MySQL in a simple MVC shape: 23 controllers over shared services and a core, with all configuration read from a .env file rather than the code. It is built for a local network and runs on Linux or Windows.",
+          "layers": [
+            {
+              "t": "Interface",
+              "items": [
+                "Arabic RTL web pages",
+                "Responsive on phones",
+                "Navigation and permissions by role"
+              ]
+            },
+            {
+              "t": "Service",
+              "items": [
+                "PHP 8 and 23 controllers",
+                "A service layer and a shared core",
+                "Permissions and role types"
+              ]
+            },
+            {
+              "t": "Data and operations",
+              "items": [
+                "MySQL and 28 tables",
+                "Configuration from .env",
+                "Backups with mysqldump"
+              ]
+            }
+          ]
+        },
+        "groups": [
+          {
+            "t": "Items and warehouses",
+            "items": [
+              "Items, categories and units",
+              "Multiple warehouses with a balance per warehouse",
+              "Several balance views"
+            ]
+          },
+          {
+            "t": "Movements",
+            "items": [
+              "Goods receipt from suppliers",
+              "Goods issue to recipients",
+              "Transfers between warehouses",
+              "Returns",
+              "Stock counts and adjustments"
+            ]
+          },
+          {
+            "t": "Permissions",
+            "items": [
+              "Permission types and roles",
+              "Checks at the operation level",
+              "A first admin account with a forced password change"
+            ]
+          },
+          {
+            "t": "Reports",
+            "items": [
+              "Core inventory and movement reports",
+              "Print and file export",
+              "An audit trail"
+            ]
+          },
+          {
+            "t": "Security and deployment",
+            "items": [
+              "Connection details from .env only, no keys in code",
+              "An Arabic server deployment guide",
+              "LAN setup with security rules"
+            ]
+          }
+        ],
+        "challenges": [
+          {
+            "t": "Secrets in the code",
+            "d": "Database credentials were written into the code. They were moved entirely to .env, and the code now reads them from there only."
+          },
+          {
+            "t": "Backups",
+            "d": "The mysqldump command failed in some environments; it was fixed and now verifies the resulting file."
+          },
+          {
+            "t": "Deployment without surprises",
+            "d": "A step-by-step Arabic guide for the server: requirements, configuration, import, Apache, first sign-in, backup and update."
+          }
+        ],
+        "nextGroups": []
+      },
+      {
+        "id": "dar",
+        "platform": "web",
+        "slug": "dar-analytics",
+        "name": "Dar Analytics",
+        "sub": "A laboratory management system: patients, appointments, results and invoices",
+        "stack": [
+          "PHP",
+          "MySQL",
+          "PDO",
+          "TFPDF"
+        ],
+        "objective": "A complete operating system for a medical laboratory: patient booking, orders and samples, result entry and approval, invoices and collection, shifts and cash, inventory and purchasing, commissions and reports, plus a patient portal and a referring-doctor portal.",
+        "role": "I built the whole system: the database, the screens, the API, the reports, and the install and maintenance script.",
+        "built": [
+          "83 admin pages: patients, appointments, tests, results, technicians, reports, settings",
+          "8 notification API endpoints: unread counter, mark as read, delete",
+          "Roles (admin, technician, patient) and login-attempt logging",
+          "Arabic PDF reports with TFPDF, plus result downloads with every download logged"
+        ],
+        "facts": [
+          {
+            "v": "83",
+            "k": "admin pages"
+          },
+          {
+            "v": "19",
+            "k": "API endpoints"
+          },
+          {
+            "v": "54",
+            "k": "database tables"
+          },
+          {
+            "v": "40.4",
+            "k": "k lines of PHP"
+          }
+        ],
+        "status": {
+          "state": "delivered",
+          "label": "Delivered"
+        },
+        "arch": {
+          "ui": [
+            "Web UI"
+          ],
+          "svc": [
+            "PHP"
+          ],
+          "data": [
+            "MySQL"
+          ]
+        },
+        "architecture": {
+          "text": "A single PHP and MySQL application with role-based access: manager, reception, technician, referring doctor and patient. Every screen reads from shared services, the API serves the patient portal and notifications, and operations live in one script that handles install, update, backup, restore and health checks.",
+          "layers": [
+            {
+              "t": "Interface",
+              "items": [
+                "Arabic RTL PHP screens",
+                "A patient portal and a referring-doctor portal",
+                "Mobile layouts for result screens"
+              ]
+            },
+            {
+              "t": "Service",
+              "items": [
+                "PHP 8 and MySQL",
+                "Role-based permissions on every screen",
+                "A notifications API with Firebase"
+              ]
+            },
+            {
+              "t": "Data and operations",
+              "items": [
+                "MySQL, 54 tables, migrations",
+                "run.sh for install, update and backup",
+                "A systemd service on the server"
+              ]
+            }
+          ]
+        },
+        "groups": [
+          {
+            "t": "Patients and appointments",
+            "items": [
+              "Patient records, registration, bookings, appointments and home visits",
+              "Coverage areas and pricing, referring doctors and specialties",
+              "An operations dashboard for today's bookings and their states"
+            ]
+          },
+          {
+            "t": "Orders, samples and results",
+            "items": [
+              "Test orders, samples, result entry, and reference ranges per test",
+              "Results are approved before they appear, with a printable result report",
+              "Recovery codes for patients only — no staff or manager codes shown"
+            ]
+          },
+          {
+            "t": "Invoices and collection",
+            "items": [
+              "Invoices, payments and discounts, collected at reception",
+              "Shifts, cash drawer and cash handover"
+            ]
+          },
+          {
+            "t": "Inventory and purchasing",
+            "items": [
+              "Consumables inventory, suppliers and purchases",
+              "Minimum levels and low-stock alerts"
+            ]
+          },
+          {
+            "t": "Commissions and reports",
+            "items": [
+              "Referring-doctor commissions, with the basis set in settings",
+              "Operational and financial reports, and scheduled reports",
+              "PDF export straight from the screen"
+            ]
+          },
+          {
+            "t": "Portals",
+            "items": [
+              "Patient portal: results, appointments and notifications",
+              "Referring-doctor portal: only their own patients' results",
+              "Push notifications through Firebase, with device registration"
+            ]
+          },
+          {
+            "t": "Roles and security",
+            "items": [
+              "Roles and permissions for every screen and every action",
+              "Audit log, input validation and secure sessions"
+            ]
+          },
+          {
+            "t": "Operations and updates",
+            "items": [
+              "One script: install, update without wiping data, backup before update, restore, health check, cleanup, logs",
+              "A systemd service that survives closing the terminal",
+              "An Ubuntu deployment guide and a Windows guide"
+            ]
+          }
+        ],
+        "challenges": [
+          {
+            "t": "Recovery codes",
+            "d": "Password recovery codes were visible to every staff member. They are now patient-only, and no staff or manager code is shown at reception."
+          },
+          {
+            "t": "Result visibility",
+            "d": "A result does not appear to the patient before it is approved, and a referring doctor sees only their own patients — the rule lives in the service, not the screen."
+          },
+          {
+            "t": "Safe shutdown",
+            "d": "The run script used to kill the subshell PID instead of the server PID. It now confirms the process really is the server before stopping anything."
+          },
+          {
+            "t": "Updating without data loss",
+            "d": "The update path takes an automatic backup before any migration and stops rather than discarding local changes."
+          },
+          {
+            "t": "Mobile in result screens",
+            "d": "Result values and bookings were clipped on phones; rows are now flexible and the date order was fixed on the dashboard and the print report."
+          }
+        ],
+        "nextGroups": []
+      }
+    ]
+  },
+  "metrics": {
+    "eyebrow": "Numbers",
+    "title": "Numbers from the code",
+    "sub": "Every figure here is measured on the code itself.",
+    "items": [
+      {
+        "v": 194,
+        "k": "API endpoints in Logistox"
+      },
+      {
+        "v": 34,
+        "k": "admin pages in Dar Analytics"
+      },
+      {
+        "v": 25,
+        "k": "PDF and Excel reports"
+      },
+      {
+        "v": 3,
+        "k": "delivered systems"
+      }
+    ],
+    "caption": "Three delivered systems, and a fourth stopped and archived."
+  },
+  "skills": {
+    "eyebrow": "Skills",
+    "title": "Stack and tools",
+    "groups": [
+      {
+        "t": "Engineering",
+        "items": [
+          "Python · FastAPI",
+          "SQLAlchemy 2 · PostgreSQL",
+          "PHP",
+          "JavaScript · TypeScript",
+          "React",
+          "HTML · CSS",
+          "SQL · MySQL"
+        ]
+      },
+      {
+        "t": "Systems and data",
+        "items": [
+          "REST APIs",
+          "Multi-tenancy and tenant isolation",
+          "User permissions",
+          "Audit logging and backups",
+          "PDF and Excel reporting"
+        ]
+      },
+      {
+        "t": "Financial systems and reporting",
+        "items": [
+          "Double-entry and accounting periods",
+          "Treasury and payroll",
+          "Receivables and collections",
+          "Costing and pricing",
+          "KPIs and management reporting"
+        ]
+      }
+    ]
+  },
+  "path": {
+    "eyebrow": "Path",
+    "title": "The systems I built",
+    "sub": "In the order I built them.",
+    "items": [
+      {
+        "when": "2026",
+        "t": "Daftar Cloud · cloud accounting and ERP platform",
+        "d": "Python · FastAPI · PostgreSQL · React",
+        "tag": "Stopped and archived"
+      },
+      {
+        "when": "2026",
+        "t": "Logistox · inventory and sales system",
+        "d": "Python · FastAPI · MySQL",
+        "tag": "Current build"
+      },
+      {
+        "when": "2026",
+        "t": "Stock-Movement · warehouse and inventory system",
+        "d": "PHP · MySQL",
+        "tag": "Standalone"
+      },
+      {
+        "when": "2026",
+        "t": "Dar Analytics · lab management system",
+        "d": "PHP · MySQL",
+        "tag": "New"
+      }
+    ]
   },
   "contact": {
-   "title": "Contact",
-   "description": "WhatsApp, email, and a form that opens your mail app with the message ready."
+    "eyebrow": "Contact",
+    "title": "Start a project",
+    "sub": "Send it from here, or reach me on WhatsApp or email.",
+    "name": "Your name",
+    "email": "Your email",
+    "message": "Message",
+    "send": "Open email with this message",
+    "note": "The message opens ready in your email app.",
+    "cards": [
+      {
+        "label": "WhatsApp",
+        "value": "+20 128 618 7173",
+        "href": "https://wa.me/201286187173"
+      },
+      {
+        "label": "Email",
+        "value": "ujarangel@gmail.com",
+        "href": "mailto:ujarangel@gmail.com"
+      },
+      {
+        "label": "GitHub",
+        "value": "github.com/burnmywallet",
+        "href": "https://github.com/burnmywallet"
+      }
+    ]
   },
-  "notFound": {
-   "title": "Page not found",
-   "description": "The link you opened does not exist on this site.",
-   "cta": "Back to home"
+  "footer": {
+    "built": "HTML · CSS · JavaScript · GitHub Pages"
+  },
+  "ui": {
+    "skip": "Skip to content",
+    "navLabel": "Site sections",
+    "langName": "English",
+    "langSwitch": "عربي",
+    "langSwitchLabel": "Read this page in Arabic",
+    "copyright": "© 2026 Abdelrahman Khamis — BURNMYWALLET. All rights reserved.",
+    "menu": "Sections",
+    "onThisPage": "On this page",
+    "factsLabel": "Numbers from the code",
+    "systemsTitle": "Systems",
+    "systemsSub": "Five systems: three completed, one in development, and one stopped and archived.",
+    "systemsAll": "All projects",
+    "contactTitle": "Contact",
+    "contactSub": "WhatsApp or email, and I answer the same day.",
+    "statusArchived": "Stopped and archived",
+    "statusDelivered": "Delivered",
+    "backToWork": "All projects",
+    "prev": "Previous",
+    "next": "Next",
+    "emailSubject": "New project",
+    "formName": "Your name",
+    "formEmail": "Your email",
+    "formMessage": "Project details",
+    "formSend": "Open email with this message",
+    "formNote": "The message opens ready in your email app. Nothing is sent from the site.",
+    "builtWith": "HTML · CSS · JavaScript · GitHub Pages",
+    "updatedLabel": "Last updated",
+    "updatedValue": "December 2026",
+    "pageNotFound": "Page not found",
+    "home": "Home",
+    "uiLayer": "Interface",
+    "svcLayer": "Service",
+    "dataLayer": "Data"
   }
- },
- "home": {
-  "workCta": "All projects",
-  "ctaTitle": "Have a system that needs building?",
-  "ctaText": "Tell me what the system runs on, and I will come back with the stack and the steps.",
-  "ctaBtn": "Start a project"
- },
- "projectLabels": {
-  "objective": "Objective",
-  "role": "My contribution",
-  "features": "Features",
-  "facts": "Numbers from the code",
-  "capabilities": "Built capabilities",
-  "direction": "Status and direction"
- },
- "brand": "BURNMYWALLET",
- "hero": {
-  "brand": "BURNMYWALLET",
-  "role": "Independent Software Engineer",
-  "headline": "I Build Software That Powers Businesses.",
-  "tagline": "Daftar Cloud, a multi-tenant cloud accounting and ERP platform, stopped and archived.",
-  "lead": "Web platforms, Windows software for inventory and accounting, and Android apps, from the database to the interface.",
-  "ctaPrimary": "Explore My Work",
-  "ctaSecondary": "Start a Project",
-  "stats": [
-   {
-    "v": 194,
-    "k": "API endpoints"
-   },
-   {
-    "v": 34,
-    "k": "admin pages"
-   },
-   {
-    "v": 25,
-    "k": "PDF and Excel reports"
-   }
-  ],
-  "statsNote": "From the Logistox and Dar Analytics code.",
-  "panelTitle": "The stack I work in",
-  "panelStack": [
-   "Python",
-   "FastAPI",
-   "PostgreSQL",
-   "React · TypeScript",
-   "MySQL",
-   "PHP",
-   "JavaScript",
-   "REST APIs"
-  ],
-  "panelLine": "Every system is built end to end: database, API, interface and reports.",
-  "nodes": [
-   "data",
-   "service",
-   "interface"
-  ]
- },
- "specialties": {
-  "eyebrow": "Specialties",
-  "title": "Web, desktop and Android",
-  "sub": "The work below is web. Desktop and Android are services I offer too.",
-  "cards": [
-   {
-    "id": "web",
-    "key": "WEB",
-    "title": "Web Platforms",
-    "en": "Web Platforms",
-    "desc": "Company sites, business platforms, admin dashboards and stores, with a fast interface, a REST API and a database.",
-    "points": [
-     "Company sites and business platforms",
-     "Admin dashboards and stores",
-     "REST APIs and databases",
-     "SaaS applications"
-    ],
-    "note": "Published work",
-    "state": "live"
-   },
-   {
-    "id": "desktop",
-    "key": "DESKTOP",
-    "title": "Business Software",
-    "en": "Business Software",
-    "desc": "Inventory and warehouse software, accounting and finance software, ERP systems, and Windows apps that run offline-first.",
-    "points": [
-     "Inventory and warehouses",
-     "Accounting, finance and ERP",
-     "Windows applications",
-     "Offline-first with sync"
-    ],
-    "note": "Service available",
-    "state": "service"
-   },
-   {
-    "id": "android",
-    "key": "ANDROID",
-    "title": "Android Apps",
-    "en": "Android Apps",
-    "desc": "Business management and inventory apps, productivity tools, API-connected apps, with clean Android interfaces.",
-    "points": [
-     "Business and inventory apps",
-     "Productivity tools",
-     "API-connected apps",
-     "Android interfaces"
-    ],
-    "note": "Service available",
-    "state": "service"
-   }
-  ]
- },
- "about": {
-  "eyebrow": "About",
-  "title": "Systems on real data",
-  "p": [
-   "I am Abdelrahman Khamis, an independent software engineer working under the name BURNMYWALLET. I build the systems companies run on: inventory and sales, the documentary cycle, and financial reporting. Daftar Cloud, a multi-tenant cloud accounting and ERP platform, is stopped and archived.",
-   "I write the system from the database up: Python and FastAPI with PostgreSQL and SQLAlchemy in Daftar Cloud, MySQL in the earlier systems, and a PHP edition. Invoicing and item movement, PDF and Excel reporting, user permissions and an audit log.",
-   "The work continues inside the documentary cycle: treasury, payroll, receivables and collections, costing and pricing, and KPIs."
-  ],
-  "points": [
-   {
-    "t": "Data first",
-    "d": "I start from the data the company actually works on, then build the interface and the reports."
-   },
-   {
-    "t": "Permissions by design",
-    "d": "User permissions and audit logging are part of the design, not a later addition."
-   },
-   {
-    "t": "Reports from the same data",
-    "d": "Reports come out of the database itself, so there are no separate copies of the same figure."
-   }
-  ]
- },
- "work": {
-  "eyebrow": "Work",
-  "title": "Systems I built",
-  "sub": "Three delivered systems, and a fourth stopped and archived. Pick a platform.",
-  "filters": [
-   {
-    "id": "all",
-    "label": "All"
-   },
-   {
-    "id": "web",
-    "label": "Web Applications"
-   },
-   {
-    "id": "desktop",
-    "label": "Desktop Software"
-   },
-   {
-    "id": "android",
-    "label": "Android Applications"
-   }
-  ],
-  "platformLabels": {
-   "web": "Web",
-   "desktop": "Desktop",
-   "android": "Android"
-  },
-  "readMore": "Read the case",
-  "back": "All projects",
-  "prev": "Previous project",
-  "next": "Next project",
-  "emptyTitle": "No published projects on this platform yet.",
-  "emptyText": "The service is available. Get in touch if you have a project on this platform.",
-  "items": [
-   {
-    "id": "daftar",
-    "platform": "web",
-    "slug": "daftar-cloud",
-    "name": "Daftar Cloud",
-    "sub": "Multi-tenant cloud accounting and ERP platform, stopped and archived",
-    "stack": [
-     "Python",
-     "FastAPI",
-     "SQLAlchemy 2",
-     "PostgreSQL",
-     "React · TypeScript"
-    ],
-    "objective": "A cloud accounting and ERP platform for several companies at once, Arabic first, for small and mid-sized businesses, distributors, retailers and light manufacturing. One posting engine sits under all of it: every invoice, voucher, goods receipt or payroll run becomes exactly one balanced journal entry, and every figure in every report is read back from posted entries and posted stock movements.",
-    "role": "I built the platform end to end: the design, the database, the posting engine, the API, the web client and the tests.",
-    "built": [
-     "One posting engine under every module",
-     "One platform for several companies and branches",
-     "From sales and purchasing through treasury, inventory and payroll",
-     "Every figure in every report read from posted entries and posted movements"
-    ],
-    "facts": [
-     {
-      "v": "1",
-      "k": "posting engine for every module"
-     },
-     {
-      "v": "67",
-      "k": "database tables"
-     },
-     {
-      "v": "23",
-      "k": "API modules"
-     },
-     {
-      "v": "129",
-      "k": "backend tests"
-     }
-    ],
-    "note": "Stopped and archived. Printed documents in the Egyptian company format were still in progress when work stopped. Figures measured on the code on 12 December 2026; the repository has been deleted from GitHub.",
-    "groups": [
-     {
-      "t": "Platform and multi-tenancy",
-      "items": [
-       "One platform serving several companies, with every table in the database scoped to its company",
-       "The company is resolved from the caller on every request, and a foreign company id returns 404 instead of data",
-       "Registering a company creates its branch, chart of accounts, cashbox, bank account, warehouse and trial subscription in one transaction",
-       "Several branches under one company, and every entry carries its branch",
-       "Subscription plans with limits enforced in code, and subscription state read from one source",
-       "Web client in React and TypeScript, Arabic RTL and English LTR, light and dark"
-      ]
-     },
-     {
-      "t": "Chart of accounts and its settings",
-      "items": [
-       "A hierarchical chart: a child account extends its parent and sits one level deeper",
-       "Per account: type and nature, group or postable, currency, tax linkage (VAT input and output), allowed branches, and whether a cost centre is required",
-       "Type and nature freeze after the first movement, and the API names the correct path instead of allowing a silent reclassification",
-       "An opening balance with its own lock, and contra accounts that reduce their section by nature rather than by sign"
-      ]
-     },
-     {
-      "t": "Journal, general ledger and periods",
-      "items": [
-       "Manual and automatic entries: draft, post, reverse",
-       "No entry is stored unless its two sides balance, each line carries one side, and no line is zero or negative",
-       "A posted entry cannot be edited or deleted; corrections are linked reversals, and both stay visible in the ledger",
-       "General ledger with opening balance, movement and closing per account, filtered by branch and date",
-       "Fiscal years and monthly periods in open, closed and locked states, with posting refused into a closed period",
-       "Drill-through from trial balance to account ledger, from a line to its entry, and from the entry to the document that created it"
-      ]
-     },
-     {
-      "t": "Cost centres",
-      "items": [
-       "A dimension on the journal line, inherited from the branch when none is given, and an account that requires one refuses the entry without it",
-       "Allocation rules that post a real entry: the account is debited per target centre and credited for the source one, so the balance is untouched",
-       "A cost-centre statement whose net equals the income statement's net profit, asserted by a test",
-       "An unallocated report listing everything not yet charged to a centre"
-      ]
-     },
-     {
-      "t": "Sales chain",
-      "items": [
-       "Quotation, then sales order, then delivery note that moves stock and costs the goods, then invoice that recognises revenue and output VAT without a second stock movement, then receipt",
-       "Credit limits and payment terms checked at posting",
-       "Sales returns restock the item and reverse the revenue",
-       "Cancellation by reversal, never by deletion",
-       "Tax-inclusive or tax-exclusive pricing, with line discounts and document discounts"
-      ]
-     },
-     {
-      "t": "Purchase chain",
-      "items": [
-       "Purchase request: draft, then submitted, then approved, with no ledger effect",
-       "Purchase order, then goods receipt that brings inventory against the goods-received-not-invoiced account",
-       "Supplier invoice that clears the receipt account and recognises input VAT and the payable",
-       "Landed costs capitalised into inventory, and purchase returns",
-       "Supplier payment allocated against invoices"
-      ]
-     },
-     {
-      "t": "Treasury, banks and cheques",
-      "items": [
-       "Cashboxes and bank accounts, receipts and payments allocated to invoices with partial payments",
-       "Internal transfers between cashboxes and banks, and a treasury summary",
-       "Post-dated cheques that stay off the ledger until they clear",
-       "Revenue and expense vouchers with cost centres"
-      ]
-     },
-     {
-      "t": "Inventory",
-      "items": [
-       "Products, units, categories and warehouses",
-       "An append-only movement ledger, with quantities derived from it rather than stored as a typed number",
-       "Weighted average and FIFO valuation, with FIFO layers derived rather than stored",
-       "Transfers between warehouses, stocktaking and adjustments",
-       "Reorder points compared company-wide per product"
-      ]
-     },
-     {
-      "t": "Payroll",
-      "items": [
-       "Employees and a monthly run with insurance, tax, overtime and bonuses",
-       "Automatic posting to the ledger",
-       "The run is numbered at posting from its own PAY- series, and a draft carries a temporary reference so it leaves no hole in the posted sequence",
-       "The document range covers payroll like every other type, so no document type is left unnumbered"
-      ]
-     },
-     {
-      "t": "Statements and reporting",
-      "items": [
-       "Customer and supplier statements built from the control account itself (1110 for customers, 2101 for suppliers), detailed, summary and printable",
-       "The printed statement in his reference format: an Arabic description of the movement, a two-tier header for the account movement and the balance, and columns for م, entry number, document, description, debit, credit and balance",
-       "The statement reconciles to the control account by construction, and a test asserts it",
-       "Trial balance, income statement, balance sheet, cash flow, aging and general ledger",
-       "Sales and purchases by period, stock valuation, product performance, branch profitability, cost-centre statement",
-       "Every figure compared against the previous period and the same period last year, with absolute variance, percentage and direction",
-       "Dashboard KPIs read from the same entries, with a test asserting the KPI equals its report"
-      ]
-     },
-     {
-      "t": "Printed documents",
-      "items": [
-       "One letterhead drawn by one component for every document and report: company name, legal name, tax number, address, two phones, commercial register and logo, all of it the company's own data",
-       "A letterhead settings screen with a live preview, and changing it writes no journal entry, asserted against the trial balance",
-       "An entry stamp on the document: مدخل, the entry moment, and the name of the employee who entered it, kept distinct from the sales rep",
-       "The customer statement prints through that same letterhead instead of a header of its own"
-      ]
-     },
-     {
-      "t": "Numbering and documents",
-      "items": [
-       "A sequence per document type, or per family of types sharing one series",
-       "Prefix, padding, yearly reset and starting number, optionally per branch",
-       "Numbers taken at posting, with drafts carrying a temporary reference so an unposted draft leaves no hole in the posted sequence",
-       "A document-range endpoint returning rows in number order with a gap check that reports missing, draft and voided numbers",
-       "Not completed: stock adjustment, the last path without a number, becomes a numbered document with its own series"
-      ]
-     },
-     {
-      "t": "Users, permissions and approvals",
-      "items": [
-       "Argon2 hashing and JWT access tokens with rotating refresh tokens and reuse detection",
-       "Ten default roles with per-module permissions, and branch-level restriction",
-       "Login attempt tracking and account lockout",
-       "Approval rules per document type with a minimum amount, and a posting guard that cannot be bypassed from any path"
-      ]
-     },
-     {
-      "t": "Audit trail and reliability",
-      "items": [
-       "An audit log on creation, posting, reversal, period locking and role changes, with user, IP and payload",
-       "Idempotency keys on financial writes: a retried request returns the original document instead of a duplicate",
-       "Money as Decimal end to end and NUMERIC(20,6) in the database, with no floating point",
-       "Attachments with a SHA-256 hash, a size limit, a MIME whitelist and a per-company directory",
-       "Excel and PDF export for trial balance, income statement, balance sheet, aging and stock valuation, from the same data as the API, with Arabic RTL in Excel sheets"
-      ]
-     }
-    ],
-    "nextGroups": [
-     {
-      "t": "Stopped and archived",
-      "items": [
-       "The invoice and return layout in his format: the columns and boxes, the previous balance, the current balance and the net, and the amount in words in pounds and piastres",
-       "The voucher-sheet format, and rolling the letterhead and the entry stamp onto the remaining documents and reports",
-       "The document-range screen: preview, click-through and two print modes. The API is ready; the screen is not built yet",
-       "The rest of the reporting set: VAT, cashbox and bank, stock movement, returns, expenses, payroll, equity statement, ratios"
-      ]
-     },
-     {
-      "t": "Planned, not started",
-      "items": [
-       "Coding screens for every master-data entity with standardised action buttons",
-       "Batch, serial and expiry tracking",
-       "Automatic year-end closing, and multi-currency posting",
-       "Super-admin console, and row-level security",
-       "On-premise licensing and updates, and a mobile sales app"
-      ]
-     }
-    ],
-    "status": {
-     "state": "archived",
-     "label": "Stopped and archived"
-    }
-   },
-   {
-    "id": "logistox",
-    "platform": "web",
-    "slug": "logistox",
-    "name": "Logistox",
-    "sub": "Inventory and sales system",
-    "stack": [
-     "Python",
-     "FastAPI",
-     "MySQL",
-     "Mako"
-    ],
-    "objective": "One system that runs the warehouse and the sales, and produces reports from the same data.",
-    "role": "I wrote the whole system: database, API, interface and reports.",
-    "built": [
-     "Item movement, invoices and balances",
-     "25 PDF and Excel reports",
-     "User permissions, audit log and backups",
-     "HTML, CSS and JavaScript front end on Mako templates"
-    ],
-    "facts": [
-     {
-      "v": "194",
-      "k": "API endpoints"
-     },
-     {
-      "v": "31",
-      "k": "database tables"
-     },
-     {
-      "v": "25",
-      "k": "PDF and Excel reports"
-     }
-    ],
-    "note": "Private repo for now.",
-    "status": {
-     "state": "delivered",
-     "label": "Delivered"
-    }
-   },
-   {
-    "id": "stock",
-    "platform": "web",
-    "slug": "stock-movement",
-    "name": "Stock-Movement",
-    "sub": "Warehouse and inventory management system",
-    "stack": [
-     "PHP",
-     "MySQL",
-     "JavaScript",
-     "HTML · CSS"
-    ],
-    "objective": "A multi-warehouse inventory system: item movement, receipts and issues, transfers between warehouses, and stocktaking.",
-    "role": "I wrote the whole system: the database, the backend with its controllers and services, and the Arabic interface.",
-    "built": [
-     "Multiple warehouses and transfers between them",
-     "Receipts, issues and returns",
-     "Stocktaking and stock adjustments",
-     "Roles, permissions, audit log and login history",
-     "Notifications, backups and settings"
-    ],
-    "facts": [
-     {
-      "v": "28",
-      "k": "database tables"
-     },
-     {
-      "v": "52",
-      "k": "PHP files"
-     },
-     {
-      "v": "34.5",
-      "k": "k lines of PHP"
-     },
-     {
-      "v": "23",
-      "k": "controllers"
-     }
-    ],
-    "note": "Private repo for now.",
-    "status": {
-     "state": "delivered",
-     "label": "Delivered"
-    }
-   },
-   {
-    "id": "dar",
-    "platform": "web",
-    "slug": "dar-analytics",
-    "name": "Dar Analytics",
-    "sub": "Lab management system",
-    "stack": [
-     "PHP",
-     "MySQL",
-     "PDO",
-     "TFPDF"
-    ],
-    "objective": "A system that runs a lab from booking to result: patients, appointments, tests and results, with an admin dashboard, a technician dashboard and PDF reports.",
-    "role": "The whole system from scratch: database, admin pages, API and PDF reports.",
-    "built": [
-     "34 admin pages: patients, appointments, tests, results, technicians, reports, settings",
-     "8 notification API endpoints: unread counter, mark as read, delete",
-     "Roles (admin, technician, patient) and login-attempt logging",
-     "Arabic PDF reports with TFPDF, plus result downloads with every download logged"
-    ],
-    "facts": [
-     {
-      "v": "34",
-      "k": "admin pages"
-     },
-     {
-      "v": "8",
-      "k": "API endpoints"
-     },
-     {
-      "v": "9",
-      "k": "database tables"
-     },
-     {
-      "v": "11.9",
-      "k": "k lines of PHP"
-     }
-    ],
-    "note": "The repository is private for now, so there is no link.",
-    "status": {
-     "state": "delivered",
-     "label": "Delivered"
-    }
-   }
-  ]
- },
- "metrics": {
-  "eyebrow": "Numbers",
-  "title": "Numbers from the code",
-  "sub": "Every figure here is measured on the code itself.",
-  "items": [
-   {
-    "v": 194,
-    "k": "API endpoints in Logistox"
-   },
-   {
-    "v": 34,
-    "k": "admin pages in Dar Analytics"
-   },
-   {
-    "v": 25,
-    "k": "PDF and Excel reports"
-   },
-   {
-    "v": 3,
-    "k": "delivered systems"
-   }
-  ],
-  "caption": "Three delivered systems, and a fourth stopped and archived."
- },
- "skills": {
-  "eyebrow": "Skills",
-  "title": "Stack and tools",
-  "groups": [
-   {
-    "t": "Engineering",
-    "items": [
-     "Python · FastAPI",
-     "SQLAlchemy 2 · PostgreSQL",
-     "PHP",
-     "JavaScript · TypeScript",
-     "React",
-     "HTML · CSS",
-     "SQL · MySQL"
-    ]
-   },
-   {
-    "t": "Systems and data",
-    "items": [
-     "REST APIs",
-     "Multi-tenancy and tenant isolation",
-     "User permissions",
-     "Audit logging and backups",
-     "PDF and Excel reporting"
-    ]
-   },
-   {
-    "t": "Financial systems and reporting",
-    "items": [
-     "Double-entry and accounting periods",
-     "Treasury and payroll",
-     "Receivables and collections",
-     "Costing and pricing",
-     "KPIs and management reporting"
-    ]
-   }
-  ]
- },
- "path": {
-  "eyebrow": "Path",
-  "title": "The systems I built",
-  "sub": "In the order I built them.",
-  "items": [
-   {
-    "when": "2026",
-    "t": "Daftar Cloud · cloud accounting and ERP platform",
-    "d": "Python · FastAPI · PostgreSQL · React",
-    "tag": "Stopped and archived"
-   },
-   {
-    "when": "2026",
-    "t": "Logistox · inventory and sales system",
-    "d": "Python · FastAPI · MySQL",
-    "tag": "Current build"
-   },
-   {
-    "when": "2026",
-    "t": "Stock-Movement · warehouse and inventory system",
-    "d": "PHP · MySQL",
-    "tag": "Standalone"
-   },
-   {
-    "when": "2026",
-    "t": "Dar Analytics · lab management system",
-    "d": "PHP · MySQL",
-    "tag": "New"
-   }
-  ]
- },
- "contact": {
-  "eyebrow": "Contact",
-  "title": "Start a project",
-  "sub": "Send it from here, or reach me on WhatsApp or email.",
-  "name": "Your name",
-  "email": "Your email",
-  "message": "Message",
-  "send": "Open email with this message",
-  "note": "The message opens ready in your email app.",
-  "cards": [
-   {
-    "label": "WhatsApp",
-    "value": "+20 128 618 7173",
-    "href": "https://wa.me/201286187173"
-   },
-   {
-    "label": "Email",
-    "value": "ujarangel@gmail.com",
-    "href": "mailto:ujarangel@gmail.com"
-   },
-   {
-    "label": "GitHub",
-    "value": "github.com/burnmywallet",
-    "href": "https://github.com/burnmywallet"
-   }
-  ]
- },
- "footer": {
-  "built": "HTML · CSS · JavaScript · GitHub Pages"
- },
- "ui": {
-  "skip": "Skip to content",
-  "navLabel": "Site sections",
-  "langName": "English",
-  "langSwitch": "عربي",
-  "langSwitchLabel": "Read this page in Arabic",
-  "copyright": "© 2026 Abdelrahman Khamis — BURNMYWALLET. All rights reserved.",
-  "menu": "Sections",
-  "onThisPage": "On this page",
-  "factsLabel": "Numbers from the code",
-  "systemsTitle": "Systems",
-  "systemsSub": "Four systems I built myself: three delivered, and one platform stopped and archived.",
-  "systemsAll": "All projects",
-  "contactTitle": "Contact",
-  "contactSub": "WhatsApp or email, and I answer the same day.",
-  "statusArchived": "Stopped and archived",
-  "statusDelivered": "Delivered",
-  "backToWork": "All projects",
-  "prev": "Previous",
-  "next": "Next",
-  "emailSubject": "New project",
-  "formName": "Your name",
-  "formEmail": "Your email",
-  "formMessage": "Project details",
-  "formSend": "Open email with this message",
-  "formNote": "The message opens ready in your email app. Nothing is sent from the site.",
-  "builtWith": "HTML · CSS · JavaScript · GitHub Pages",
-  "updatedLabel": "Last updated",
-  "updatedValue": "December 2026",
-  "pageNotFound": "Page not found",
-  "home": "Home"
- }
 }

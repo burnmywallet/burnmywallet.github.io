@@ -4,8 +4,8 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <script>(function(){var d=document.documentElement;d.classList.add('js');try{var s=localStorage.getItem('burnmywallet-theme');if(!s){s=window.matchMedia('(prefers-color-scheme: light)').matches?'light':'midnight';}d.setAttribute('data-theme',s);}catch(e){}})();</script>
-<title>Stock-Movement · نظام إدارة مخازن ومستودعات · BURNMYWALLET</title>
-<meta name="description" content="نظام مخازن متعدد المستودعات: حركة الأصناف، الاستلام والصرف، التحويلات بين المخازن، والجرد." />
+<title>Stock-Movement · نظام مخازن ومستودعات بـPHP وMySQL · BURNMYWALLET</title>
+<meta name="description" content="نظام مخازن عملي لشركة واحدة أو شبكة محلية: أصناف ومخازن وأرصدة، وأذون استلام وصرف وتحويل ومرتجعات، وجرد وتسويات، وصلاحيات لكل دور، وتقارير للطباعة والتصدير." />
 <meta name="author" content="Abdelrahman Khamis (BURNMYWALLET)" />
 <link rel="canonical" href="https://burnmywallet.github.io/work/stock-movement/" />
 <link rel="alternate" hreflang="ar" href="https://burnmywallet.github.io/work/stock-movement/" />
@@ -14,8 +14,8 @@
 <meta name="theme-color" content="#08090c" />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="BURNMYWALLET" />
-<meta property="og:title" content="Stock-Movement · نظام إدارة مخازن ومستودعات · BURNMYWALLET" />
-<meta property="og:description" content="نظام مخازن متعدد المستودعات: حركة الأصناف، الاستلام والصرف، التحويلات بين المخازن، والجرد." />
+<meta property="og:title" content="Stock-Movement · نظام مخازن ومستودعات بـPHP وMySQL · BURNMYWALLET" />
+<meta property="og:description" content="نظام مخازن عملي لشركة واحدة أو شبكة محلية: أصناف ومخازن وأرصدة، وأذون استلام وصرف وتحويل ومرتجعات، وجرد وتسويات، وصلاحيات لكل دور، وتقارير للطباعة والتصدير." />
 <meta property="og:url" content="https://burnmywallet.github.io/work/stock-movement/" />
 <meta property="og:locale" content="ar_EG" />
 <meta property="og:image" content="https://burnmywallet.github.io/assets/share.jpg" />
@@ -23,14 +23,15 @@
 <meta property="og:image:height" content="630" />
 <meta property="og:image:alt" content="Abdelrahman Khamis — BURNMYWALLET" />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="Stock-Movement · نظام إدارة مخازن ومستودعات · BURNMYWALLET" />
-<meta name="twitter:description" content="نظام مخازن متعدد المستودعات: حركة الأصناف، الاستلام والصرف، التحويلات بين المخازن، والجرد." />
+<meta name="twitter:title" content="Stock-Movement · نظام مخازن ومستودعات بـPHP وMySQL · BURNMYWALLET" />
+<meta name="twitter:description" content="نظام مخازن عملي لشركة واحدة أو شبكة محلية: أصناف ومخازن وأرصدة، وأذون استلام وصرف وتحويل ومرتجعات، وجرد وتسويات، وصلاحيات لكل دور، وتقارير للطباعة والتصدير." />
 <meta name="twitter:image" content="https://burnmywallet.github.io/assets/share.jpg" />
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
 <link rel="preload" href="/assets/fonts/ibm-plex-sans-arabic-400-arabic.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="preload" href="/assets/fonts/ibm-plex-sans-arabic-700-arabic.woff2" as="font" type="font/woff2" crossorigin />
+
 <link rel="stylesheet" href="/assets/fonts/fonts.css" />
-<link rel="stylesheet" href="/assets/style.css" />
+<link rel="stylesheet" href="/assets/style.min.css" />
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"الرئيسية","item":"https://burnmywallet.github.io/"},{"@type":"ListItem","position":2,"name":"المشاريع","item":"https://burnmywallet.github.io/work/"},{"@type":"ListItem","position":3,"name":"Stock-Movement","item":"https://burnmywallet.github.io/work/stock-movement/"}]}
 </script>
@@ -43,7 +44,7 @@
           <span class="brand-mark" aria-hidden="true"></span>
           <span class="brand-name">BURNMYWALLET</span>
         </a>
-        <nav class="nav" aria-label="أقسام الموقع">
+        <nav class="nav" id="site-nav" aria-label="أقسام الموقع">
           <a class="nav-link" href="/">الرئيسية</a>
           <a class="nav-link" href="/work/">المشاريع</a>
           <a class="nav-link" href="/stack/">التقنيات</a>
@@ -53,6 +54,7 @@
         <div class="head-tools">
           <a class="lang" href="/en/work/stock-movement/" hreflang="en" lang="en" title="اقرأ الصفحة بالإنجليزية">English</a>
           <div class="themes" role="group" aria-label="الثيم"><button class="theme-dot" type="button" data-theme-set="midnight" aria-pressed="false" aria-label="داكن أزرق" title="داكن أزرق"></button><button class="theme-dot" type="button" data-theme-set="obsidian" aria-pressed="false" aria-label="أسود زمردي" title="أسود زمردي"></button><button class="theme-dot" type="button" data-theme-set="light" aria-pressed="false" aria-label="فاتح" title="فاتح"></button><button class="theme-dot" type="button" data-theme-set="warm" aria-pressed="false" aria-label="دافئ" title="دافئ"></button></div>
+          <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="الأقسام"><span></span><span></span></button>
         </div>
       </div>
     </header>
@@ -64,37 +66,94 @@
           <a href="/work/">المشاريع</a><span class="sep">/</span>
           <span aria-current="page">Stock-Movement</span>
         </nav>
-        <p class="status status--delivered">مُسلَّم</p>
+        <p class="proj-kicker"><span class="proj-count" dir="ltr">04 / 05</span><span class="status status--delivered">مُسلَّم</span></p>
         <h1 class="display display--sm">Stock-Movement</h1>
-        <p class="lede">نظام إدارة مخازن ومستودعات</p>
+        <p class="lede">نظام مخازن ومستودعات بـPHP وMySQL</p>
         <ul class="chips"><li class="chip">PHP</li><li class="chip">MySQL</li><li class="chip">JavaScript</li><li class="chip">HTML · CSS</li></ul>
         <dl class="facts"><div class="fact"><dd>28</dd><dt>جدول قاعدة بيانات</dt></div><div class="fact"><dd>52</dd><dt>ملف PHP</dt></div><div class="fact"><dd>34.5</dd><dt>ألف سطر PHP</dt></div><div class="fact"><dd>23</dd><dt>كونترولر</dt></div></dl>
+        <figure class="arch">
+          <div class="arch-col"><span class="arch-label">الواجهة</span><ul class="chips"><li class="chip">واجهة ويب</li></ul></div>
+          <div class="arch-col"><span class="arch-label">الخدمة</span><ul class="chips"><li class="chip">PHP</li></ul></div>
+          <div class="arch-col"><span class="arch-label">البيانات</span><ul class="chips"><li class="chip">MySQL</li></ul></div>
+        </figure>
       </header>
 
       <div class="wrap proj-body">
         <nav class="toc" aria-label="في هذه الصفحة">
           <p class="toc-title">في هذه الصفحة</p>
-          <a href="#objective">الهدف</a><a href="#role">إسهامي</a><a href="#features">المميزات</a>
+          <a href="#objective">الفكرة</a><a href="#role">إسهامي</a><a href="#architecture">المعمارية</a><a href="#features">أبرز ما بُني</a><a href="#capabilities">الميزات بالتفصيل</a><a href="#challenges">التحديات</a>
         </nav>
         <div class="proj-main">
           <section class="proj-sec reveal" id="objective">
             <div class="proj-sec-head">
-              <p class="eyebrow"><span class="idx">01</span>الهدف</p>
+              <h2 class="eyebrow"><span class="idx">01</span>الفكرة</h2>
             </div>
-            <p class="body-text">نظام مخازن متعدد المستودعات: حركة الأصناف، الاستلام والصرف، التحويلات بين المخازن، والجرد.</p>
-            <p class="callout">الريبو خاص حاليًا.</p>
+            <p class="body-text">نظام مخازن عملي لشركة واحدة أو شبكة محلية: أصناف ومخازن وأرصدة، وأذون استلام وصرف وتحويل ومرتجعات، وجرد وتسويات، وصلاحيات لكل دور، وتقارير للطباعة والتصدير.</p>
+            
           </section>
           <section class="proj-sec reveal" id="role">
             <div class="proj-sec-head">
-              <p class="eyebrow"><span class="idx">02</span>إسهامي</p>
+              <h2 class="eyebrow"><span class="idx">02</span>إسهامي</h2>
             </div>
-            <blockquote class="role-quote">كتبت النظام بالكامل: قاعدة البيانات، والباك-إند بالكونترولرز والخدمات، والواجهة العربية.</blockquote>
+            <blockquote class="role-quote">بنيت النظام وأعدت تنظيفه: الكود والإعدادات والصلاحيات والتقارير ودليل التشغيل.</blockquote>
+          </section>
+          <section class="proj-sec reveal" id="architecture">
+            <div class="proj-sec-head">
+              <h2 class="eyebrow"><span class="idx">03</span>المعمارية</h2>
+            </div>
+            <p class="body-text">PHP 8 وMySQL بمعمارية MVC مبسطة: 23 كونترولر فوق خدمات ونواة مشتركة، والإعدادات كلها من ملف .env لا من الكود. النظام مصمم لشبكة محلية ويعمل على لينكس أو ويندوز.</p>
+            <div class="arch-layers"><article class="arch-layer">
+                <h3>الواجهة</h3>
+                <ul><li>صفحات ويب عربية RTL</li><li>متجاوبة للموبايل</li><li>تنقّل وصلاحيات حسب الدور</li></ul>
+              </article><article class="arch-layer">
+                <h3>الخدمة</h3>
+                <ul><li>PHP 8 و23 كونترولر</li><li>طبقة خدمات ونواة مشتركة</li><li>صلاحيات وأنواع أدوار</li></ul>
+              </article><article class="arch-layer">
+                <h3>البيانات والتشغيل</h3>
+                <ul><li>MySQL و28 جدولًا</li><li>إعدادات من .env</li><li>نسخ احتياطي بـmysqldump</li></ul>
+              </article></div>
           </section>
           <section class="proj-sec reveal" id="features">
             <div class="proj-sec-head">
-              <p class="eyebrow"><span class="idx">03</span>المميزات</p>
+              <h2 class="eyebrow"><span class="idx">04</span>أبرز ما بُني</h2>
             </div>
             <ul class="built-list"><li>مستودعات متعددة وتحويلات بينها</li><li>استلام وصرف ومرتجعات</li><li>جرد المخزون وتسوياته</li><li>أدوار وصلاحيات وسجل تدقيق وسجل دخول</li><li>إشعارات ونسخ احتياطي وإعدادات</li></ul>
+          </section>
+          <section class="proj-sec reveal" id="capabilities">
+            <div class="proj-sec-head">
+              <h2 class="eyebrow"><span class="idx">05</span>الميزات بالتفصيل</h2>
+            </div>
+            <div class="group-grid"><article class="group">
+                <h3><span class="num">01</span>الأصناف والمخازن</h3>
+                <ul><li>أصناف وتصنيفات ووحدات</li><li>مخازن متعددة وأرصدة لكل مخزن</li><li>طرق عرض أرصدة متعددة</li></ul>
+              </article><article class="group">
+                <h3><span class="num">02</span>الحركات</h3>
+                <ul><li>إذن استلام من الموردين</li><li>إذن صرف لجهات</li><li>تحويل بين المخازن</li><li>مرتجعات</li><li>جرد وتسويات مخزنية</li></ul>
+              </article><article class="group">
+                <h3><span class="num">03</span>الصلاحيات</h3>
+                <ul><li>أنواع صلاحيات وأدوار</li><li>تحقق على مستوى العملية</li><li>حساب أول مدير بتغيير كلمة مرور إجباري</li></ul>
+              </article><article class="group">
+                <h3><span class="num">04</span>التقارير</h3>
+                <ul><li>تقارير أساسية للمخزون والحركات</li><li>تصدير للطباعة والملفات</li><li>سجل تدقيق</li></ul>
+              </article><article class="group">
+                <h3><span class="num">05</span>الأمان والنشر</h3>
+                <ul><li>بيانات الاتصال من .env فقط، بلا مفاتيح في الكود</li><li>دليل تشغيل عربي على السيرفر</li><li>إعداد لشبكة محلية بقواعد أمان</li></ul>
+              </article></div>
+          </section>
+          <section class="proj-sec reveal" id="challenges">
+            <div class="proj-sec-head">
+              <h2 class="eyebrow"><span class="idx">06</span>التحديات</h2>
+            </div>
+            <div class="challenge-list"><article class="challenge">
+                <h3>أسرار داخل الكود</h3>
+                <p>كانت بيانات الاتصال بقاعدة البيانات مكتوبة في الكود. اتسحبت كلها إلى .env، والكود دلوقتي يقرأ منها فقط.</p>
+              </article><article class="challenge">
+                <h3>النسخ الاحتياطي</h3>
+                <p>أمر mysqldump كان بيفشل في بعض البيئات؛ اتصلح مع تحقق من سلامة الملف.</p>
+              </article><article class="challenge">
+                <h3>التشغيل بلا مفاجآت</h3>
+                <p>دليل عربي خطوة بخطوة للسيرفر: المتطلبات، الإعداد، الاستيراد، أباتشي، أول دخول، النسخ الاحتياطي، والتحديث.</p>
+              </article></div>
           </section>
         </div>
       </div>
