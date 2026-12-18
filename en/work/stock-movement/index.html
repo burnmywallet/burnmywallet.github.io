@@ -4,8 +4,8 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <script>(function(){var d=document.documentElement;d.classList.add('js');try{var s=localStorage.getItem('burnmywallet-theme');if(!s){s=window.matchMedia('(prefers-color-scheme: light)').matches?'light':'midnight';}d.setAttribute('data-theme',s);}catch(e){}})();</script>
-<title>Stock-Movement · Warehouse and inventory management system · BURNMYWALLET</title>
-<meta name="description" content="A multi-warehouse inventory system: item movement, receipts and issues, transfers between warehouses, and stocktaking." />
+<title>Stock-Movement · Warehouse and inventory software in PHP and MySQL · BURNMYWALLET</title>
+<meta name="description" content="Practical warehouse software for a single company or a local network: items, warehouses and balances, receipts, issues, transfers and returns, stock counts a…" />
 <meta name="author" content="Abdelrahman Khamis (BURNMYWALLET)" />
 <link rel="canonical" href="https://burnmywallet.github.io/en/work/stock-movement/" />
 <link rel="alternate" hreflang="ar" href="https://burnmywallet.github.io/work/stock-movement/" />
@@ -14,8 +14,8 @@
 <meta name="theme-color" content="#08090c" />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="BURNMYWALLET" />
-<meta property="og:title" content="Stock-Movement · Warehouse and inventory management system · BURNMYWALLET" />
-<meta property="og:description" content="A multi-warehouse inventory system: item movement, receipts and issues, transfers between warehouses, and stocktaking." />
+<meta property="og:title" content="Stock-Movement · Warehouse and inventory software in PHP and MySQL · BURNMYWALLET" />
+<meta property="og:description" content="Practical warehouse software for a single company or a local network: items, warehouses and balances, receipts, issues, transfers and returns, stock counts a…" />
 <meta property="og:url" content="https://burnmywallet.github.io/en/work/stock-movement/" />
 <meta property="og:locale" content="en_US" />
 <meta property="og:image" content="https://burnmywallet.github.io/assets/share.jpg" />
@@ -23,8 +23,8 @@
 <meta property="og:image:height" content="630" />
 <meta property="og:image:alt" content="Abdelrahman Khamis — BURNMYWALLET" />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="Stock-Movement · Warehouse and inventory management system · BURNMYWALLET" />
-<meta name="twitter:description" content="A multi-warehouse inventory system: item movement, receipts and issues, transfers between warehouses, and stocktaking." />
+<meta name="twitter:title" content="Stock-Movement · Warehouse and inventory software in PHP and MySQL · BURNMYWALLET" />
+<meta name="twitter:description" content="Practical warehouse software for a single company or a local network: items, warehouses and balances, receipts, issues, transfers and returns, stock counts a…" />
 <meta name="twitter:image" content="https://burnmywallet.github.io/assets/share.jpg" />
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
 <link rel="preload" href="/assets/fonts/ibm-plex-sans-arabic-400-arabic.woff2" as="font" type="font/woff2" crossorigin />
@@ -68,7 +68,7 @@
         </nav>
         <p class="proj-kicker"><span class="proj-count" dir="ltr">04 / 05</span><span class="status status--delivered">Delivered</span></p>
         <h1 class="display display--sm">Stock-Movement</h1>
-        <p class="lede">Warehouse and inventory management system</p>
+        <p class="lede">Warehouse and inventory software in PHP and MySQL</p>
         <ul class="chips"><li class="chip">PHP</li><li class="chip">MySQL</li><li class="chip">JavaScript</li><li class="chip">HTML · CSS</li></ul>
         <dl class="facts"><div class="fact"><dd>28</dd><dt>database tables</dt></div><div class="fact"><dd>52</dd><dt>PHP files</dt></div><div class="fact"><dd>34.5</dd><dt>k lines of PHP</dt></div><div class="fact"><dd>23</dd><dt>controllers</dt></div></dl>
         <figure class="arch">
@@ -81,27 +81,79 @@
       <div class="wrap proj-body">
         <nav class="toc" aria-label="On this page">
           <p class="toc-title">On this page</p>
-          <a href="#objective">Objective</a><a href="#role">My contribution</a><a href="#features">Features</a>
+          <a href="#objective">The idea</a><a href="#role">My part</a><a href="#architecture">Architecture</a><a href="#features">Highlights</a><a href="#capabilities">Features in detail</a><a href="#challenges">Challenges</a>
         </nav>
         <div class="proj-main">
           <section class="proj-sec reveal" id="objective">
             <div class="proj-sec-head">
-              <h2 class="eyebrow"><span class="idx">01</span>Objective</h2>
+              <h2 class="eyebrow"><span class="idx">01</span>The idea</h2>
             </div>
-            <p class="body-text">A multi-warehouse inventory system: item movement, receipts and issues, transfers between warehouses, and stocktaking.</p>
-            <p class="callout">Private repo for now.</p>
+            <p class="body-text">Practical warehouse software for a single company or a local network: items, warehouses and balances, receipts, issues, transfers and returns, stock counts and adjustments, permissions per role, and reports for printing and export.</p>
+            
           </section>
           <section class="proj-sec reveal" id="role">
             <div class="proj-sec-head">
-              <h2 class="eyebrow"><span class="idx">02</span>My contribution</h2>
+              <h2 class="eyebrow"><span class="idx">02</span>My part</h2>
             </div>
-            <blockquote class="role-quote">I wrote the whole system: the database, the backend with its controllers and services, and the Arabic interface.</blockquote>
+            <blockquote class="role-quote">I built the system and cleaned it up: the code, the configuration, permissions, reports and the deployment guide.</blockquote>
+          </section>
+          <section class="proj-sec reveal" id="architecture">
+            <div class="proj-sec-head">
+              <h2 class="eyebrow"><span class="idx">03</span>Architecture</h2>
+            </div>
+            <p class="body-text">PHP 8 and MySQL in a simple MVC shape: 23 controllers over shared services and a core, with all configuration read from a .env file rather than the code. It is built for a local network and runs on Linux or Windows.</p>
+            <div class="arch-layers"><article class="arch-layer">
+                <h3>Interface</h3>
+                <ul><li>Arabic RTL web pages</li><li>Responsive on phones</li><li>Navigation and permissions by role</li></ul>
+              </article><article class="arch-layer">
+                <h3>Service</h3>
+                <ul><li>PHP 8 and 23 controllers</li><li>A service layer and a shared core</li><li>Permissions and role types</li></ul>
+              </article><article class="arch-layer">
+                <h3>Data and operations</h3>
+                <ul><li>MySQL and 28 tables</li><li>Configuration from .env</li><li>Backups with mysqldump</li></ul>
+              </article></div>
           </section>
           <section class="proj-sec reveal" id="features">
             <div class="proj-sec-head">
-              <h2 class="eyebrow"><span class="idx">03</span>Features</h2>
+              <h2 class="eyebrow"><span class="idx">04</span>Highlights</h2>
             </div>
             <ul class="built-list"><li>Multiple warehouses and transfers between them</li><li>Receipts, issues and returns</li><li>Stocktaking and stock adjustments</li><li>Roles, permissions, audit log and login history</li><li>Notifications, backups and settings</li></ul>
+          </section>
+          <section class="proj-sec reveal" id="capabilities">
+            <div class="proj-sec-head">
+              <h2 class="eyebrow"><span class="idx">05</span>Features in detail</h2>
+            </div>
+            <div class="group-grid"><article class="group">
+                <h3><span class="num">01</span>Items and warehouses</h3>
+                <ul><li>Items, categories and units</li><li>Multiple warehouses with a balance per warehouse</li><li>Several balance views</li></ul>
+              </article><article class="group">
+                <h3><span class="num">02</span>Movements</h3>
+                <ul><li>Goods receipt from suppliers</li><li>Goods issue to recipients</li><li>Transfers between warehouses</li><li>Returns</li><li>Stock counts and adjustments</li></ul>
+              </article><article class="group">
+                <h3><span class="num">03</span>Permissions</h3>
+                <ul><li>Permission types and roles</li><li>Checks at the operation level</li><li>A first admin account with a forced password change</li></ul>
+              </article><article class="group">
+                <h3><span class="num">04</span>Reports</h3>
+                <ul><li>Core inventory and movement reports</li><li>Print and file export</li><li>An audit trail</li></ul>
+              </article><article class="group">
+                <h3><span class="num">05</span>Security and deployment</h3>
+                <ul><li>Connection details from .env only, no keys in code</li><li>An Arabic server deployment guide</li><li>LAN setup with security rules</li></ul>
+              </article></div>
+          </section>
+          <section class="proj-sec reveal" id="challenges">
+            <div class="proj-sec-head">
+              <h2 class="eyebrow"><span class="idx">06</span>Challenges</h2>
+            </div>
+            <div class="challenge-list"><article class="challenge">
+                <h3>Secrets in the code</h3>
+                <p>Database credentials were written into the code. They were moved entirely to .env, and the code now reads them from there only.</p>
+              </article><article class="challenge">
+                <h3>Backups</h3>
+                <p>The mysqldump command failed in some environments; it was fixed and now verifies the resulting file.</p>
+              </article><article class="challenge">
+                <h3>Deployment without surprises</h3>
+                <p>A step-by-step Arabic guide for the server: requirements, configuration, import, Apache, first sign-in, backup and update.</p>
+              </article></div>
           </section>
         </div>
       </div>

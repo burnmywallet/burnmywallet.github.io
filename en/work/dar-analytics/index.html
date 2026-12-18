@@ -4,8 +4,8 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <script>(function(){var d=document.documentElement;d.classList.add('js');try{var s=localStorage.getItem('burnmywallet-theme');if(!s){s=window.matchMedia('(prefers-color-scheme: light)').matches?'light':'midnight';}d.setAttribute('data-theme',s);}catch(e){}})();</script>
-<title>Dar Analytics · Lab management system · BURNMYWALLET</title>
-<meta name="description" content="A system that runs a lab from booking to result: patients, appointments, tests and results, with an admin dashboard, a technician dashboard and PDF reports." />
+<title>Dar Analytics · A laboratory management system: patients, appointments, results and invoices · BURNMYWALLET</title>
+<meta name="description" content="A complete operating system for a medical laboratory: patient booking, orders and samples, result entry and approval, invoices and collection, shifts and cas…" />
 <meta name="author" content="Abdelrahman Khamis (BURNMYWALLET)" />
 <link rel="canonical" href="https://burnmywallet.github.io/en/work/dar-analytics/" />
 <link rel="alternate" hreflang="ar" href="https://burnmywallet.github.io/work/dar-analytics/" />
@@ -14,8 +14,8 @@
 <meta name="theme-color" content="#08090c" />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="BURNMYWALLET" />
-<meta property="og:title" content="Dar Analytics · Lab management system · BURNMYWALLET" />
-<meta property="og:description" content="A system that runs a lab from booking to result: patients, appointments, tests and results, with an admin dashboard, a technician dashboard and PDF reports." />
+<meta property="og:title" content="Dar Analytics · A laboratory management system: patients, appointments, results and invoices · BURNMYWALLET" />
+<meta property="og:description" content="A complete operating system for a medical laboratory: patient booking, orders and samples, result entry and approval, invoices and collection, shifts and cas…" />
 <meta property="og:url" content="https://burnmywallet.github.io/en/work/dar-analytics/" />
 <meta property="og:locale" content="en_US" />
 <meta property="og:image" content="https://burnmywallet.github.io/assets/share.jpg" />
@@ -23,8 +23,8 @@
 <meta property="og:image:height" content="630" />
 <meta property="og:image:alt" content="Abdelrahman Khamis — BURNMYWALLET" />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="Dar Analytics · Lab management system · BURNMYWALLET" />
-<meta name="twitter:description" content="A system that runs a lab from booking to result: patients, appointments, tests and results, with an admin dashboard, a technician dashboard and PDF reports." />
+<meta name="twitter:title" content="Dar Analytics · A laboratory management system: patients, appointments, results and invoices · BURNMYWALLET" />
+<meta name="twitter:description" content="A complete operating system for a medical laboratory: patient booking, orders and samples, result entry and approval, invoices and collection, shifts and cas…" />
 <meta name="twitter:image" content="https://burnmywallet.github.io/assets/share.jpg" />
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
 <link rel="preload" href="/assets/fonts/ibm-plex-sans-arabic-400-arabic.woff2" as="font" type="font/woff2" crossorigin />
@@ -68,7 +68,7 @@
         </nav>
         <p class="proj-kicker"><span class="proj-count" dir="ltr">05 / 05</span><span class="status status--delivered">Delivered</span></p>
         <h1 class="display display--sm">Dar Analytics</h1>
-        <p class="lede">Lab management system</p>
+        <p class="lede">A laboratory management system: patients, appointments, results and invoices</p>
         <ul class="chips"><li class="chip">PHP</li><li class="chip">MySQL</li><li class="chip">PDO</li><li class="chip">TFPDF</li></ul>
         <dl class="facts"><div class="fact"><dd>83</dd><dt>admin pages</dt></div><div class="fact"><dd>19</dd><dt>API endpoints</dt></div><div class="fact"><dd>54</dd><dt>database tables</dt></div><div class="fact"><dd>40.4</dd><dt>k lines of PHP</dt></div></dl>
         <figure class="arch">
@@ -81,27 +81,94 @@
       <div class="wrap proj-body">
         <nav class="toc" aria-label="On this page">
           <p class="toc-title">On this page</p>
-          <a href="#objective">Objective</a><a href="#role">My contribution</a><a href="#features">Features</a>
+          <a href="#objective">The idea</a><a href="#role">My part</a><a href="#architecture">Architecture</a><a href="#features">Highlights</a><a href="#capabilities">Features in detail</a><a href="#challenges">Challenges</a>
         </nav>
         <div class="proj-main">
           <section class="proj-sec reveal" id="objective">
             <div class="proj-sec-head">
-              <h2 class="eyebrow"><span class="idx">01</span>Objective</h2>
+              <h2 class="eyebrow"><span class="idx">01</span>The idea</h2>
             </div>
-            <p class="body-text">A system that runs a lab from booking to result: patients, appointments, tests and results, with an admin dashboard, a technician dashboard and PDF reports.</p>
-            <p class="callout">The repository is private for now, so there is no link.</p>
+            <p class="body-text">A complete operating system for a medical laboratory: patient booking, orders and samples, result entry and approval, invoices and collection, shifts and cash, inventory and purchasing, commissions and reports, plus a patient portal and a referring-doctor portal.</p>
+            
           </section>
           <section class="proj-sec reveal" id="role">
             <div class="proj-sec-head">
-              <h2 class="eyebrow"><span class="idx">02</span>My contribution</h2>
+              <h2 class="eyebrow"><span class="idx">02</span>My part</h2>
             </div>
-            <blockquote class="role-quote">The whole system from scratch: database, admin pages, API and PDF reports.</blockquote>
+            <blockquote class="role-quote">I built the whole system: the database, the screens, the API, the reports, and the install and maintenance script.</blockquote>
+          </section>
+          <section class="proj-sec reveal" id="architecture">
+            <div class="proj-sec-head">
+              <h2 class="eyebrow"><span class="idx">03</span>Architecture</h2>
+            </div>
+            <p class="body-text">A single PHP and MySQL application with role-based access: manager, reception, technician, referring doctor and patient. Every screen reads from shared services, the API serves the patient portal and notifications, and operations live in one script that handles install, update, backup, restore and health checks.</p>
+            <div class="arch-layers"><article class="arch-layer">
+                <h3>Interface</h3>
+                <ul><li>Arabic RTL PHP screens</li><li>A patient portal and a referring-doctor portal</li><li>Mobile layouts for result screens</li></ul>
+              </article><article class="arch-layer">
+                <h3>Service</h3>
+                <ul><li>PHP 8 and MySQL</li><li>Role-based permissions on every screen</li><li>A notifications API with Firebase</li></ul>
+              </article><article class="arch-layer">
+                <h3>Data and operations</h3>
+                <ul><li>MySQL, 54 tables, migrations</li><li>run.sh for install, update and backup</li><li>A systemd service on the server</li></ul>
+              </article></div>
           </section>
           <section class="proj-sec reveal" id="features">
             <div class="proj-sec-head">
-              <h2 class="eyebrow"><span class="idx">03</span>Features</h2>
+              <h2 class="eyebrow"><span class="idx">04</span>Highlights</h2>
             </div>
             <ul class="built-list"><li>83 admin pages: patients, appointments, tests, results, technicians, reports, settings</li><li>8 notification API endpoints: unread counter, mark as read, delete</li><li>Roles (admin, technician, patient) and login-attempt logging</li><li>Arabic PDF reports with TFPDF, plus result downloads with every download logged</li></ul>
+          </section>
+          <section class="proj-sec reveal" id="capabilities">
+            <div class="proj-sec-head">
+              <h2 class="eyebrow"><span class="idx">05</span>Features in detail</h2>
+            </div>
+            <div class="group-grid"><article class="group">
+                <h3><span class="num">01</span>Patients and appointments</h3>
+                <ul><li>Patient records, registration, bookings, appointments and home visits</li><li>Coverage areas and pricing, referring doctors and specialties</li><li>An operations dashboard for today's bookings and their states</li></ul>
+              </article><article class="group">
+                <h3><span class="num">02</span>Orders, samples and results</h3>
+                <ul><li>Test orders, samples, result entry, and reference ranges per test</li><li>Results are approved before they appear, with a printable result report</li><li>Recovery codes for patients only — no staff or manager codes shown</li></ul>
+              </article><article class="group">
+                <h3><span class="num">03</span>Invoices and collection</h3>
+                <ul><li>Invoices, payments and discounts, collected at reception</li><li>Shifts, cash drawer and cash handover</li></ul>
+              </article><article class="group">
+                <h3><span class="num">04</span>Inventory and purchasing</h3>
+                <ul><li>Consumables inventory, suppliers and purchases</li><li>Minimum levels and low-stock alerts</li></ul>
+              </article><article class="group">
+                <h3><span class="num">05</span>Commissions and reports</h3>
+                <ul><li>Referring-doctor commissions, with the basis set in settings</li><li>Operational and financial reports, and scheduled reports</li><li>PDF export straight from the screen</li></ul>
+              </article><article class="group">
+                <h3><span class="num">06</span>Portals</h3>
+                <ul><li>Patient portal: results, appointments and notifications</li><li>Referring-doctor portal: only their own patients' results</li><li>Push notifications through Firebase, with device registration</li></ul>
+              </article><article class="group">
+                <h3><span class="num">07</span>Roles and security</h3>
+                <ul><li>Roles and permissions for every screen and every action</li><li>Audit log, input validation and secure sessions</li></ul>
+              </article><article class="group">
+                <h3><span class="num">08</span>Operations and updates</h3>
+                <ul><li>One script: install, update without wiping data, backup before update, restore, health check, cleanup, logs</li><li>A systemd service that survives closing the terminal</li><li>An Ubuntu deployment guide and a Windows guide</li></ul>
+              </article></div>
+          </section>
+          <section class="proj-sec reveal" id="challenges">
+            <div class="proj-sec-head">
+              <h2 class="eyebrow"><span class="idx">06</span>Challenges</h2>
+            </div>
+            <div class="challenge-list"><article class="challenge">
+                <h3>Recovery codes</h3>
+                <p>Password recovery codes were visible to every staff member. They are now patient-only, and no staff or manager code is shown at reception.</p>
+              </article><article class="challenge">
+                <h3>Result visibility</h3>
+                <p>A result does not appear to the patient before it is approved, and a referring doctor sees only their own patients — the rule lives in the service, not the screen.</p>
+              </article><article class="challenge">
+                <h3>Safe shutdown</h3>
+                <p>The run script used to kill the subshell PID instead of the server PID. It now confirms the process really is the server before stopping anything.</p>
+              </article><article class="challenge">
+                <h3>Updating without data loss</h3>
+                <p>The update path takes an automatic backup before any migration and stops rather than discarding local changes.</p>
+              </article><article class="challenge">
+                <h3>Mobile in result screens</h3>
+                <p>Result values and bookings were clipped on phones; rows are now flexible and the date order was fixed on the dashboard and the print report.</p>
+              </article></div>
           </section>
         </div>
       </div>

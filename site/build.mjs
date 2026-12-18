@@ -367,82 +367,96 @@ function projectPage(lang, t, prefix, item) {
   const index = t.work.items.findIndex((x) => x.id === item.id);
   const prev = t.work.items[index - 1];
   const next = t.work.items[index + 1];
-  const sections = [];
 
-  const block = (id, idx, title, inner) => {
+  const sections = [];
+  const parts = [];
+
+  const block = (id, title, inner) => {
+    const idx = pad(sections.length + 1);
     sections.push({ id, title });
-    return `<section class="proj-sec reveal" id="${id}">
+    parts.push(`<section class="proj-sec reveal" id="${id}">
             <div class="proj-sec-head">
               <h2 class="eyebrow"><span class="idx">${idx}</span>${esc(title)}</h2>
             </div>
             ${inner}
-          </section>`;
+          </section>`);
   };
 
-  const parts = [];
-
-  parts.push(
-    block(
-      'objective',
-      '01',
-      L.objective,
-      `<p class="body-text">${esc(item.objective)}</p>
+  block(
+    'objective',
+    L.objective,
+    `<p class="body-text">${esc(item.objective)}</p>
             ${item.note ? `<p class="callout">${esc(item.note)}</p>` : ''}`
-    )
   );
 
-  parts.push(block('role', '02', L.role, `<blockquote class="role-quote">${esc(item.role)}</blockquote>`));
+  block('role', L.role, `<blockquote class="role-quote">${esc(item.role)}</blockquote>`);
 
-  if (item.built && item.built.length) {
-    parts.push(
-      block(
-        'features',
-        '03',
-        L.features,
-        `<ul class="built-list">${item.built.map((b) => `<li>${esc(b)}</li>`).join('')}</ul>`
-      )
+  if (item.architecture) {
+    block(
+      'architecture',
+      L.architecture,
+      `<p class="body-text">${esc(item.architecture.text)}</p>
+            <div class="arch-layers">${item.architecture.layers
+              .map(
+                (layer) => `<article class="arch-layer">
+                <h3>${esc(layer.t)}</h3>
+                <ul>${layer.items.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
+              </article>`
+              )
+              .join('')}</div>`
     );
   }
 
+  if (item.built && item.built.length) {
+    block('features', L.features, `<ul class="built-list">${item.built.map((b) => `<li>${esc(b)}</li>`).join('')}</ul>`);
+  }
+
   if (item.groups && item.groups.length) {
-    parts.push(
-      block(
-        'capabilities',
-        '04',
-        L.capabilities,
-        `<div class="group-grid">${item.groups
-          .map(
-            (g, i) => `<article class="group">
+    block(
+      'capabilities',
+      L.capabilities,
+      `<div class="group-grid">${item.groups
+        .map(
+          (g, i) => `<article class="group">
                 <h3><span class="num">${pad(i + 1)}</span>${esc(g.t)}</h3>
                 <ul>${g.items.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
               </article>`
-          )
-          .join('')}</div>`
-      )
+        )
+        .join('')}</div>`
+    );
+  }
+
+  if (item.challenges && item.challenges.length) {
+    block(
+      'challenges',
+      L.challenges,
+      `<div class="challenge-list">${item.challenges
+        .map(
+          (c) => `<article class="challenge">
+                <h3>${esc(c.t)}</h3>
+                <p>${esc(c.d)}</p>
+              </article>`
+        )
+        .join('')}</div>`
     );
   }
 
   if (item.nextGroups && item.nextGroups.length) {
-    parts.push(
-      block(
-        'direction',
-        '05',
-        L.direction,
-        `<div class="group-grid">${item.nextGroups
-          .map(
-            (g) => `<article class="group">
+    block(
+      'direction',
+      L.direction,
+      `<div class="group-grid">${item.nextGroups
+        .map(
+          (g) => `<article class="group">
                 <h3>${esc(g.t)}</h3>
                 <ul>${g.items.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
               </article>`
-          )
-          .join('')}</div>`
-      )
+        )
+        .join('')}</div>`
     );
   }
 
-  const toc = sections
-    .map((s) => `<a href="#${s.id}">${esc(s.title)}</a>`)
-    .join('');
+  const toc = sections.map((s) => `<a href="#${s.id}">${esc(s.title)}</a>`).join('');
 
   const pagerLink = (target, dir) =>
     target
@@ -461,8 +475,8 @@ function projectPage(lang, t, prefix, item) {
           <span aria-current="page">${esc(item.name)}</span>
         </nav>
         <p class="proj-kicker"><span class="proj-count" dir="ltr">${pad(index + 1)} / ${pad(
-          t.work.items.length
-        )}</span><span class="status status--${item.status.state}">${esc(item.status.label)}</span></p>
+    t.work.items.length
+  )}</span><span class="status status--${item.status.state}">${esc(item.status.label)}</span></p>
         <h1 class="display display--sm">${esc(item.name)}</h1>
         <p class="lede">${esc(item.sub)}</p>
         <ul class="chips">${item.stack.map((s) => `<li class="chip">${esc(s)}</li>`).join('')}</ul>

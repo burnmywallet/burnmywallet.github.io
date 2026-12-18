@@ -1323,3 +1323,56 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
     padding-block-start: .7rem;
   }
 }
+
+/* ---------- 17. Project architecture and challenges ---------- */
+
+.arch-layers {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: .9rem;
+  margin-block-start: 1.3rem;
+}
+.arch-layer {
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  background: var(--panel);
+  padding: 1rem 1.1rem 1.1rem;
+}
+.arch-layer h3 {
+  font-size: var(--t-xs);
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-block-end: .65rem;
+  padding-block-end: .55rem;
+  border-block-end: 1px solid var(--line);
+}
+.arch-layer ul { display: grid; gap: .38rem; }
+.arch-layer li {
+  position: relative;
+  font-size: var(--t-sm);
+  color: var(--muted);
+  line-height: 1.6;
+  padding-inline-start: .9rem;
+}
+.arch-layer li::before {
+  content: '';
+  position: absolute;
+  inset-inline-start: 0;
+  inset-block-start: .64em;
+  width: 4px;
+  height: 1px;
+  background: var(--line-2);
+}
+
+.challenge-list { display: grid; gap: .75rem; max-width: var(--measure); }
+.challenge {
+  padding: 1rem 1.15rem;
+  border: 1px solid var(--line);
+  border-inline-start: 2px solid var(--accent);
+  border-radius: 0 var(--r-sm) var(--r-sm) 0;
+  background: var(--panel);
+}
+[dir='rtl'] .challenge { border-radius: var(--r-sm) 0 0 var(--r-sm); }
+.challenge h3 { font-size: var(--t-base); font-weight: 600; margin-block-end: .35rem; }
+.challenge p { font-size: var(--t-sm); color: var(--muted); line-height: 1.72; }

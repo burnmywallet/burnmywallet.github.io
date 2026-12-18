@@ -64,12 +64,14 @@
     "ctaBtn": "Start a project"
   },
   "projectLabels": {
-    "objective": "Objective",
-    "role": "My contribution",
-    "features": "Features",
+    "objective": "The idea",
+    "role": "My part",
+    "architecture": "Architecture",
+    "features": "Highlights",
     "facts": "Numbers from the code",
-    "capabilities": "Built capabilities",
-    "direction": "Status and direction"
+    "capabilities": "Features in detail",
+    "challenges": "Challenges",
+    "direction": "Status and next"
   },
   "brand": "BURNMYWALLET",
   "hero": {
@@ -82,7 +84,7 @@
     "ctaSecondary": "Start a Project",
     "stats": [
       {
-        "v": 232,
+        "v": 262,
         "k": "API endpoints"
       },
       {
@@ -90,7 +92,7 @@
         "k": "admin screens"
       },
       {
-        "v": 129,
+        "v": 141,
         "k": "database tables"
       }
     ],
@@ -227,7 +229,7 @@
         "platform": "web",
         "slug": "bsocial",
         "name": "Bsocial",
-        "sub": "An open-source social network for real communities",
+        "sub": "An open-source social network — posts, feed, friends and notifications",
         "stack": [
           "Python",
           "FastAPI",
@@ -238,8 +240,8 @@
           "state": "building",
           "label": "In development"
         },
-        "objective": "An open-source social network built from the ground up: profiles, a follow graph and privacy controls on a modern, secure stack. The point is a platform its community owns — no advertising, no selling data.",
-        "role": "I build the whole platform: the design, the database, the backend, the interface, the tests and the documentation.",
+        "objective": "A real social platform built from the ground up on a database: accounts, profiles, a follow graph and privacy controls, then posts, a feed, reactions, comments, attachments, friends and notifications. Every feature is wired from the interface to the API to PostgreSQL, and permissions and validation are enforced on the server, not in the browser.",
+        "role": "I build the whole platform: the architecture, the database, the backend, the interface, the tests and the documentation.",
         "built": [
           "Phase one of the backend is complete and running on real PostgreSQL",
           "71 automated tests in the repository",
@@ -248,59 +250,81 @@
         ],
         "facts": [
           {
-            "v": "71",
+            "v": "173",
             "k": "automated tests"
           },
           {
-            "v": "13",
-            "k": "database tables"
+            "v": "79",
+            "k": "API endpoints"
           },
           {
-            "v": "2FA",
-            "k": "two-factor auth"
+            "v": "25",
+            "k": "database tables"
           },
           {
             "v": "4",
             "k": "themes"
           }
         ],
-        "note": "In development. The backend is through its first phase; the interface, packaging and documentation follow.",
+        "note": "In development. Phases one and two are complete — accounts and profiles, then posts, feed, reactions and comments — and phase three has shipped in part: image and video attachments, friends, and notifications.",
         "groups": [
           {
-            "t": "Authentication and sessions",
+            "t": "Accounts and sessions",
             "items": [
-              "Registration with email verification before the account is activated",
-              "Short-lived JWT access tokens, with refresh rotation and reuse detection",
-              "Session and device management, with a sign-in log per device",
-              "Account lockout after five failed sign-in attempts",
-              "Password reset by a link that expires after one use",
-              "Two-factor authentication with TOTP and backup codes"
+              "Register, sign in and out, email verification before activation",
+              "A 15-minute JWT access token with a rotating refresh token",
+              "Refresh reuse is treated as theft: the session family is revoked and audited",
+              "Session and device management, revoke one or all, sign-in history",
+              "Lockout after repeated failures; a password change revokes other sessions",
+              "TOTP two-factor with eight encrypted backup codes",
+              "scrypt password hashing, with no 72-byte truncation"
             ]
           },
           {
-            "t": "Profiles and the follow graph",
+            "t": "Profiles and privacy",
             "items": [
-              "Avatar, profile and cover images with real image processing: file-type validation, resizing, WebP conversion and thumbnails",
-              "Public or private profiles, follows and follow requests",
-              "Blocking, account data export, and account deactivation or deletion"
+              "Name, bio, location, website and birthday, each with its own visibility",
+              "Avatar and cover with real image work: magic-byte checks, resize, WebP, thumbnail",
+              "Public or private profiles, follow requests, follower and following lists",
+              "Blocking hides the blocked account from search and the feed",
+              "Account data export, deactivation and deletion"
             ]
           },
           {
-            "t": "Security",
+            "t": "Content: posts and feed",
             "items": [
-              "Role-based access control",
-              "Rate limiting and security headers on every response",
+              "Text posts, images, multiple images, link previews, background text and polls",
+              "Chronological and ranked feed with keyset pagination, not offsets",
+              "Reactions, comments with nested replies, editing and deleting",
+              "Saved and hidden posts, and reposts",
+              "Hashtags and mentions; friends (mutual follow) kept separate from following",
+              "Post visibility enforced on the server: private, followers, public"
+            ]
+          },
+          {
+            "t": "Notifications",
+            "items": [
+              "Typed notifications with per-type preferences",
+              "Unread counts and mark-as-read",
+              "Email through an outbox in dev and SMTP in production"
+            ]
+          },
+          {
+            "t": "Security and admin",
+            "items": [
+              "Role-based access control and input validation on every route",
+              "Security headers, rate limiting, and CSRF on session rotation",
               "An audit log for sensitive events",
-              "Input validation, and no sensitive field ever leaves in a response"
+              "Admin: platform statistics, account search, suspend, ban, reinstate"
             ]
           },
           {
-            "t": "Stack and database",
+            "t": "Interface",
             "items": [
-              "FastAPI and SQLAlchemy on PostgreSQL 14",
-              "Alembic migrations applied to a real database, not SQLite",
-              "pytest suites that run against PostgreSQL itself",
-              "A React and TypeScript front end, Arabic and English"
+              "Four themes: Bsocial Dark, Bsocial Light, Midnight and Ember",
+              "Arabic and English with full RTL and a computed direction",
+              "Skeletons, toasts, modals, desktop and mobile layouts",
+              "No empty buttons: anything not built is not shown"
             ]
           }
         ],
@@ -308,10 +332,10 @@
           {
             "t": "Next",
             "items": [
-              "The front end in four themes",
-              "Docker and CI",
-              "Full documentation and README",
-              "Desktop and mobile captures"
+              "Messaging over WebSockets",
+              "Stories and reels",
+              "Groups, pages and global search",
+              "A full admin dashboard and moderation"
             ]
           }
         ],
@@ -327,7 +351,61 @@
           "data": [
             "PostgreSQL 14"
           ]
-        }
+        },
+        "architecture": {
+          "text": "A React and TypeScript client talks to a FastAPI JSON API, both behind one origin (nginx proxies /api), so cookies and CSRF rules stay simple. The backend is layered: routes handle HTTP only, services hold the business rules, models are SQLAlchemy, schemas are Pydantic. Privacy decisions live in one function that every route goes through, and each request is one transaction that either commits or rolls back whole.",
+          "layers": [
+            {
+              "t": "Interface",
+              "items": [
+                "React 18, TypeScript, Vite",
+                "TanStack Query for data",
+                "Tailwind and CSS-variable themes",
+                "Arabic and English with RTL"
+              ]
+            },
+            {
+              "t": "Service",
+              "items": [
+                "FastAPI and SQLAlchemy 2",
+                "routes to services to models",
+                "Short JWT with rotating refresh",
+                "Rate limiting and CSRF"
+              ]
+            },
+            {
+              "t": "Data and operations",
+              "items": [
+                "PostgreSQL 16 with Alembic migrations",
+                "Media storage behind an interface (disk now, S3 later)",
+                "Email through an outbox in dev, SMTP in production",
+                "Docker Compose and GitHub Actions"
+              ]
+            }
+          ]
+        },
+        "challenges": [
+          {
+            "t": "Privacy holes in the detail",
+            "d": "A privacy matrix suite found three holes: private-post media was readable directly, a deleted user's files stayed, and a deactivated account stayed visible. The decision moved to one place: a single function decides what a viewer may see, and every route goes through it."
+          },
+          {
+            "t": "Refresh-token theft",
+            "d": "Refresh tokens are stored as hashes only, and every rotation marks the old one used. Presenting a used token is treated as theft: the whole session family is revoked and audited."
+          },
+          {
+            "t": "CSRF with a cookie",
+            "d": "Cookie-based rotation requires an X-CSRF:1 header, so a form on another site cannot rotate a session. Session restore on page load runs once and sends that header."
+          },
+          {
+            "t": "Dangerous defaults",
+            "d": "The API refuses to start with an empty, short or placeholder SECRET_KEY — the rule lives in the code, not in the documentation."
+          },
+          {
+            "t": "An interface that promises nothing false",
+            "d": "Any feature that is not built is not shown, so the product never offers something that does not exist."
+          }
+        ]
       },
       {
         "id": "daftar",
@@ -553,15 +631,15 @@
         "platform": "web",
         "slug": "logistox",
         "name": "Logistox",
-        "sub": "Inventory and sales system",
+        "sub": "Inventory and sales software where documents are approved, with 33 reports",
         "stack": [
           "Python",
           "FastAPI",
           "MySQL",
           "Mako"
         ],
-        "objective": "One system that runs the warehouse and the sales, and produces reports from the same data.",
-        "role": "I wrote the whole system: database, API, interface and reports.",
+        "objective": "Warehouse and sales software for companies: warehouses, items and live balances, where every movement goes through a document (receipt, issue, transfer, return, count) with an approval path, and every number in every report comes from recorded stock movements rather than from arithmetic in the interface.",
+        "role": "I built the whole system: the database, the backend, the interface, the reports, the tests, and the Linux and Windows deployment guides.",
         "built": [
           "Item movement, invoices and balances",
           "33 PDF and Excel reports",
@@ -582,11 +660,10 @@
             "k": "PDF and Excel reports"
           },
           {
-            "v": "61.5",
-            "k": "k lines of Python"
+            "v": "191",
+            "k": "automated tests"
           }
         ],
-        "note": "Private repo for now.",
         "status": {
           "state": "delivered",
           "label": "Delivered"
@@ -602,22 +679,135 @@
           "data": [
             "MySQL"
           ]
-        }
+        },
+        "architecture": {
+          "text": "FastAPI and MySQL in layers: routes for HTTP, services for business rules, models for data. Every document moves from draft to approved, and approval alone produces the stock movement and the ledger entry. Permissions are checked in the service, never in the interface, and each user's warehouse scope is computed per request.",
+          "layers": [
+            {
+              "t": "Interface",
+              "items": [
+                "Hand-written HTML, CSS and JS",
+                "Arabic RTL and a dark mode",
+                "Mobile-first, tuned for 1366 to 1920"
+              ]
+            },
+            {
+              "t": "Service",
+              "items": [
+                "FastAPI and SQLAlchemy",
+                "Document, report and permission services",
+                "Sessions, audit log and rate limits"
+              ]
+            },
+            {
+              "t": "Data and operations",
+              "items": [
+                "MySQL, 34 tables, Alembic migrations",
+                "Manual and scheduled backups",
+                "Deployment on Linux and Windows"
+              ]
+            }
+          ]
+        },
+        "groups": [
+          {
+            "t": "Inventory and operations",
+            "items": [
+              "Hierarchical warehouses, parent and branches, with live balances per warehouse",
+              "Items with categories, groups, flexible units and barcodes",
+              "Receipts from suppliers, issues to many recipients, transfers between warehouses",
+              "Returns to suppliers and from recipients; stock counts with automatic adjustments",
+              "A full ledger for every movement, with the item card linked to its history"
+            ]
+          },
+          {
+            "t": "Documents and approval",
+            "items": [
+              "Every document is an editable draft; approval is what moves balances",
+              "The right to approve documents the user created themselves",
+              "Approved documents cannot be edited; cancellation has its own path"
+            ]
+          },
+          {
+            "t": "Cost and valuation",
+            "items": [
+              "Average cost computed automatically from purchase prices on receipts",
+              "Purchase price on the receipt, average cost read-only on the item",
+              "Stock valuation, balance ageing and below-minimum reports"
+            ]
+          },
+          {
+            "t": "Reports",
+            "items": [
+              "33 reports in six categories: balances, movements, documents, master data, summaries, advanced analysis",
+              "Filters built per report from its own columns; PDF, Excel and CSV export",
+              "Saved report templates and a run history for every report",
+              "A totals row in report results, with figures linked back to the item card"
+            ]
+          },
+          {
+            "t": "Printing",
+            "items": [
+              "A4 and A5, with A5 portrait as the default",
+              "Company details and logo read from the settings screen",
+              "A print preview at paper width"
+            ]
+          },
+          {
+            "t": "Security and permissions",
+            "items": [
+              "Full RBAC with roles and permissions, and a warehouse scope per user",
+              "Sessions, forced sign-out, and an audit trail for every operation",
+              "Temporary locks and permanent bans; a forced password change"
+            ]
+          },
+          {
+            "t": "Operations",
+            "items": [
+              "Period close, maintenance mode, and manual and scheduled backups",
+              "Global search with Arabic normalisation and barcode search",
+              "Arabic deployment guides for Linux and Windows"
+            ]
+          }
+        ],
+        "challenges": [
+          {
+            "t": "Backup on Windows",
+            "d": "Backup and restore depended on bash and gzip, which a Windows server does not have. The path was rewritten in Python so it runs on both systems."
+          },
+          {
+            "t": "Average cost",
+            "d": "Average cost is computed from purchase prices on receipts and read-only on the item, so the number in the report always matches the movement."
+          },
+          {
+            "t": "Arabic search",
+            "d": "Global search needed Arabic normalisation (hamza forms, taa marbuta, alef maqsura) so an item is found however it is typed."
+          },
+          {
+            "t": "Repeatable migrations",
+            "d": "Permission seeding uses INSERT IGNORE so a migration can run more than once on a database that already holds data."
+          },
+          {
+            "t": "Dates and filters",
+            "d": "Every date field is day/month/year, and the filter bar was tuned at 1366, 1440 and 1920."
+          }
+        ],
+        "nextGroups": []
       },
       {
         "id": "stock",
         "platform": "web",
         "slug": "stock-movement",
         "name": "Stock-Movement",
-        "sub": "Warehouse and inventory management system",
+        "sub": "Warehouse and inventory software in PHP and MySQL",
         "stack": [
           "PHP",
           "MySQL",
           "JavaScript",
           "HTML · CSS"
         ],
-        "objective": "A multi-warehouse inventory system: item movement, receipts and issues, transfers between warehouses, and stocktaking.",
-        "role": "I wrote the whole system: the database, the backend with its controllers and services, and the Arabic interface.",
+        "objective": "Practical warehouse software for a single company or a local network: items, warehouses and balances, receipts, issues, transfers and returns, stock counts and adjustments, permissions per role, and reports for printing and export.",
+        "role": "I built the system and cleaned it up: the code, the configuration, permissions, reports and the deployment guide.",
         "built": [
           "Multiple warehouses and transfers between them",
           "Receipts, issues and returns",
@@ -643,7 +833,6 @@
             "k": "controllers"
           }
         ],
-        "note": "Private repo for now.",
         "status": {
           "state": "delivered",
           "label": "Delivered"
@@ -658,22 +847,110 @@
           "data": [
             "MySQL"
           ]
-        }
+        },
+        "architecture": {
+          "text": "PHP 8 and MySQL in a simple MVC shape: 23 controllers over shared services and a core, with all configuration read from a .env file rather than the code. It is built for a local network and runs on Linux or Windows.",
+          "layers": [
+            {
+              "t": "Interface",
+              "items": [
+                "Arabic RTL web pages",
+                "Responsive on phones",
+                "Navigation and permissions by role"
+              ]
+            },
+            {
+              "t": "Service",
+              "items": [
+                "PHP 8 and 23 controllers",
+                "A service layer and a shared core",
+                "Permissions and role types"
+              ]
+            },
+            {
+              "t": "Data and operations",
+              "items": [
+                "MySQL and 28 tables",
+                "Configuration from .env",
+                "Backups with mysqldump"
+              ]
+            }
+          ]
+        },
+        "groups": [
+          {
+            "t": "Items and warehouses",
+            "items": [
+              "Items, categories and units",
+              "Multiple warehouses with a balance per warehouse",
+              "Several balance views"
+            ]
+          },
+          {
+            "t": "Movements",
+            "items": [
+              "Goods receipt from suppliers",
+              "Goods issue to recipients",
+              "Transfers between warehouses",
+              "Returns",
+              "Stock counts and adjustments"
+            ]
+          },
+          {
+            "t": "Permissions",
+            "items": [
+              "Permission types and roles",
+              "Checks at the operation level",
+              "A first admin account with a forced password change"
+            ]
+          },
+          {
+            "t": "Reports",
+            "items": [
+              "Core inventory and movement reports",
+              "Print and file export",
+              "An audit trail"
+            ]
+          },
+          {
+            "t": "Security and deployment",
+            "items": [
+              "Connection details from .env only, no keys in code",
+              "An Arabic server deployment guide",
+              "LAN setup with security rules"
+            ]
+          }
+        ],
+        "challenges": [
+          {
+            "t": "Secrets in the code",
+            "d": "Database credentials were written into the code. They were moved entirely to .env, and the code now reads them from there only."
+          },
+          {
+            "t": "Backups",
+            "d": "The mysqldump command failed in some environments; it was fixed and now verifies the resulting file."
+          },
+          {
+            "t": "Deployment without surprises",
+            "d": "A step-by-step Arabic guide for the server: requirements, configuration, import, Apache, first sign-in, backup and update."
+          }
+        ],
+        "nextGroups": []
       },
       {
         "id": "dar",
         "platform": "web",
         "slug": "dar-analytics",
         "name": "Dar Analytics",
-        "sub": "Lab management system",
+        "sub": "A laboratory management system: patients, appointments, results and invoices",
         "stack": [
           "PHP",
           "MySQL",
           "PDO",
           "TFPDF"
         ],
-        "objective": "A system that runs a lab from booking to result: patients, appointments, tests and results, with an admin dashboard, a technician dashboard and PDF reports.",
-        "role": "The whole system from scratch: database, admin pages, API and PDF reports.",
+        "objective": "A complete operating system for a medical laboratory: patient booking, orders and samples, result entry and approval, invoices and collection, shifts and cash, inventory and purchasing, commissions and reports, plus a patient portal and a referring-doctor portal.",
+        "role": "I built the whole system: the database, the screens, the API, the reports, and the install and maintenance script.",
         "built": [
           "83 admin pages: patients, appointments, tests, results, technicians, reports, settings",
           "8 notification API endpoints: unread counter, mark as read, delete",
@@ -698,7 +975,6 @@
             "k": "k lines of PHP"
           }
         ],
-        "note": "The repository is private for now, so there is no link.",
         "status": {
           "state": "delivered",
           "label": "Delivered"
@@ -713,7 +989,122 @@
           "data": [
             "MySQL"
           ]
-        }
+        },
+        "architecture": {
+          "text": "A single PHP and MySQL application with role-based access: manager, reception, technician, referring doctor and patient. Every screen reads from shared services, the API serves the patient portal and notifications, and operations live in one script that handles install, update, backup, restore and health checks.",
+          "layers": [
+            {
+              "t": "Interface",
+              "items": [
+                "Arabic RTL PHP screens",
+                "A patient portal and a referring-doctor portal",
+                "Mobile layouts for result screens"
+              ]
+            },
+            {
+              "t": "Service",
+              "items": [
+                "PHP 8 and MySQL",
+                "Role-based permissions on every screen",
+                "A notifications API with Firebase"
+              ]
+            },
+            {
+              "t": "Data and operations",
+              "items": [
+                "MySQL, 54 tables, migrations",
+                "run.sh for install, update and backup",
+                "A systemd service on the server"
+              ]
+            }
+          ]
+        },
+        "groups": [
+          {
+            "t": "Patients and appointments",
+            "items": [
+              "Patient records, registration, bookings, appointments and home visits",
+              "Coverage areas and pricing, referring doctors and specialties",
+              "An operations dashboard for today's bookings and their states"
+            ]
+          },
+          {
+            "t": "Orders, samples and results",
+            "items": [
+              "Test orders, samples, result entry, and reference ranges per test",
+              "Results are approved before they appear, with a printable result report",
+              "Recovery codes for patients only — no staff or manager codes shown"
+            ]
+          },
+          {
+            "t": "Invoices and collection",
+            "items": [
+              "Invoices, payments and discounts, collected at reception",
+              "Shifts, cash drawer and cash handover"
+            ]
+          },
+          {
+            "t": "Inventory and purchasing",
+            "items": [
+              "Consumables inventory, suppliers and purchases",
+              "Minimum levels and low-stock alerts"
+            ]
+          },
+          {
+            "t": "Commissions and reports",
+            "items": [
+              "Referring-doctor commissions, with the basis set in settings",
+              "Operational and financial reports, and scheduled reports",
+              "PDF export straight from the screen"
+            ]
+          },
+          {
+            "t": "Portals",
+            "items": [
+              "Patient portal: results, appointments and notifications",
+              "Referring-doctor portal: only their own patients' results",
+              "Push notifications through Firebase, with device registration"
+            ]
+          },
+          {
+            "t": "Roles and security",
+            "items": [
+              "Roles and permissions for every screen and every action",
+              "Audit log, input validation and secure sessions"
+            ]
+          },
+          {
+            "t": "Operations and updates",
+            "items": [
+              "One script: install, update without wiping data, backup before update, restore, health check, cleanup, logs",
+              "A systemd service that survives closing the terminal",
+              "An Ubuntu deployment guide and a Windows guide"
+            ]
+          }
+        ],
+        "challenges": [
+          {
+            "t": "Recovery codes",
+            "d": "Password recovery codes were visible to every staff member. They are now patient-only, and no staff or manager code is shown at reception."
+          },
+          {
+            "t": "Result visibility",
+            "d": "A result does not appear to the patient before it is approved, and a referring doctor sees only their own patients — the rule lives in the service, not the screen."
+          },
+          {
+            "t": "Safe shutdown",
+            "d": "The run script used to kill the subshell PID instead of the server PID. It now confirms the process really is the server before stopping anything."
+          },
+          {
+            "t": "Updating without data loss",
+            "d": "The update path takes an automatic backup before any migration and stops rather than discarding local changes."
+          },
+          {
+            "t": "Mobile in result screens",
+            "d": "Result values and bookings were clipped on phones; rows are now flexible and the date order was fixed on the dashboard and the print report."
+          }
+        ],
+        "nextGroups": []
       }
     ]
   },
