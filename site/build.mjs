@@ -8,6 +8,7 @@
 // page is complete HTML with its own title, description and canonical URL.
 
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
+import { createHash } from 'node:crypto';
 import { dirname, join } from 'node:path';
 
 const ROOT = join(dirname(new URL(import.meta.url).pathname), '..');
@@ -18,6 +19,11 @@ const CONTENT = {
   ar: JSON.parse(readFileSync(join(ROOT, 'site/content.ar.json'), 'utf8')),
   en: JSON.parse(readFileSync(join(ROOT, 'site/content.en.json'), 'utf8')),
 };
+
+const assetVersion = (path) =>
+  createHash('sha1').update(readFileSync(join(ROOT, path))).digest('hex').slice(0, 8);
+const CSS_V = assetVersion('assets/style.css');
+const JS_V = assetVersion('assets/app.js');
 
 const esc = (s = '') =>
   String(s)
@@ -146,7 +152,7 @@ ${is404 ? '' : `<link rel="alternate" hreflang="ar" href="${ORIGIN}${arHref}" />
 <link rel="preload" href="/assets/fonts/ibm-plex-sans-arabic-700-arabic.woff2" as="font" type="font/woff2" crossorigin />
 ${path === '/' || path === '/en/' ? '<link rel="preload" as="image" href="/assets/portrait.webp" imagesrcset="/assets/portrait-400.webp 400w, /assets/portrait.webp 800w" imagesizes="(max-width: 900px) 92vw, 420px" type="image/webp" />' : ''}
 <link rel="stylesheet" href="/assets/fonts/fonts.css" />
-<link rel="stylesheet" href="/assets/style.min.css" />
+<link rel="stylesheet" href="/assets/style.min.css?v=${CSS_V}" />
 <script type="application/ld+json">
 ${JSON.stringify(jsonLd)}
 </script>
@@ -158,7 +164,7 @@ ${JSON.stringify(jsonLd)}
 ${main}
     </main>
     ${footer(t, prefix)}
-    <script src="/assets/app.js" defer></script>
+    <script src="/assets/app.js?v=${JS_V}" defer></script>
 </body>
 </html>
 `;
@@ -283,7 +289,7 @@ function homePage(lang, t, prefix) {
           <figure class="portrait">
             <picture>
               <source type="image/webp" srcset="/assets/portrait-400.webp 400w, /assets/portrait.webp 800w" sizes="(max-width: 900px) 92vw, 420px" />
-              <img src="/assets/portrait.jpg" alt="Abdelrahman Khamis" width="800" height="1000" loading="eager" fetchpriority="high" decoding="async" />
+              <img src="/assets/portrait.jpg" alt="Abdelrahman Khamis" width="1000" height="1000" loading="eager" fetchpriority="high" decoding="async" />
             </picture>
             <figcaption><span>Abdelrahman Khamis</span><span>${esc(t.brand)}</span></figcaption>
           </figure>

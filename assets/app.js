@@ -68,6 +68,10 @@
     document.addEventListener('click', function (event) {
       if (!head.contains(event.target)) closeMenu();
     });
+    Array.prototype.forEach.call(head.querySelectorAll('.nav a'), function (link) {
+      link.addEventListener('click', function () { closeMenu(); });
+    });
+    window.addEventListener('pageshow', function () { closeMenu(); });
     window.addEventListener('resize', function () {
       if (window.innerWidth > 860) closeMenu();
     });
